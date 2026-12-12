@@ -32,6 +32,9 @@ button.danger{background:transparent;color:var(--red);border:1px solid var(--lin
 button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid var(--or);outline-offset:2px}
 input,select,textarea{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 12px;width:100%}
+input,select,textarea{box-sizing:border-box;max-width:100%}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;width:100%;text-align:left;line-height:42px}
+input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 textarea{padding:10px 12px;min-height:120px}
 label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
 header{background:var(--wood);color:#fff;display:flex;align-items:center;gap:10px;padding:10px max(16px,env(safe-area-inset-left)) 10px max(16px,env(safe-area-inset-right));padding-top:max(10px,env(safe-area-inset-top))}
