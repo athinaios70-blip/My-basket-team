@@ -909,8 +909,15 @@ app.addEventListener('change',e=>{
     if(!name||el.classList.contains('tsn'))return;
     const t=get(V.id);if(!t||t.players.length>=MAXP)return;
     if(num&&t.players.some(p=>String(p.num)===num)){document.getElementById('perr').textContent='Ο αριθμός '+num+' υπάρχει ήδη.';return}
-    t.players=[...t.players,{id:uid('p'),num,name}];put(t);
-    render();const nx=app.querySelector('[data-tslot] .tsn');if(nx)nx.focus();return}
+    const np={id:uid('p'),num,name};t.players=[...t.players,np];put(t);
+    /* turn this empty row into a normal player row in place (no re-render, so taps elsewhere are not lost) */
+    tsl.removeAttribute('data-tslot');tsl.classList.remove('tslot');tsl.dataset.pid=np.id;tsl.dataset.drag=np.id;
+    const g=tsl.querySelector('.grip');g.textContent='⋮⋮';g.setAttribute('aria-label','Μετακίνηση');
+    const a=tsl.querySelector('.tsn'),b2=tsl.querySelector('.tsname');a.className='n';a.dataset.f='pnum';a.setAttribute('aria-label','Αριθμός');b2.className='';b2.dataset.f='pname';b2.setAttribute('aria-label','Όνομα παίκτη');
+    tsl.lastElementChild.outerHTML=`<button class="icon" data-act="delPlayer" data-pid="${np.id}" aria-label="Διαγραφή παίκτη">✕</button>`;
+    const pl=document.getElementById('plist');if(pl)pl.appendChild(tsl);
+    const cnt=app.querySelector('h3 .note');if(cnt)cnt.textContent=`(${t.players.length}/${MAXP})`;
+    document.getElementById('perr').textContent='';return}
   const slot=el.closest('[data-slot]');
   if(slot){const num=slot.querySelector('.sn').value.trim(),name=slot.querySelector('.sname').value.trim();
     if(!name||(el.classList.contains('sn')))return;
