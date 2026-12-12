@@ -726,7 +726,7 @@ function vSettings(){
   <h3>Αντίγραφο ασφαλείας</h3>
   <p class="note">Σώσε όλες τις ομάδες, τους αγώνες και τις ρυθμίσεις σε ένα αρχείο. Αν σβήσεις την εφαρμογή ή αλλάξεις κινητό, τα φέρνεις πίσω με «Επαναφορά».</p>
   <div class="bar"><button class="pri" data-act="backup">Αποθήκευση αντιγράφου</button><button data-act="restore">Επαναφορά από αρχείο</button></div>
-  <input type="file" id="restfile" accept=".json,application/json,text/plain" hidden>
+  <input type="file" id="restfile" accept=".txt,.json,text/plain,application/json" hidden>
   <p class="note" id="bknote"></p>`;
 }
 
@@ -836,8 +836,8 @@ app.addEventListener('click',e=>{
     saveLocal();render()}
   else if(a==='backup'){
     const data=JSON.stringify({app:'my-basket-team',v:1,at:new Date().toISOString(),items:S.items});
-    const fn=`my-basket-team-${today()}.json`;const blob=new Blob([data],{type:'application/json'});const note=document.getElementById('bknote');
-    const file=new File([blob],fn,{type:'application/json'});
+    const fn=`my-basket-team-${today()}.txt`;const blob=new Blob([data],{type:'text/plain'});const note=document.getElementById('bknote');
+    const file=new File([blob],fn,{type:'text/plain'});
     if(downloads){downloads.save({filename:fn,data:blob}).then(()=>{note.textContent='Το αντίγραφο σώθηκε.'}).catch(()=>{note.textContent='Η αποθήκευση δεν έγινε.'})}
     else if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:fn}).then(()=>{note.textContent='Έτοιμο. Κράτα το αρχείο κάπου ασφαλές (π.χ. Αρχεία ή email στον εαυτό σου).'}).catch(()=>{})}
     else{const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download=fn;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);note.textContent='Το αρχείο κατέβηκε.'}
