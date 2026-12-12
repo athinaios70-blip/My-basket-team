@@ -312,12 +312,13 @@ function syncRoster(m){
 }
 const HS=[];
 if(standalone){try{history.replaceState({mbt:0},'')}catch(e){}
-  addEventListener('popstate',()=>{const v=HS.pop();if(v)go(v,true);else if(V.screen!=='home')go({tab:V.tab,screen:'home'},true)});
+  let popAt=0;
+  addEventListener('popstate',()=>{popAt=Date.now();const v=HS.pop();if(v)go(v,true);else if(V.screen&&V.screen!=='home')go({tab:V.tab},true);else if(V.screen!=='home')go({tab:V.tab,screen:'home'},true)});
   /* swipe from the left edge = back */
   let sx=null,sy=0,st=0;
   addEventListener('touchstart',e=>{const t=e.touches[0];if(e.touches.length===1&&t.clientX<28&&V.screen!=='home'){sx=t.clientX;sy=t.clientY;st=Date.now()}else sx=null},{passive:true});
   addEventListener('touchmove',e=>{if(sx==null)return;const t=e.touches[0],dx=t.clientX-sx;if(Math.abs(t.clientY-sy)>60){sx=null;app.style.transform='';return}if(dx>0)app.style.transform=`translateX(${Math.min(dx,160)*0.5}px)`},{passive:true});
-  addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0],dx=t.clientX-sx;app.style.transform='';sx=null;if(dx>70&&Math.abs(t.clientY-sy)<60)history.back()},{passive:true});
+  addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0],dx=t.clientX-sx;app.style.transform='';sx=null;if(dx>70&&Math.abs(t.clientY-sy)<60){const t0=st;setTimeout(()=>{if(popAt<t0)history.back()},380)}},{passive:true});
 }
 function go(v,nopush){if(!nopush&&standalone&&JSON.stringify(v)!==JSON.stringify(V)){HS.push(clone(V));if(HS.length>60)HS.shift();try{history.pushState({mbt:HS.length},'')}catch(e){}}V=v;if(v.screen==='match'||v.screen==='lineup')syncRoster(get(v.id));saveLocal();render();window.scrollTo(0,0)}
 const ball='<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="108" rx="34" ry="6" fill="#0002"/><circle cx="60" cy="56" r="46" fill="#e8611a"/><path d="M60 10a46 46 0 0 1 0 92" fill="#c64d12"/><path d="M14 56h92M60 10v92M28 22c14 12 14 56 0 68M92 22c-14 12-14 56 0 68" stroke="#2a1a10" stroke-width="3" fill="none"/><circle cx="44" cy="36" r="8" fill="#fff3"/></svg>';
