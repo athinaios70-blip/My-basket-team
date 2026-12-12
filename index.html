@@ -310,12 +310,14 @@ function syncRoster(m){
     if(t.color&&m[s].color!==t.color){m[s].color=t.color;ch=true}}
   if(ch)put(m);
 }
-const HS=[];
+const HS=[];let HI=0;
 if(standalone){try{history.replaceState({mbt:0},'')}catch(e){}
-  let popAt=0;
-  addEventListener('popstate',()=>{popAt=Date.now();const v=HS.pop();if(v)go(v,true);else if(V.screen&&V.screen!=='home')go({tab:V.tab},true);else if(V.screen!=='home')go({tab:V.tab,screen:'home'},true)});
+  addEventListener('popstate',e=>{const n=e.state&&typeof e.state.mbt==='number'?e.state.mbt:0;const v=HS[n];HI=n;
+    if(v)go(clone(v),true);else if(V.screen!=='home')go({tab:V.tab,screen:'home'},true)});
 }
-function go(v,nopush){if(!nopush&&standalone&&JSON.stringify(v)!==JSON.stringify(V)){HS.push(clone(V));if(HS.length>60)HS.shift();try{history.pushState({mbt:HS.length},'')}catch(e){}}V=v;if(v.screen==='match'||v.screen==='lineup')syncRoster(get(v.id));saveLocal();render();window.scrollTo(0,0)}
+function go(v,nopush){if(!nopush&&standalone&&JSON.stringify(v)!==JSON.stringify(V)){HS[HI]=clone(V);HI++;HS.length=HI;HS[HI]=clone(v);try{history.pushState({mbt:HI},'')}catch(e){}}
+  else if(standalone)HS[HI]=clone(v);
+  V=v;if(v.screen==='match'||v.screen==='lineup')syncRoster(get(v.id));saveLocal();render();window.scrollTo(0,0)}
 const ball='<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="108" rx="34" ry="6" fill="#0002"/><circle cx="60" cy="56" r="46" fill="#e8611a"/><path d="M60 10a46 46 0 0 1 0 92" fill="#c64d12"/><path d="M14 56h92M60 10v92M28 22c14 12 14 56 0 68M92 22c-14 12-14 56 0 68" stroke="#2a1a10" stroke-width="3" fill="none"/><circle cx="44" cy="36" r="8" fill="#fff3"/></svg>';
 
 /* ---------- match model ---------- */
@@ -800,7 +802,7 @@ app.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
   const a=b.dataset.act,id=b.dataset.id;
   if(a==='tab')go({tab:b.dataset.tab});
-  else if(a==='back'){if(standalone&&HS.length)history.back();else if(V.ret)go(V.ret);else go({tab:V.tab})}
+  else if(a==='back'){if(standalone&&HI>0)history.back();else if(V.ret)go(V.ret);else go({tab:V.tab})}
   else if(a==='newTeam')newTeam(b.dataset.mine,b.dataset.fortour,b.dataset.forfr||V.screen==='friendly');
   else if(a==='openTeam'){const t=get(id);if(t&&!t.mine&&!t.players.length){t.players=randomPlayers(12);put(t)}go({tab:'teams',screen:'team',id})}
   else if(a==='addPlayer')addPlayer();
