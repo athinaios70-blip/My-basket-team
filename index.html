@@ -343,7 +343,7 @@ function vMatches(){
   let h=`<h2>Αγώνες</h2><div class="bar"><button class="pri" data-act="newFriendly">Νέος φιλικός αγώνας</button><button data-act="tab" data-tab="tours">Αγώνας τουρνουά</button></div>`;
   if(!ms.length){
     h+=`<div class="empty">${ball}<p><b>Δεν υπάρχουν αγώνες ακόμα.</b><br>${noTeams?'Ξεκίνα φτιάχνοντας την ομάδα σου και μια αντίπαλη.':'Ξεκίνα έναν φιλικό ή έναν αγώνα τουρνουά.'}</p>
-    ${noTeams?'<div class="bar"><button class="pri" data-act="newTeam" data-mine="1">Φτιάξε την ομάδα μου</button><button class="ghost" data-act="demo">Δοκιμή με παράδειγμα</button></div>':''}</div>`;
+    ${noTeams?'<div class="bar"><button class="pri" data-act="newTeam" data-mine="1">Φτιάξε την ομάδα σου</button><button class="ghost" data-act="demo">Δοκιμή με παράδειγμα</button></div>':''}</div>`;
     return h;
   }
   if(live.length)h+=`<h3>Σε εξέλιξη</h3><div class="list">${live.map(matchCard).join('')}</div>`;
@@ -373,7 +373,7 @@ function vTeams(){
   const ts=teamsSorted(),mine=ts.filter(t=>t.mine),opp=ts.filter(t=>!t.mine);
   const card=t=>`<button class="card" data-act="openTeam" data-id="${t.id}"><div class="t">${dot(tcol(t))}${esc(t.name||'Χωρίς όνομα')}${t.mine?'<span class="tag">Η ομάδα μου</span>':''}</div><div class="s">${t.players.length} ${t.players.length===1?'παίκτης':'παίκτες'}${recText(t.id)}</div></button>`;
   let h=`<h2>Ομάδες</h2>`;
-  h+=`<h3>Η ομάδα μου</h3>`+(mine.length?`<div class="list">${mine.map(card).join('')}</div>`:`<div class="bar"><button class="pri" data-act="newTeam" data-mine="1">Φτιάξε την ομάδα μου</button></div>`);
+  h+=`<h3>Η ομάδα μου</h3>`+(mine.length?`<div class="list">${mine.map(card).join('')}</div>`:`<div class="bar"><button class="pri" data-act="newTeam" data-mine="1">Φτιάξε την ομάδα σου</button></div>`);
   h+=`<h3>Αντίπαλες ομάδες</h3>`;
   if(!opp.length)h+=`<p class="note">Καμία αντίπαλη ομάδα ακόμα.</p>`;
   else{
@@ -487,7 +487,7 @@ function vFriendly(){
   const mine=teamsSorted().filter(t=>t.mine),opp=teamsSorted().filter(t=>!t.mine);
   let h=`<button class="back" data-act="back">‹ Πίσω</button><h2>Νέος φιλικός αγώνας</h2>`;
   if(!mine.length||!opp.length){
-    return h+`<p>Για φιλικό χρειάζεσαι ${!mine.length?'την ομάδα σου':''}${!mine.length&&!opp.length?' και ':''}${!opp.length?'μια αντίπαλη ομάδα':''}.</p><div class="bar">${!mine.length?'<button class="pri" data-act="newTeam" data-mine="1">Φτιάξε την ομάδα μου</button>':''}${!opp.length?'<button class="pri" data-act="newTeam">Νέα αντίπαλη ομάδα</button>':''}</div>`;
+    return h+`<p>Για φιλικό χρειάζεσαι ${!mine.length?'την ομάδα σου':''}${!mine.length&&!opp.length?' και ':''}${!opp.length?'μια αντίπαλη ομάδα':''}.</p><div class="bar">${!mine.length?'<button class="pri" data-act="newTeam" data-mine="1">Φτιάξε την ομάδα σου</button>':''}${!opp.length?'<button class="pri" data-act="newTeam">Νέα αντίπαλη ομάδα</button>':''}</div>`;
   }
   const side=V.side||'home';
   h+=`<label for="fm">Η ομάδα μου</label>${sideSel('fm',mine,V.pendMine&&get(V.pendMine)?V.pendMine:mine[0].id)}
