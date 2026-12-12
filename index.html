@@ -170,6 +170,7 @@ dialog p{margin:0 0 16px}
 .trow{display:flex;align-items:center;justify-content:space-between;gap:8px}.trow button{min-width:44px;padding:8px}
 .grp{display:flex;justify-content:space-between;align-items:center}.grp.on{border-color:var(--or)}.grp .s{margin:0}.list.sub{margin:0 0 6px 14px;padding-left:10px;border-left:3px solid var(--orsoft)}
 .homelnk{background:none;border:0;padding:4px 0;min-height:36px;color:var(--or);font-weight:700;font-size:16px;margin:-4px 0 2px;box-shadow:none}.homelnk u{text-underline-offset:3px}
+.tslot input{opacity:.85}.tslot .idx{opacity:.6}
 .monhd{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 6px;font-weight:700;font-size:14px;color:var(--or)}.monhd span{background:var(--orsoft);color:var(--or);border-radius:10px;padding:1px 8px;font-size:12px}
 .tourhd{margin:18px 2px 0;font-weight:800;font-size:16px}.tourhd span{font-weight:500;font-size:12px;opacity:.7;margin-left:6px}
 .seg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--orsoft);border-radius:12px;padding:4px;margin:14px 0}
@@ -411,7 +412,7 @@ function vTeam(){
   <div class="prow drow note" style="margin-bottom:4px"><span></span><span style="white-space:nowrap;font-size:12px">Α/Α</span><span>Αριθμός</span><span>Όνομα</span><span></span></div>
   <p class="note">Κράτα πατημένο το ⋮⋮ και σύρε για να αλλάξεις τη σειρά.</p>
   <div id="plist" data-dragc="team">${ps.map((p,i)=>`<div class="prow drow" data-pid="${p.id}" data-drag="${p.id}"><span class="grip" aria-label="Μετακίνηση">⋮⋮</span><span class="idx">${i+1}</span><input class="n" data-f="pnum" inputmode="numeric" maxlength="3" value="${esc(p.num)}" aria-label="Αριθμός"><input data-f="pname" value="${esc(p.name)}" aria-label="Όνομα παίκτη" autocomplete="off"><button class="icon" data-act="delPlayer" data-pid="${p.id}" aria-label="Διαγραφή παίκτη">✕</button></div>`).join('')}</div>`;
-  if(ps.length<MAXP)h+=`<div class="prow"><input class="n" id="newnum" inputmode="numeric" maxlength="3" placeholder="#" aria-label="Αριθμός νέου παίκτη"><input id="newname" placeholder="Όνομα νέου παίκτη" autocomplete="off" aria-label="Όνομα νέου παίκτη"><button class="icon pri" style="color:#fff;border:0" data-act="addPlayer" aria-label="Προσθήκη παίκτη">+</button></div><div class="err" id="perr"></div>`;
+  if(ps.length<MAXP)h+=`<div id="tslots">${Array.from({length:MAXP-ps.length},(_,k)=>`<div class="prow drow tslot" data-tslot><span class="grip"></span><span class="idx">${ps.length+k+1}</span><input class="n tsn" inputmode="numeric" maxlength="3" placeholder="#" aria-label="Αριθμός παίκτη ${ps.length+k+1}"><input class="tsname" placeholder="Όνομα παίκτη" autocomplete="off" aria-label="Όνομα παίκτη ${ps.length+k+1}"><span></span></div>`).join('')}</div><div class="err" id="perr"></div>`;
   else h+=`<p class="note">Έφτασες το όριο των ${MAXP} παικτών.</p>`;
   h+=`${t.mine?'':`${addBtns(MAXP-ps.length,'data-where="team"')}<p class="note">Στις αντίπαλες ομάδες μπαίνουν αυτόματα ενδεικτικά ονόματα και αριθμοί. Με «+ 1 παίκτης» προσθέτεις κι άλλους έως ${MAXP}. Άλλαξέ τα αν τα ξέρεις.</p>`}<div class="bar"><button class="pri" data-act="back">Έτοιμο</button></div>`;
   const r=record(t.id),tot=playerTotals(t.id),ms=teamMatches(t.id);
@@ -711,7 +712,12 @@ function vSettings(){
   <div class="card"><div class="t">Βαθμολογία τουρνουά</div><div class="s">Στη σελίδα κάθε τουρνουά: νίκες, ήττες, διαφορά πόντων, βαθμοί.</div></div>
   <div class="card"><div class="t">Ιστορικό και σύνολα παικτών</div><div class="s">Στη σελίδα κάθε ομάδας: αγώνες, πόντοι και μέσος όρος κάθε παίκτη.</div></div>
   <div class="card"><div class="t">Σύνοψη και κοινοποίηση</div><div class="s">Από κάθε αγώνα: εικόνα αποτελέσματος και κείμενο για Viber ή WhatsApp.</div></div>
-  </div>`;
+  </div>
+  <h3>Αντίγραφο ασφαλείας</h3>
+  <p class="note">Σώσε όλες τις ομάδες, τους αγώνες και τις ρυθμίσεις σε ένα αρχείο. Αν σβήσεις την εφαρμογή ή αλλάξεις κινητό, τα φέρνεις πίσω με «Επαναφορά».</p>
+  <div class="bar"><button class="pri" data-act="backup">Αποθήκευση αντιγράφου</button><button data-act="restore">Επαναφορά από αρχείο</button></div>
+  <input type="file" id="restfile" accept=".json,application/json,text/plain" hidden>
+  <p class="note" id="bknote"></p>`;
 }
 
 let tick=null;
@@ -818,6 +824,15 @@ app.addEventListener('click',e=>{
       for(let i=0;i<times&&m[s].players.length<MAXP;i++){const np=randomOne(m[s].players);m[s].players=[...m[s].players,np];if(t&&t.players.length<MAXP)t.players=[...t.players,{...np}]}
       put(m);if(t)put(t);V.side=s}
     saveLocal();render()}
+  else if(a==='backup'){
+    const data=JSON.stringify({app:'my-basket-team',v:1,at:new Date().toISOString(),items:S.items});
+    const fn=`my-basket-team-${today()}.json`;const blob=new Blob([data],{type:'application/json'});const note=document.getElementById('bknote');
+    const file=new File([blob],fn,{type:'application/json'});
+    if(downloads){downloads.save({filename:fn,data:blob}).then(()=>{note.textContent='Το αντίγραφο σώθηκε.'}).catch(()=>{note.textContent='Η αποθήκευση δεν έγινε.'})}
+    else if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:fn}).then(()=>{note.textContent='Έτοιμο. Κράτα το αρχείο κάπου ασφαλές (π.χ. Αρχεία ή email στον εαυτό σου).'}).catch(()=>{})}
+    else{const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download=fn;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);note.textContent='Το αρχείο κατέβηκε.'}
+  }
+  else if(a==='restore'){document.getElementById('restfile').click()}
   else if(a==='goHome')go({tab:V.tab,screen:'home'});
   else if(a==='tf'){V.tf=V.tf===b.dataset.v?'':b.dataset.v;saveLocal();render()}
   else if(a==='mf'){V.mf=V.mf===b.dataset.v?'':b.dataset.v;saveLocal();render()}
@@ -870,9 +885,22 @@ app.addEventListener('change',e=>{
     if(el.dataset.cfg)render();
     return;
   }
+  if(el.id==='restfile'){const f=el.files&&el.files[0];if(!f)return;const note=document.getElementById('bknote');
+    f.text().then(t=>{const j=JSON.parse(t);if(!j||!j.items)throw 0;
+      ask('Επαναφορά από το αντίγραφο; Θα προστεθούν οι ομάδες και οι αγώνες του αρχείου.','Επαναφορά',()=>{
+        for(const x of Object.values(j.items)){const cur=S.items[x.id];if(!cur||(x.upd||0)>=(cur.upd||0))put({...x})}
+        saveLocal();applyTheme();render();const n=document.getElementById('bknote');if(n)n.textContent='Η επαναφορά έγινε.'})
+    }).catch(()=>{note.textContent='Αυτό το αρχείο δεν είναι αντίγραφο της εφαρμογής.'});el.value='';return}
   if(el.hasAttribute('data-tadd')){if(!el.value)return;tourPend();V.pendTour.push(el.value);render();return}
   if(el.hasAttribute('data-sf')){V.sf=el.value;saveLocal();render();return}
   if(el.hasAttribute('data-st2')){V.st=el.value;saveLocal();render();return}
+  const tsl=el.closest('[data-tslot]');
+  if(tsl){const num=tsl.querySelector('.tsn').value.trim(),name=tsl.querySelector('.tsname').value.trim();
+    if(!name||el.classList.contains('tsn'))return;
+    const t=get(V.id);if(!t||t.players.length>=MAXP)return;
+    if(num&&t.players.some(p=>String(p.num)===num)){document.getElementById('perr').textContent='Ο αριθμός '+num+' υπάρχει ήδη.';return}
+    t.players=[...t.players,{id:uid('p'),num,name}];put(t);
+    render();const nx=app.querySelector('[data-tslot] .tsn');if(nx)nx.focus();return}
   const slot=el.closest('[data-slot]');
   if(slot){const num=slot.querySelector('.sn').value.trim(),name=slot.querySelector('.sname').value.trim();
     if(!name||(el.classList.contains('sn')))return;
