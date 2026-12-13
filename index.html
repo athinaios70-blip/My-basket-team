@@ -199,6 +199,8 @@ tr:last-child td{border-bottom:0}
 td.lead{font-weight:700;color:var(--or)}
 .mvp{display:grid;gap:2px;background:linear-gradient(90deg,#fff6d6,#fff);border:1px solid #f0d27a;border-radius:14px;padding:10px 14px;margin:6px 0 12px}.mvp .mvpb{font-size:13px;font-weight:800;color:#8a6400;letter-spacing:.03em}.mvp b{font-size:19px}.mvp small{color:var(--mute);font-size:14px}
 .tlogo{width:22px;height:22px;object-fit:contain;vertical-align:-5px;margin-right:6px;border-radius:4px;background:#fff}.tlogo.big{width:64px;height:64px;margin:0;border:1px solid var(--line);display:inline-grid;place-items:center;font-size:28px}.logorow{display:flex;gap:10px;align-items:center;margin:4px 0 8px}.logorow button{width:auto;flex:0 1 auto}
+.tbox{display:inline-flex;width:26px;height:24px;flex:0 0 26px;align-items:center;justify-content:center;margin-right:8px;vertical-align:-6px}.tbox .dot{margin:0}.tbox .tlogo{margin:0;width:24px;height:24px}
+td:has(>.tbox),.t:has(>.tbox),h3:has(>.tbox),.nm:has(>.tbox){display:flex;align-items:center}td:has(>.tbox){white-space:normal;text-align:left}
 .shareimg{width:100%;max-width:440px;display:block;margin:0 auto;border-radius:14px;box-shadow:0 6px 20px #0003}
 
 
@@ -272,7 +274,7 @@ const THEMES=[['orange','Πορτοκαλί','#d9531a','#ff7a3d','#fde6d9','#3d2
 const fgFor=h=>{const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return(0.299*r+0.587*g+0.114*b)>165?'#1d140e':'#fff'};
 const tcol=(x,side)=>x&&x.color||(x&&x.mine?'#e0561c':side==='away'?'#1f4fa8':'#6b7280');
 const dot=c=>`<span class="dot" style="background:${c}"></span>`;
-const tdot=(t,side)=>{const real=t&&(t.k==='team'?t:get(t.teamId));return real&&real.logo?`<img class="tlogo" src="${real.logo}" alt="">`:dot(tcol(t,side))};
+const tdot=(t,side)=>{const real=t&&(t.k==='team'?t:get(t.teamId));return`<span class="tbox">${real&&real.logo?`<img class="tlogo" src="${real.logo}" alt="">`:dot(tcol(t,side))}</span>`};
 const logo=acc=>`<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="18" y="10" width="64" height="42" rx="4" fill="#fff"/><rect x="18" y="10" width="64" height="42" rx="4" fill="none" stroke="${acc}" stroke-width="3"/><rect x="38" y="26" width="24" height="18" fill="none" stroke="${acc}" stroke-width="3"/><path d="M38 56l4 20h16l4-20M42 56l6 20M50 56v20M58 56l-6 20M40 66h20" stroke="#fff" stroke-width="1.6" fill="none" opacity=".9"/><ellipse cx="50" cy="56" rx="13" ry="3.5" fill="none" stroke="#ff6a1a" stroke-width="3.2"/><circle cx="70" cy="76" r="17" fill="#e8611a"/><path d="M70 59a17 17 0 0 1 0 34" fill="#c64d12"/><path d="M53 76h34M70 59v34M58 64c6 5 6 19 0 24M82 64c-6 5-6 19 0 24" stroke="#2a1a10" stroke-width="1.8" fill="none"/></svg>`;
 function applyTheme(){const th=THEMES.find(t=>t[0]===cfg().theme)||THEMES[0];const st=document.documentElement.style;st.setProperty('--or',`light-dark(${th[2]},${th[3]})`);st.setProperty('--orsoft',`light-dark(${th[4]},${th[5]})`);st.setProperty('--orb',th[6]);const h=document.getElementById('hlogo');if(h)h.innerHTML=logo(th[6])}
 const accNow=()=>(THEMES.find(t=>t[0]===cfg().theme)||THEMES[0])[2];
@@ -831,7 +833,7 @@ function vSettings(){
   <p class="note" style="text-align:center;margin-top:28px">My Basket Team · Έκδοση ${APPV}</p>`;
 }
 
-const APPV='1.1';
+const APPV='1.1.1';
 let tick=null,actx=null;
 function unlockAudio(){try{if(!actx){const A=window.AudioContext||window.webkitAudioContext;if(A)actx=new A()}if(actx&&actx.state==='suspended')actx.resume()}catch(e){}}
 function buzz(){try{navigator.vibrate&&navigator.vibrate([700,150,700])}catch(e){}
