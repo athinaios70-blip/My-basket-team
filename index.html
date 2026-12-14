@@ -238,6 +238,13 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:4px
 .sb .side{border-radius:14px;padding:6px 4px 8px;background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 55%,transparent),color-mix(in srgb,var(--tc) 12%,transparent))}
 .medal{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:11px;font-weight:800;color:#3a2a00;margin-right:6px;vertical-align:1px}
 .medal.m1{background:linear-gradient(135deg,#ffe27a,#d9a514)}.medal.m2{background:linear-gradient(135deg,#f1f1f1,#a9b0b8)}.medal.m3{background:linear-gradient(135deg,#f0b27a,#b0662a);color:#fff}
+.kavg{display:block;font-size:12px;color:var(--mute);margin-top:2px;font-weight:600}
+
+.micb{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));width:64px;height:64px;border-radius:50%;font-size:28px;background:var(--or);color:#fff;border:0;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:20;padding:0}
+.micb.on{background:#d22;animation:micp 1s infinite}
+@keyframes micp{0%,100%{box-shadow:0 0 0 0 rgba(221,34,34,.6)}50%{box-shadow:0 0 0 14px rgba(221,34,34,0)}}
+#vtoast{position:fixed;left:12px;right:90px;bottom:calc(88px + env(safe-area-inset-bottom));padding:12px 14px;border-radius:12px;font-weight:600;font-size:15px;z-index:30;display:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#vtoast.ok{background:#1f7a3a;color:#fff}#vtoast.bad{background:#7a1f1f;color:#fff}
 </style>
 </head>
 <body>
@@ -263,7 +270,7 @@ const app=document.getElementById('app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const MAXP=22, KEY='bball.v1';
-const DEF={theme:'orange',plus23:false,clock:false,periods:4,minutes:10,fouls:false,foulOut:5,teamBonus:5,stats:false,foulBlock:true,poss:true,tos:true,buzzer:true};
+const DEF={theme:'orange',plus23:false,clock:false,periods:4,minutes:10,fouls:false,foulOut:5,teamBonus:5,stats:false,foulBlock:true,poss:true,tos:true,buzzer:true,voice:false};
 const toKey=(per,c)=>{if(!c.clock)return'all';const h=c.periods===2?1:c.periods===8?4:2;return per<=h?'h1':per<=c.periods?'h2':'ot'+per};
 const toLimit=k=>k==='h1'?2:k==='h2'?3:k==='all'?5:1;
 const isOut=(m,pid,c)=>c.fouls&&c.foulBlock&&!((m.unl||{})[pid])&&(((m.f||{})[pid]||0)>=c.foulOut);
@@ -628,6 +635,7 @@ function vMatch(){
   h+=`<div class="bar"><button data-act="undo" ${(m.log||[]).length&&!m.done?'':'disabled'}>↶ Αναίρεση τελευταίου</button>${m.done?'<button data-act="reopen">Συνέχεια αγώνα</button>':'<button class="pri" data-act="finish">Τέλος αγώνα</button>'}</div>${m.done?`<div class="bar"><button class="favb ${m.fav?'on':''}" data-act="fav">${m.fav?'★ Στα αγαπημένα':'☆ Βάλ\'τον στα αγαπημένα'}</button></div>`:''}
   <div class="bar"><button class="ghost" data-act="summary">Σύνοψη και κοινοποίηση</button></div>
   <div class="bar"><button class="danger" data-act="delMatch">Διαγραφή αγώνα</button></div>`;
+  if(c.voice&&!m.done)h+=`<button class="micb" data-act="voice" aria-label="Καταγραφή με φωνή">🎤</button>`;
   return h;
 }
 function vLineup(){
@@ -685,7 +693,7 @@ function vSummary(){
   const canShare=!!(navigator.canShare&&navigator.share);
   let h=`<button class="homelnk" data-act="toMatch">‹ <u>Αγώνας</u></button><h2>Σύνοψη αγώνα</h2>${m.done?`<div class="bar"><button class="favb ${m.fav?'on':''}" data-act="fav">${m.fav?'★ Στα αγαπημένα':'☆ Βάλ\'τον στα αγαπημένα'}</button></div>`:''}
   <img id="shimg" class="shareimg" alt="Εικόνα αποτελέσματος ${esc(m.home.name)} ${teamScore(m,'home')} – ${teamScore(m,'away')} ${esc(m.away.name)}">
-  <div class="bar">${canShare?'<button class="pri" data-act="shareImg">📷 Στις Φωτογραφίες ή κοινοποίηση</button>':''}<button class="${canShare?'':'pri'}" data-act="copyText">Αντιγραφή αποτελέσματος</button>${downloads&&!canShare?'<button data-act="saveImg">Αποθήκευση εικόνας</button>':''}</div>
+  <div class="bar">${canShare?'<button class="pri" data-act="shareImg">📷 Στις Φωτογραφίες ή κοινοποίηση</button>':''}<button data-act="sheetPdf">📄 Φύλλο αγώνα (PDF)</button><button class="${canShare?'':'pri'}" data-act="copyText">Αντιγραφή αποτελέσματος</button>${downloads&&!canShare?'<button data-act="saveImg">Αποθήκευση εικόνας</button>':''}</div>
   <p class="note" id="shnote">${canShare?'Ανοίγει το μενού του κινητού: διάλεξε «Αποθήκευση εικόνας» για να μπει στις Φωτογραφίες, ή Viber, WhatsApp, Μηνύματα για να τη στείλεις. ':''}Η «Αντιγραφή αποτελέσματος» αντιγράφει το σκορ ως κείμενο για να το επικολλήσεις σε μήνυμα.${canShare?'':' Για την εικόνα, πάτα την παρατεταμένα και διάλεξε «Αποθήκευση στις Φωτογραφίες».'}</p>
   <textarea id="shtext" readonly style="display:none"></textarea>`;
   if(pp.length>1||(c.clock&&pp.length))h+=`<h3>Σκορ ανά περίοδο</h3><div class="scroll"><table><thead><tr><th>Ομάδα</th>${pp.map(x=>`<th>${perShort(x[0],c)}</th>`).join('')}<th>Σύνολο</th></tr></thead><tbody>${['home','away'].map((s,i)=>`<tr><td>${esc(m[s].name)}</td>${pp.map(x=>`<td>${x[i+1]}</td>`).join('')}<td class="lead">${teamScore(m,s)}</td></tr>`).join('')}</tbody></table></div>`;
@@ -719,6 +727,168 @@ async function drawShare(m){
   x.fillStyle='#e8611a';x.fillRect(0,H-18,W,18);
   img.src=cv.toDataURL('image/png');
   cv.toBlob(b=>{imgBlob=b},'image/png');
+}
+function pdfFromJpeg(jpg,pw,ph){
+  const enc=new TextEncoder();const parts=[];let len=0;const offs=[];
+  const add=d=>{const u=typeof d==='string'?enc.encode(d):d;parts.push(u);len+=u.length};
+  const obj=(n,s)=>{offs[n]=len;add(n+' 0 obj\n'+s+'\nendobj\n')};
+  const cs=`q ${pw} 0 0 ${ph} 0 0 cm /Im0 Do Q`;
+  add('%PDF-1.4\n');
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+  obj(3,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`);
+  offs[4]=len;add(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${jpg.w} /Height ${jpg.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.b.length} >>\nstream\n`);add(jpg.b);add('\nendstream\nendobj\n');
+  obj(5,`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`);
+  const xr=len;let t='xref\n0 6\n0000000000 65535 f \n';for(let i=1;i<=5;i++)t+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
+  add(t+`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF\n`);
+  return new Blob(parts,{type:'application/pdf'});
+}
+const pdfName=m=>'Φύλλο αγώνα '+imgName(m).replace(/\.png$/,'.pdf');
+async function makeSheetPdf(m){
+  try{await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))])}catch(e){}
+  const W=1240,H=1754,M=70,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  const c=cfg();const tour=m.tourId&&get(m.tourId);
+  const F=(w,s,f)=>`${w} ${s}px "${f||'Fira Sans'}",sans-serif`;
+  const fit=(t,max)=>{let s=String(t);while(x.measureText(s).width>max&&s.length>3)s=s.slice(0,-2)+'…';return s};
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);x.textBaseline='middle';
+  // header
+  x.fillStyle='#111';x.textAlign='left';x.font=F(800,46,'Fira Sans Condensed');x.fillText('ΦΥΛΛΟ ΑΓΩΝΑ',M,M+20);
+  x.textAlign='right';x.font=F(500,26);x.fillStyle='#444';x.fillText(fit((tour?tour.name:'Φιλικός αγώνας')+' · '+fmtDate(m.date)+(m.done?'':' · σε εξέλιξη'),W-2*M-330),W-M,M+20);
+  x.fillStyle='#e8611a';x.fillRect(M,M+52,W-2*M,5);
+  // score line
+  let y=M+130;const half=W/2;
+  ['home','away'].forEach((s,i)=>{const cx=i?half+250:half-250;x.textAlign='center';
+    x.fillStyle='#777';x.font=F(700,22);x.fillText(s==='home'?'ΓΗΠΕΔΟΥΧΟΣ':'ΦΙΛΟΞΕΝΟΥΜΕΝΗ',cx,y-30);
+    x.fillStyle=m[s].mine?tcol(m[s],s):'#111';x.font=F(700,36);x.fillText(fit(m[s].name,420),cx,y+12);
+    x.fillStyle='#111';x.font=F(800,90,'Fira Sans Condensed');x.fillText(String(teamScore(m,s)),cx,y+95)});
+  x.textAlign='center';x.fillStyle='#999';x.font=F(800,70,'Fira Sans Condensed');x.fillText('–',half,y+95);
+  y+=170;
+  // periods table
+  const pp=perList(m);
+  if(pp.length){const cols=pp.length+1;const cw=Math.min(110,(W-2*M-300)/cols);const tw=300+cw*cols;let x0=(W-tw)/2;
+    const cell=(t,cx,cy,b)=>{x.font=F(b?700:500,24);x.fillText(t,cx,cy)};
+    x.fillStyle='#f3efe9';x.fillRect(x0,y,tw,40);x.fillStyle='#555';x.textAlign='left';cell('Σκορ ανά περίοδο',x0+12,y+20,1);x.textAlign='center';
+    pp.forEach((p,j)=>cell(perShort(p[0],c),x0+300+cw*j+cw/2,y+20,1));cell('Σύνολο',x0+300+cw*pp.length+cw/2,y+20,1);
+    ['home','away'].forEach((s,i)=>{const ry=y+40+i*40;x.fillStyle='#111';x.textAlign='left';x.font=F(600,24);x.fillText(fit(m[s].name,280),x0+12,ry+20);x.textAlign='center';
+      pp.forEach((p,j)=>cell(String(p[i+1]),x0+300+cw*j+cw/2,ry+20));cell(String(teamScore(m,s)),x0+300+cw*pp.length+cw/2,ry+20,1);
+      x.strokeStyle='#ddd';x.lineWidth=1;x.beginPath();x.moveTo(x0,ry+40);x.lineTo(x0+tw,ry+40);x.stroke()});
+    y+=140}
+  const mv=mvpOf(m);if(mv){x.textAlign='center';x.fillStyle='#8a6400';x.font=F(700,26);x.fillText(fit('⭐ MVP: '+(mv.p.num?'#'+mv.p.num+' ':'')+mv.p.name+' ('+m[mv.sd].name+') · '+mvpLine(mv),W-2*M),half,y+10);y+=50}
+  // player tables
+  const sides=['home','away'];const lists=sides.map(s=>m[s].players.filter(p=>!p.abs));
+  const hasF=c.fouls||sides.some((s,i)=>lists[i].some(p=>(m.f||{})[p.id]));
+  const hasSt=k=>sides.some((s,i)=>lists[i].some(p=>(((m.st||{})[p.id]||{})[k]||0)>0));
+  const sc=STATS.filter(s=>c.stats||hasSt(s[0]));
+  const cols=[['Π',p=>m.pts[p.id]||0],...(hasF?[['Φ',p=>(m.f||{})[p.id]||0]]:[]),...sc.map(s=>[s[2],p=>((m.st||{})[p.id]||{})[s[0]]||0])];
+  const rows=lists[0].length+lists[1].length;const avail=H-y-M-60-2*(48+44+44+20);
+  const rh=Math.max(24,Math.min(40,Math.floor(avail/Math.max(1,rows))));const fs=Math.min(24,Math.round(rh*0.62));
+  const numW=70,nameW=W-2*M-numW-cols.length*80,colW=(W-2*M-numW-nameW)/cols.length;
+  sides.forEach((s,i)=>{const ps=lists[i];
+    x.fillStyle=tcol(m[s],s);x.fillRect(M,y,8,40);x.textAlign='left';x.fillStyle=m[s].mine?tcol(m[s],s):'#111';x.font=F(800,30);x.fillText(fit(m[s].name+' · '+teamScore(m,s),W-2*M-30),M+20,y+20);
+    if(c.tos&&m.to&&m.to[s]){const n=Object.values(m.to[s]).reduce((a,b)=>a+b,0);if(n){x.textAlign='right';x.fillStyle='#666';x.font=F(500,22);x.fillText('Τάιμ άουτ: '+n,W-M,y+20)}}
+    y+=48;
+    x.fillStyle='#f3efe9';x.fillRect(M,y,W-2*M,40);x.fillStyle='#555';x.font=F(700,22);x.textAlign='center';x.fillText('#',M+numW/2,y+20);x.textAlign='left';x.fillText('Παίκτης',M+numW,y+20);x.textAlign='center';
+    cols.forEach((cl,j)=>x.fillText(cl[0],M+numW+nameW+colW*j+colW/2,y+20));y+=40;
+    ps.forEach((p,k)=>{if(k%2){x.fillStyle='#faf8f5';x.fillRect(M,y,W-2*M,rh)}x.fillStyle='#111';x.font=F(500,fs);x.textAlign='center';x.fillText(p.num?String(p.num):'',M+numW/2,y+rh/2);
+      x.textAlign='left';x.fillText(fit(p.name,nameW-10),M+numW,y+rh/2);x.textAlign='center';
+      cols.forEach((cl,j)=>{const v=cl[1](p);x.fillStyle=v?'#111':'#bbb';x.font=F(j===0?700:500,fs);x.fillText(String(v),M+numW+nameW+colW*j+colW/2,y+rh/2)});y+=rh});
+    x.fillStyle='#111';x.fillRect(M,y,W-2*M,2);y+=4;x.font=F(700,fs);x.textAlign='left';x.fillText('Σύνολο',M+numW,y+rh/2);x.textAlign='center';
+    cols.forEach((cl,j)=>x.fillText(String(ps.reduce((a,p)=>a+cl[1](p),0)),M+numW+nameW+colW*j+colW/2,y+rh/2));y+=rh+36});
+  // legend + footer
+  x.textAlign='left';x.fillStyle='#666';x.font=F(400,20);
+  x.fillText(fit('Π πόντοι'+(hasF?', Φ φάουλ':'')+sc.map(s=>', '+s[2]+' '+s[1].toLowerCase()).join(''),W-2*M),M,H-M-30);
+  x.textAlign='right';x.fillStyle='#999';x.fillText('My Basket Team',W-M,H-M+5);
+  const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',0.92));const b=new Uint8Array(await blob.arrayBuffer());
+  return pdfFromJpeg({b,w:W,h:H},595.28,841.89);
+}
+const SRec=window.SpeechRecognition||window.webkitSpeechRecognition;
+const vnorm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ς/g,'σ').replace(/[^a-zα-ω0-9+ ]/g,' ').replace(/\s+/g,' ').trim();
+const NUMW={'μηδεν':0,'ενα':1,'ενασ':1,'μια':1,'μια':1,'δυο':2,'δυο':2,'τρια':3,'τρεισ':3,'τεσσερα':4,'τεσσερισ':4,'πεντε':5,'εξι':6,'εφτα':7,'επτα':7,'οχτω':8,'οκτω':8,'εννια':9,'εννεα':9,'δεκα':10,'εντεκα':11,'δωδεκα':12,'εικοσι':20,'τριαντα':30,'σαραντα':40,'πενηντα':50,'εξηντα':60,'εβδομηντα':70,'ογδοντα':80,'ενενηντα':90};
+function vNums(s){// turn number words into digits, joining tens+units and δεκα+units
+  const w=s.split(' ');const out=[];
+  for(let i=0;i<w.length;i++){let t=w[i];
+    if(/^δεκα([α-ω]+)$/.test(t)&&NUMW[t.slice(4)]!=null&&NUMW[t.slice(4)]<10){out.push(String(10+NUMW[t.slice(4)]));continue}
+    if(NUMW[t]!=null){let v=NUMW[t];
+      if(v===10&&NUMW[w[i+1]]!=null&&NUMW[w[i+1]]<10){v+=NUMW[w[++i]]}
+      else if(v>=20&&v%10===0&&NUMW[w[i+1]]!=null&&NUMW[w[i+1]]<10&&NUMW[w[i+1]]>0){v+=NUMW[w[++i]]}
+      out.push(String(v));continue}
+    out.push(t)}
+  return out.join(' ');
+}
+const VACT=[
+  ['undo',/(?:^| )(αναιρεσ|ακυρω|ακυρο|λαθοσ)/],
+  ['to',/(?:^| )(ταιμ ?αουτ|τ[αά]ιμαουτ|timeout|time out)/],
+  ['fx',/(?:^| )(αστοχ|χαμεν[α-ωa-z]* βολ|βολ[α-ωa-z]* (εξω|χαμεν|αστοχ))/],
+  ['fm',/(?:^| )(ευστοχ|βολ[α-ωa-z]* (μεσα|ευστοχ)|βολ[α-ωa-z]*$|βολ[α-ωa-z]* )/],
+  ['f',/(?:^| )(φαουλ|foul)/],
+  ['r',/(?:^| )(ριμπαουντ|ριμπ|rebound)/],
+  ['a',/(?:^| )(ασιστ|πασα|assist)/],
+  ['s',/(?:^| )(κλεψιμ|κλεψι|κλεψε|steal)/],
+  ['b',/(?:^| )(κοψιμ|κοψε|μπλοκ|ταπα|block)/],
+  ['p3',/(?:^| )(τριποντ|τρι ποντ|3 ?ποντ[α-ωa-z]*|3αρι|τριαρι)/],
+  ['p2',/(?:^| )(διποντ|καλαθι|2 ?ποντ[α-ωa-z]*|διαρι)/],
+  ['p1',/(?:^| )(1 ποντ[α-ωa-z]*|ποντοσ)/],
+  ['m1',/(?:^| )(πλην|μειον|αφαιρεσ|βγαλε)/],
+];
+const VLAB={f:'Φάουλ',r:'Ριμπάουντ',a:'Ασίστ',s:'Κλέψιμο',b:'Κόψιμο',fm:'Βολή εύστοχη',fx:'Βολή άστοχη',p1:'+1 πόντος',p2:'+2 πόντοι',p3:'+3 πόντοι'};
+function vParse(m,raw){
+  const c=cfg();let s=vNums(vnorm(raw));
+  let act=null;for(const[k,re]of VACT){if(k==='m1')continue;if(re.test(s)){act=k;break}}
+  if(act==='undo')return{act};
+  // which side
+  let side=null;
+  if(/(?:^| )(γηπεδουχ|home|εντοσ)/.test(s))side='home';else if(/(?:^| )(φιλοξενουμεν|visitor|αντιπαλ|εκτοσ εδρασ)/.test(s))side='away';
+  if(!side){for(const sd of['home','away']){const ws=vnorm(m[sd].name).split(' ').filter(x=>x.length>=4);if(ws.some(x=>s.includes(x.slice(0,Math.max(4,x.length-2))))){side=sd;break}}}
+  if(act==='to')return{act,side:side||V.side||(m.home.mine?'home':m.away.mine?'away':'home')};
+  // remove count words before ποντ
+  let nums=[...s.matchAll(/(?:^| )(\d{1,3})\b/g)].map(x=>({n:+x[1],i:x.index,len:x[0].length}));
+  const pm=s.match(/(?:^| )([123]) ?ποντ/);if(pm&&!act){act='p'+pm[1]}
+  if(pm)nums=nums.filter(x=>!(x.i===pm.index));
+  if(act&&act[0]==='p')nums=nums.filter(x=>!(String(x.n)===act[1]&&new RegExp('\\b'+x.n+' ?ποντ').test(s.slice(x.i))));
+  if(!act&&/(?:^| )ποντ/.test(s))act='p1';
+  if(!act)return{err:'Δεν κατάλαβα τι να γράψω (π.χ. φάουλ, καλάθι, τρίποντο, ριμπάουντ).'};
+  const pool=sd=>m[sd].players.filter(p=>!p.abs);
+  const sides=side?[side]:['home','away'];
+  let cands=[];
+  if(nums.length){const n=String(nums[nums.length-1].n);for(const sd of sides)for(const p of pool(sd))if(String(p.num)===n)cands.push({p,sd})}
+  if(!cands.length){const toks=s.split(' ').filter(x=>x.length>=3);
+    for(const sd of sides)for(const p of pool(sd)){const pn=vnorm(p.name).split(' ').filter(x=>x.length>=3);if(pn.some(a=>toks.some(t=>t===a||(a.length>=5&&t.length>=5&&a.slice(0,a.length-2)===t.slice(0,a.length-2)))))cands.push({p,sd})}}
+  if(cands.length>1){const cur=V.side;const f=cands.filter(x=>x.sd===cur);if(f.length===1)cands=f}
+  if(cands.length>1){const exact=cands.filter(x=>{const pn=vnorm(x.p.name);return s.includes(pn)});if(exact.length===1)cands=exact}
+  if(!cands.length)return{act,err:nums.length?`Δεν βρήκα παίκτη με νούμερο ${nums[nums.length-1].n}${side?' στην ομάδα «'+m[side].name+'»':''}.`:'Δεν κατάλαβα ποιος παίκτης. Πες το νούμερο της φανέλας.'};
+  if(cands.length>1)return{act,err:'Βρήκα πολλούς: '+cands.slice(0,4).map(x=>(x.p.num?'#'+x.p.num+' ':'')+x.p.name+' ('+m[x.sd].name+')').join(', ')+'. Πες και την ομάδα ή το νούμερο.'};
+  return{act,p:cands[0].p,sd:cands[0].sd};
+}
+let vtT=null;
+function vToast(msg,ok){let el=document.getElementById('vtoast');if(!el){el=document.createElement('div');el.id='vtoast';el.setAttribute('role','status');document.body.appendChild(el)}
+  el.className=ok?'ok':'bad';el.textContent=msg;el.style.display='block';clearTimeout(vtT);vtT=setTimeout(()=>{el.style.display='none'},ok?2600:4500)}
+function vRun(alts){
+  const m=get(V.id);if(!m||m.done||V.screen!=='match')return;const c=cfg();
+  let r=null,heard=alts[0]||'';
+  for(const a of alts){const x=vParse(m,a);if(!x.err){r=x;heard=a;break}if(!r)r=x}
+  if(!r||r.err){vToast('🎤 «'+heard+'» · '+(r&&r.err||'Δεν κατάλαβα.'),false);return}
+  if(r.act==='undo'){const u=app.querySelector('[data-act="undo"]');if(u&&!u.disabled){u.click();vToast('🎤 Αναίρεση τελευταίου ✓',true)}else vToast('🎤 Δεν υπάρχει κάτι για αναίρεση.',false);return}
+  if(r.act==='to'){const n=((m.to||{})[r.side]||{})[toKey(m.per||1,c)]||0,L=toLimit(toKey(m.per||1,c));if(n>=L){vToast('🎤 Η ομάδα «'+m[r.side].name+'» δεν έχει άλλο τάιμ άουτ.',false);return}
+    apply(m,'@'+r.side,1,'to',m.per||1,true);if(m.clk&&m.clk.at)m.clk={left:clkLeft(m),at:null};put(m);render();vToast('🎤 Τάιμ άουτ: '+m[r.side].name+' ✓',true);return}
+  const pid=r.p.id;const pos=r.act[0]==='p'||r.act==='f'||STATS.some(s=>s[0]===r.act);
+  if(pos&&isOut(m,pid,c)){vToast('🎤 Ο '+(r.p.num?'#'+r.p.num+' ':'')+r.p.name+' έχει '+c.foulOut+' φάουλ και είναι εκτός αγώνα. Πάτα το κουμπί του για ξεκλείδωμα.',false);return}
+  const ok=r.act[0]==='p'?apply(m,pid,+r.act[1],'p',null,true):apply(m,pid,1,r.act,null,true);
+  if(!ok){vToast('🎤 Δεν έγινε η καταγραφή.',false);return}
+  put(m);V.side=r.sd;saveLocal();render();flash(pid);
+  const extra=r.act==='f'?' ('+((m.f||{})[pid]||0)+'ο)':'';
+  vToast('🎤 '+VLAB[r.act]+extra+': '+(r.p.num?'#'+r.p.num+' ':'')+r.p.name+' · '+m[r.sd].name+' ✓',true);
+}
+let vRec=null;
+function vListen(btn){
+  if(!SRec){vToast('Αυτό το κινητό ή πρόγραμμα δεν υποστηρίζει φωνή.',false);return}
+  if(vRec){try{vRec.stop()}catch(e){}return}
+  const rec=new SRec();vRec=rec;rec.lang='el-GR';rec.interimResults=false;rec.maxAlternatives=4;rec.continuous=false;
+  const set=on=>{const b=document.querySelector('[data-act="voice"]');if(b)b.classList.toggle('on',on)};
+  set(true);
+  rec.onresult=e=>{const res=e.results[0];const alts=[];for(let i=0;i<res.length;i++)alts.push(res[i].transcript);vRun(alts)};
+  rec.onerror=e=>{vToast(e.error==='not-allowed'||e.error==='service-not-allowed'?(window.self!==window.top?'🎤 Εδώ μέσα (στο Claude) δεν επιτρέπεται το μικρόφωνο. Δοκίμασέ το από την εφαρμογή του κινητού.':'🎤 Δεν επιτράπηκε το μικρόφωνο. Δώσε άδεια για μικρόφωνο και αναγνώριση ομιλίας, και άνοιξε την Υπαγόρευση (Ρυθμίσεις → Γενικά → Πληκτρολόγιο).'):e.error==='no-speech'?'🎤 Δεν άκουσα τίποτα.':e.error==='network'?'🎤 Η φωνή θέλει ίντερνετ.':'🎤 Σφάλμα φωνής ('+e.error+').',false)};
+  rec.onend=()=>{vRec=null;set(false)};
+  try{rec.start()}catch(e){vRec=null;set(false);vToast('🎤 Δεν ξεκίνησε το μικρόφωνο.',false)}
 }
 function statMatches(){
   const f=V.sf||'all';
@@ -777,7 +947,7 @@ function vPlayer(){
   const o=totalsFor(tid,ms).find(x=>x.id===pid)||{g:0,p:0,f:0,r:0,a:0,s:0,b:0,fm:0,fx:0};
   const has=k=>o[k]>0;
   let h=`${backLnk()}<h2>${esc(pl.num?'#'+pl.num+' ':'')}${esc(pl.name)}</h2>
-  <div class="kpis">${[['Αγώνες',o.g],['Πόντοι',o.p],['Μ.Ο. πόντων',avg(o.p,o.g)],...(has('f')?[['Φάουλ',o.f]]:[]),...STATS.filter(x=>has(x[0])).map(x=>[x[1],o[x[0]]]),...((o.fm||0)+(o.fx||0)?[['Βολές %',Math.round(100*o.fm/(o.fm+o.fx))+'%']]:[])].map(k=>`<div><b>${k[1]}</b><span>${k[0]}</span></div>`).join('')}</div>
+  <div class="kpis">${[['Αγώνες',o.g],['Πόντοι',o.p],['Μ.Ο. πόντων',avg(o.p,o.g)],...(has('f')?[['Φάουλ',o.f,avg(o.f,o.g)]]:[]),...STATS.filter(x=>has(x[0])).map(x=>[x[1],o[x[0]],avg(o[x[0]],o.g)]),...((o.fm||0)+(o.fx||0)?[['Βολές %',Math.round(100*o.fm/(o.fm+o.fx))+'%']]:[])].map(k=>`<div><b>${k[1]}</b><span>${k[0]}</span>${k[2]!=null?`<small class="kavg">ΜΟ ${k[2]}</small>`:''}</div>`).join('')}</div>
   <h3>Αγώνα με τον αγώνα</h3>`;
   if(!ms.length)return h+`<p class="note">Δεν έχει παίξει σε ολοκληρωμένο αγώνα εδώ.</p>`;
   const mx=Math.max(1,...ms.map(m=>m.pts[pid]||0));
@@ -815,6 +985,7 @@ function vSettings(){
   <div class="opt">${sw('buzzer','Κόρνα στο τέλος της περιόδου','Ήχος και δόνηση όταν το χρονόμετρο φτάσει 0:00. Θέλει ανοιχτό ήχο στο κινητό.')}</div>
   <div class="opt">${sw('poss','Βέλος κατοχής','Δύο βελάκια ◀ ▶ στον πίνακα. Πατάς αυτό που δείχνει την ομάδα που παίρνει την επόμενη μπάλα μεταξύ και γίνεται κόκκινο. Γυρίζει μόνο του σε κάθε νέα περίοδο.')}</div>
   <div class="opt">${sw('stats','Ριμπάουντ, ασίστ, κλεψίματα, κοψίματα, βολές','Πατάς το όνομα του παίκτη και ανοίγει καρτέλα με τα στατιστικά του.')}</div>
+  <div class="opt">${sw('voice','🎤 Καταγραφή με φωνή (δοκιμαστικό)','Κουμπί μικροφώνου στην οθόνη αγώνα. Το πατάς και λες π.χ. «φάουλ 81», «καλάθι 23», «τρίποντο Γιώργος», «ριμπάουντ 7 φιλοξενούμενοι», «τάιμ άουτ», «αναίρεση». Θέλει ίντερνετ και άδεια μικροφώνου.'+(SRec?'':' ⚠️ Σε αυτή τη συσκευή ή εδώ μέσα δεν υποστηρίζεται.'))}</div>
   <h3>Πάντα διαθέσιμα, εκτός αγώνα</h3>
   <div class="list">
   <div class="card"><div class="t">Βαθμολογία τουρνουά</div><div class="s">Στη σελίδα κάθε τουρνουά: νίκες, ήττες, διαφορά πόντων, βαθμοί.</div></div>
@@ -833,7 +1004,7 @@ function vSettings(){
   <p class="note" style="text-align:center;margin-top:28px">My Basket Team · Έκδοση ${APPV}</p>`;
 }
 
-const APPV='1.1.1';
+const APPV='1.2';
 let tick=null,actx=null;
 function unlockAudio(){try{if(!actx){const A=window.AudioContext||window.webkitAudioContext;if(A)actx=new A()}if(actx&&actx.state==='suspended')actx.resume()}catch(e){}}
 function buzz(){try{navigator.vibrate&&navigator.vibrate([700,150,700])}catch(e){}
@@ -1001,6 +1172,7 @@ app.addEventListener('click',e=>{
     apply(m,'@'+sd,1,'to',m.per||1,true);if(m.clk&&m.clk.at)m.clk={left:clkLeft(m),at:null};put(m);render()}
   else if(a==='logoPick'){document.getElementById('logofile').click()}
   else if(a==='logoDel'){const t=get(V.id);if(!t)return;ask('Αφαίρεση του σήματος της ομάδας;','Αφαίρεση',()=>{const t2=get(V.id);delete t2.logo;put(t2);render()})}
+  else if(a==='voice'){vListen(b)}
   else if(a==='poss'){const m=get(V.id);if(!m||m.done)return;const sd=b.dataset.side;m.poss=m.poss===sd?null:sd;put(m);render()}
   else if(a==='nextPer'){const m=get(V.id);const c=cfg();ensureClock(m,c);const nx=()=>{m.per=(m.per||1)+1;if(c.poss&&m.poss)m.poss=m.poss==='home'?'away':'home';m.clk={left:(m.per>c.periods?5:c.minutes)*60000,at:null};put(m);render()};if(clkLeft(m)>0)ask('Να περάσει στην επόμενη περίοδο; Το χρονόμετρο δείχνει ακόμα '+fmtClk(clkLeft(m))+'.','Επόμενη',nx);else nx()}
   else if(a==='lateAdd'){const m=get(V.id);const side=V.side&&m[V.side]?V.side:(m.home.mine?'home':m.away.mine?'away':'home');const num=document.getElementById('lnum').value.trim(),name=document.getElementById('lname').value.trim();if(!num&&!name)return;m[side].players=[...m[side].players,{id:uid('p'),num,name}];put(m);V.side=side;render()}
@@ -1016,6 +1188,9 @@ app.addEventListener('click',e=>{
   else if(a==='shareImg'){const m=get(V.id);if(!imgBlob)return;const f=new File([imgBlob],imgName(m),{type:'image/png'});const d={files:[f]};const nt=document.getElementById('shnote');
     const fb=()=>{if(downloads)downloads.save({filename:f.name,data:imgBlob}).then(()=>{nt.textContent='Η εικόνα σώθηκε στα Αρχεία/Λήψεις. Για τις Φωτογραφίες, πάτα την εικόνα παρατεταμένα.'}).catch(()=>{nt.textContent='Πάτα την εικόνα παρατεταμένα και διάλεξε «Αποθήκευση στις Φωτογραφίες».'});else nt.textContent='Πάτα την εικόνα παρατεταμένα και διάλεξε «Αποθήκευση στις Φωτογραφίες».'};
     try{if(navigator.canShare(d))navigator.share(d).catch(e=>{if(!e||e.name!=='AbortError')fb()});else fb()}catch(err){fb()}}
+  else if(a==='sheetPdf'){const m=get(V.id);const nt=document.getElementById('shnote');b.disabled=true;makeSheetPdf(m).then(pdf=>{b.disabled=false;const fn=pdfName(m);const f=new File([pdf],fn,{type:'application/pdf'});const d={files:[f]};
+    const fb=()=>{if(downloads)downloads.save({filename:fn,data:pdf}).then(()=>{nt.textContent='Το φύλλο αγώνα σώθηκε στα Αρχεία/Λήψεις.'}).catch(()=>{nt.textContent='Η αποθήκευση του PDF δεν έγινε.'});else{const u=URL.createObjectURL(pdf);const l=document.createElement('a');l.href=u;l.download=fn;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);nt.textContent='Το φύλλο αγώνα κατέβηκε ως PDF.'}};
+    try{if(navigator.canShare&&navigator.canShare(d))navigator.share(d).catch(e=>{if(!e||e.name!=='AbortError')fb()});else fb()}catch(err){fb()}}).catch(()=>{b.disabled=false;nt.textContent='Δεν μπόρεσα να φτιάξω το PDF.'})}
   else if(a==='saveImg'){if(!downloads||!imgBlob)return;const m=get(V.id);downloads.save({filename:imgName(m),data:imgBlob}).catch(()=>{document.getElementById('shnote').textContent='Η αποθήκευση δεν έγινε. Πάτα παρατεταμένα την εικόνα για να την αποθηκεύσεις.'})}
   else if(a==='delMatch'){const m=get(V.id);ask('Διαγραφή του αγώνα '+m.home.name+' – '+m.away.name+';','Διαγραφή',()=>{remove(m.id);go(V.ret||{tab:'matches'})})}
 });
