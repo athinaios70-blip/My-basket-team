@@ -130,7 +130,7 @@ nav button.on{color:var(--or)}
 .tabs button.on{background:var(--or);border-color:var(--or);color:#fff}
 .pl{display:grid;grid-template-columns:18px 40px minmax(0,1fr) auto auto;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;margin-bottom:8px}
 .pl .no{font-family:"Fira Sans Condensed",sans-serif;font-weight:800;font-size:22px;color:var(--or);text-align:center}
-.pl .who{font-weight:600;overflow-wrap:anywhere;line-height:1.25;background:none;padding:0;min-height:0;text-align:left;border-radius:6px}
+.pl .who{font-weight:700;font-size:20px;overflow-wrap:anywhere;line-height:1.25;background:none;padding:0;min-height:0;text-align:left;border-radius:6px}
 .pl .who small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
 .pl .pts{font-family:"Fira Sans Condensed",sans-serif;font-weight:800;font-size:26px;min-width:2ch;text-align:right;font-variant-numeric:tabular-nums}
 .btns{display:flex;gap:6px}
@@ -212,7 +212,7 @@ td:has(>.tbox),.t:has(>.tbox),h3:has(>.tbox),.nm:has(>.tbox){display:flex;align-
 .dots i.y{background:#ffd21f}.dots i.o{background:#ff8a1f}.dots i.r{background:#ff3b30;box-shadow:0 0 8px #ff3b30aa}
 .dots i.t{background:#4fc3f7;box-shadow:0 0 6px #4fc3f7aa}.tob{min-height:0;padding:2px 6px;margin-top:4px;background:transparent;border:0;display:grid;justify-items:center;gap:3px;color:inherit}.tob .tl{font-size:12px;color:#c9b5a6;font-weight:700;letter-spacing:.03em}
 .dots b{font-size:12px;color:#ff8a7a;margin-left:2px}
-.pl .who small.tapme{display:block;width:fit-content;margin-top:3px;background:var(--orsoft);color:var(--or);border-radius:99px;padding:1px 9px;font-weight:700;font-size:12px}
+.pl .who small.tapme{display:block;width:fit-content;margin-top:3px;background:var(--orsoft);color:var(--or);border-radius:99px;padding:3px 12px;font-weight:800;font-size:15px}
 .hint{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:var(--orsoft);border:1px dashed var(--or);border-radius:12px;padding:8px 10px;margin:0 0 10px;font-size:14px}
 .hint>span{font-size:22px}
 .board .top .bdate{color:#fff;font-weight:700;text-align:center}
@@ -243,7 +243,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:4px
 .pl.oncourt{border-left:5px solid #2fa35a}.pl.bench{opacity:.62}
 .pl.subin{background:light-dark(#d9f5e1,#123a20);border-color:#2fa35a}.pl.subout{background:light-dark(#fde0e0,#3a1414);border-color:#e05252;border-left:5px solid #e05252;opacity:1}
 .chip.cout{border-color:#e05252;background:light-dark(#fde0e0,#3a1414)}.chip.cin{border-color:#2fa35a;background:light-dark(#d9f5e1,#123a20)}
-.mins{display:block;font-size:12px;color:var(--mute);font-weight:600;font-variant-numeric:tabular-nums}
+.mins{display:block;margin-top:3px;font-size:11px;color:var(--mute);font-weight:600;font-variant-numeric:tabular-nums}
 .fivebar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px}
 .benchh{font-size:13px;font-weight:800;color:var(--mute);margin:14px 4px 6px;letter-spacing:.04em}
 .fpick{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
@@ -252,8 +252,19 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:4px
 .micb{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));width:64px;height:64px;border-radius:50%;font-size:28px;background:var(--or);color:#fff;border:0;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:20;padding:0}
 .micb.on{background:#d22;animation:micp 1s infinite}
 @keyframes micp{0%,100%{box-shadow:0 0 0 0 rgba(221,34,34,.6)}50%{box-shadow:0 0 0 14px rgba(221,34,34,0)}}
+body.pinfull .board{position:sticky;top:0;z-index:6;margin-top:0}body.pinfull .tabs{top:calc(var(--bh,300px) - 1px)}body.pinfull #vtoast.top{top:calc(var(--bh,300px) + 54px)}
+.minib{position:fixed;left:0;right:0;top:0;z-index:25;display:none;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;background:var(--board,#1b120c);color:#fff;padding:6px 12px;padding-top:max(6px,env(safe-area-inset-top));box-shadow:0 4px 14px #0006;border-bottom:3px solid #d8320a}
+body.minion .minib{display:grid}body.minion #vtoast.top{top:calc(66px + env(safe-area-inset-top))}body.minion .tabs{top:calc(58px + env(safe-area-inset-top))}
+.minib .ms{display:flex;align-items:center;gap:8px;min-width:0}.minib .ms:last-child{flex-direction:row-reverse}
+.minib .mn{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}.minib .ms:last-child .mn{text-align:right}.minib .mn.mine{color:#8fb8ff}
+.minib .md{font-family:"Fira Sans Condensed",sans-serif;font-weight:800;font-size:30px;line-height:1;background:#000;border-radius:8px;padding:4px 8px;min-width:48px;text-align:center}
+.minib .mm{display:flex;flex-direction:column;align-items:center;gap:2px}.minib .mp{font-size:12px;font-weight:700;color:#ffb27a}
+.minib .mc{font-family:"Fira Sans Condensed",sans-serif;font-weight:800;font-size:18px;background:#000;border-radius:6px;padding:2px 6px;color:#ffd7a8}
+body:not([data-seg=classic]) .minib .md,body:not([data-seg=classic]) .minib .mc{font-family:DSEG7,monospace;font-weight:700}
+body:not([data-seg=classic]) .minib .md{color:var(--segc);font-size:24px;padding:7px 8px}
+body:not([data-seg=classic]) .minib .mc{color:#ff3b2f;font-size:15px;padding:4px 6px}
 #vtoast{position:fixed;left:12px;right:90px;bottom:calc(88px + env(safe-area-inset-bottom));padding:12px 14px;border-radius:12px;font-weight:600;font-size:15px;z-index:30;display:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-#vtoast.ok{background:#1f7a3a;color:#fff}#vtoast.bad{background:#7a1f1f;color:#fff}
+#vtoast.ok{background:#1f7a3a;color:#fff}#vtoast.top{top:calc(8px + env(safe-area-inset-top));bottom:auto;right:12px;pointer-events:none;text-align:center;opacity:.97}#vtoast.bad{background:#7a1f1f;color:#fff}
 
 @font-face{font-family:DSEG7;src:url(data:font/woff2;base64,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) format('woff2');font-weight:700;font-display:block}
 .sgx{display:inline-grid}.sgx>*{grid-area:1/1;text-align:right}.sgx .gh{opacity:.13;text-shadow:none}
@@ -264,10 +275,12 @@ body[data-seg=yellow]{--segc:#ffd21a}body[data-seg=green]{--segc:#3dff6e}body[da
 body:not([data-seg=classic]) .sb .digits,body:not([data-seg=classic]) .sb .clk{color:var(--segc);text-shadow:0 0 10px color-mix(in srgb,var(--segc) 60%,transparent)}
 body:not([data-seg=classic]) .sb .clk{color:#ff3b2f;text-shadow:0 0 10px #ff3b2f99}
 .entb{display:inline-block;background:light-dark(#e3ecff,#1b2a4a);color:light-dark(#1f4fa8,#9fbaf5);border-radius:99px;padding:0 7px;font-size:11px;font-weight:800;margin-left:2px}
+.entb{font-size:14px;padding:1px 9px;border:0}.entb.e1{background:#2fa35a;color:#fff}.entb.e2{background:#2f7de1;color:#fff}.entb.e3{background:#f08c00;color:#fff}.entb.e4{background:#d62828;color:#fff}.mins .entb{font-size:11px;padding:0 7px}
 .help{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;margin:16px 0}.help summary{-webkit-tap-highlight-color:transparent;outline:none;user-select:none;-webkit-user-select:none;min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
 .help dt{font-weight:800;margin-top:10px}.help dd{margin:2px 0 0;color:var(--mute);font-size:14px;line-height:1.4}.help dl{margin:0 0 14px}.help summary:focus,.help summary:focus-visible{outline:none;box-shadow:none;background:none}.help,.help *{-webkit-tap-highlight-color:transparent}
 .segpick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.segpick button{background:#000;border:3px solid transparent;border-radius:12px;padding:10px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:84px}
 .segpick button span{font-size:30px;line-height:1;font-weight:800}.segpick button small{color:#ddd;font-size:11px;font-weight:600}.segpick button.on{border-color:var(--or)}
+html,body{touch-action:manipulation}button,a,input,select,label,summary,.pl,.btns{touch-action:manipulation}button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 </head>
 <body>
@@ -293,7 +306,7 @@ const app=document.getElementById('app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const MAXP=22, KEY='bball.v1';
-const DEF={theme:'orange',plus23:false,clock:false,periods:4,minutes:10,fouls:false,foulOut:5,teamBonus:5,stats:false,foulBlock:true,poss:true,tos:true,buzzer:true,voice:false,five:false,seg:'yellow'};
+const DEF={theme:'orange',plus23:false,clock:false,periods:4,minutes:10,fouls:false,foulOut:5,teamBonus:5,stats:false,foulBlock:true,poss:true,tos:true,buzzer:true,voice:false,five:false,pin:'full',seg:'yellow'};
 const toKey=(per,c)=>{if(!c.clock)return'all';const h=c.periods===2?1:c.periods===8?4:2;return per<=h?'h1':per<=c.periods?'h2':'ot'+per};
 const toLimit=k=>k==='h1'?2:k==='h2'?3:k==='all'?5:1;
 const isOut=(m,pid,c)=>c.fouls&&c.foulBlock&&!((m.unl||{})[pid])&&(((m.f||{})[pid]||0)>=c.foulOut);
@@ -410,8 +423,8 @@ function parentOf(v){const s=v.screen;
   if(s==='tourEdit')return v.id?{tab:'tours',screen:'tour',id:v.id}:{tab:'tours'};
   if(s==='team')return v.ret||{tab:'teams'};
   if(s==='friendly')return{tab:'matches'};
-  if(s==='match'){if(v.ret)return v.ret;const m=get(v.id);return m&&m.tourId?{tab:'tours',screen:'tour',id:m.tourId}:{tab:'matches'}}
-  if(s==='lineup'||s==='summary'){if(s==='summary'&&v.fromStats&&v.ret)return v.ret;if(v.ret&&v.ret.screen==='match')return v.ret;const m=get(v.id);const r=v.ret&&v.ret.screen!=='match'?v.ret:(m&&m.tourId?{tab:'tours',screen:'tour',id:m.tourId}:null);return{tab:v.tab==='stats'?'matches':v.tab,screen:'match',id:v.id,ret:r}}
+  if(s==='match'){const m=get(v.id);if(v.ret&&v.ret.screen==='team')return v.ret;if(m&&m.tourId)return v.ret&&v.ret.tab==='matches'?v.ret:{tab:'matches',mf:'tr'};return v.ret||{tab:'matches'}}
+  if(s==='lineup'||s==='summary'){if(s==='summary'&&v.fromStats&&v.ret)return v.ret;if(v.ret&&v.ret.screen==='match')return v.ret;const m=get(v.id);const r=v.ret&&v.ret.screen!=='match'?v.ret:null;return{tab:v.tab==='stats'?'matches':v.tab,screen:'match',id:v.id,ret:r}}
   if(s==='player')return v.ret||{tab:'stats',sv:v.sv,sf:v.sf,st:v.st,ss:v.ss};
   return HI>0?HS[HI-1]:{tab:v.tab,screen:'home'};
 }
@@ -444,6 +457,9 @@ function apply(m,pid,d,type,per,log){
 }
 const clkLeft=m=>{const k=m.clk;if(!k)return 0;return Math.max(0,k.at?k.left-(Date.now()-k.at):k.left)};
 const fmtClk=ms=>{const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const benchLock=(m,pid)=>{if(m.done)return false;const sd=sideOf(m,pid);return hasFive(m,sd)&&!onCourt(m,pid)};
+function benchMsg(m,pid){const sd=sideOf(m,pid);const p=m[sd].players.find(x=>x.id===pid);let el=document.getElementById('vtoast');if(!el){el=document.createElement('div');el.id='vtoast';el.setAttribute('role','status');document.body.appendChild(el)}el.className='bad top';el.innerHTML=`🔒 ${p&&p.num?'#'+esc(p.num)+' ':''}${esc(p?p.name:'Ο παίκτης')} είναι στον πάγκο.`;el.style.display='block';clearTimeout(vtT);vtT=setTimeout(()=>{el.style.display='none'},3000)}
+const canPrev=m=>!m.done&&m.pprev&&m.pprev.per===(m.per||1)-1&&!(m.log||[]).some(e=>e[3]===m.per)&&!(m.clk&&m.clk.at)&&clkLeft(m)>=(m.plen||0);
 function ensureClock(m,c){if(!m.per)m.per=1;if(!m.clk){m.clk={left:c.minutes*60000,at:null};m.plen=c.minutes*60000}}
 const SEGC=[['classic','Λευκά (κλασικά)','#ffffff'],['yellow','Κίτρινα','#ffd21a'],['green','Πράσινα','#3dff6e'],['red','Κόκκινα','#ff3b2f']];
 const segOn=()=>cfg().seg&&cfg().seg!=='classic';
@@ -549,6 +565,9 @@ function vTeam(){
   <div id="plist" data-dragc="team">${ps.map((p,i)=>`<div class="prow drow" data-pid="${p.id}" data-drag="${p.id}"><span class="grip" aria-label="Μετακίνηση">⋮⋮</span><span class="idx">${i+1}</span><input class="n" data-f="pnum" inputmode="numeric" maxlength="3" value="${esc(p.num)}" aria-label="Αριθμός"><input data-f="pname" value="${esc(p.name)}" aria-label="Όνομα παίκτη" autocomplete="off"><button class="icon" data-act="delPlayer" data-pid="${p.id}" aria-label="Διαγραφή παίκτη">✕</button></div>`).join('')}</div>`;
   if(ps.length<MAXP)h+=`<div id="tslots">${Array.from({length:MAXP-ps.length},(_,k)=>`<div class="prow drow tslot" data-tslot><span class="grip"></span><span class="idx">${ps.length+k+1}</span><input class="n tsn" inputmode="numeric" maxlength="3" placeholder="#" aria-label="Αριθμός παίκτη ${ps.length+k+1}"><input class="tsname" placeholder="Όνομα παίκτη" autocomplete="off" aria-label="Όνομα παίκτη ${ps.length+k+1}"><span></span></div>`).join('')}</div><div class="err" id="perr"></div>`;
   else h+=`<p class="note">Έφτασες το όριο των ${MAXP} παικτών.</p>`;
+  if(ps.length<MAXP)h+=`<div class="bar"><button class="ghost" data-act="bpOpen">📋 Πολλοί παίκτες μαζί</button></div>
+  <div id="bpbox" hidden><label for="bptx">Επικόλλησε τη λίστα, έναν παίκτη σε κάθε γραμμή, με το όνομα και τον αριθμό του</label><textarea id="bptx" rows="7" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px;border-radius:10px" placeholder="Γιώργος Παπαδόπουλος 81&#10;Νίκος Κ. 7&#10;…"></textarea>
+  <p class="note">Ο αριθμός μπορεί να είναι πριν ή μετά το όνομα. Αν ο παίκτης υπάρχει ήδη με το ίδιο όνομα, αλλάζει μόνο ο αριθμός του.</p><div class="bar"><button class="pri" data-act="bpAdd">Πρόσθεσε τους παίκτες</button></div></div>`;
   h+=`${t.mine?'':`${addBtns(MAXP-ps.length,'data-where="team"')}<p class="note">Στις αντίπαλες ομάδες μπαίνουν αυτόματα ενδεικτικά ονόματα και αριθμοί. Με «+ 1 παίκτης» προσθέτεις κι άλλους έως ${MAXP}. Άλλαξέ τα αν τα ξέρεις.</p>`}<div class="bar"><button class="pri" data-act="back">Έτοιμο</button></div>`;
   const r=record(t.id),tot=playerTotals(t.id),ms=teamMatches(t.id);
   h+=`<h3>Ιστορικό και σύνολα</h3>`;
@@ -639,15 +658,15 @@ function vFriendly(){
 }
 function pRow(m,p,c,i,onc,xc){
   const v=m.pts[p.id]||0,f=(m.f||{})[p.id]||0,dis=m.done?'disabled':'';
-  const out=c.fouls&&f>=c.foulOut;const blk=isOut(m,p.id,c)?'data-lock="1"':'';
+  const out=c.fouls&&f>=c.foulOut;const bl=onc===false&&!m.done;const blk=isOut(m,p.id,c)||bl?'data-lock="1"':'';
   const tap=c.fouls||c.stats;
-  const btn=(d,cls,lab)=>`<button class="${cls}" data-act="pt" data-pid="${p.id}" data-d="${d}" ${dis} ${d>0?blk:''} aria-label="${lab} ${esc(p.name)}">${lab}</button>`;
+  const btn=(d,cls,lab)=>`<button class="${cls}" data-act="pt" data-pid="${p.id}" data-d="${d}" ${dis} ${d>0||bl?blk:''} aria-label="${lab} ${esc(p.name)}">${lab}</button>`;
   const bs=[btn(-1,'minus','−1'),btn(1,'plus','+1')];
   if(c.plus23)bs.push(btn(2,'plus','+2'),btn(3,'plus','+3'));
   if(c.fouls)bs.push(`<button class="foul" data-act="foul" data-pid="${p.id}" ${dis} ${blk} aria-label="Φάουλ ${esc(p.name)}, έχει ${f}">Φ+${f?`<b class="fc ${f>=c.foulOut?'r':f>=c.foulOut-1?'o':'y'}">${f}</b>`:''}</button>`);
-  const sub=[out?'⛔ Εκτός':'',c.stats?'Στατιστικά':(c.fouls&&!out?'Φάουλ':'')].filter(Boolean).join(' · ');
-  const ne=(m.ent||{})[p.id]||0;const mt=onc!==undefined?`<small class="mins"><span data-min="${p.id}">⏱ ${fmtMin(secOf(m,p.id))}</span>${ne?` <b class="entb">${ne===1?'μπήκε 1 φορά':'μπήκε '+ne+' φορές'}</b>`:''}</small>`:'';
-  return`<div class="pl ${bs.length>2?'wide':''} ${out?'out':''} ${onc===true?'oncourt':onc===false?'bench':''} ${xc||''}" data-prow="${p.id}" style="--n:${bs.length}"><span class="idx">${i}</span><span class="no">${esc(p.num)}</span>${tap?`<button class="who" data-act="sheet" data-pid="${p.id}">${esc(p.name)}${mt}<small class="tapme">✎ ${sub} ›</small></button>`:`<span class="who">${esc(p.name)}${mt}</span>`}<span class="pts" data-pts="${p.id}">${v}</span><div class="btns">${bs.join('')}</div></div>`;
+  const sub=bl?'🔒 Πάγκος':[out?'⛔ Εκτός':'',c.stats?'Στατιστικά':(c.fouls&&!out?'Φάουλ':'')].filter(Boolean).join(' · ');
+  const ne=(m.ent||{})[p.id]||0;const mt=onc!==undefined?`<small class="mins"><span data-min="${p.id}">⏱ ${fmtMin(secOf(m,p.id))}</span>${ne?` <b class="entb e${Math.min(ne,4)}">${ne===1?'μπήκε 1 φορά':'μπήκε '+ne+' φορές'}</b>`:''}</small>`:'';
+  return`<div class="pl ${bs.length>2?'wide':''} ${out?'out':''} ${onc===true?'oncourt':onc===false?'bench':''} ${xc||''}" data-prow="${p.id}" style="--n:${bs.length}"><span class="idx">${i}</span><span class="no">${esc(p.num)}</span>${tap?`<button class="who" data-act="sheet" data-pid="${p.id}">${esc(p.name)}<small class="tapme">✎ ${sub} ›</small>${mt}</button>`:`<span class="who">${esc(p.name)}${mt}</span>`}<span class="pts" data-pts="${p.id}">${v}</span><div class="btns">${bs.join('')}</div></div>`;
 }
 function fiveBlock(m,side,c){
   const ps=m[side].players.filter(p=>!p.abs);
@@ -666,7 +685,7 @@ function fiveBlock(m,side,c){
   if(!m.done&&V.sub&&V.sub.side===side){
     const so=V.sub.out||[],si=V.sub.in||[];const after=oc.length-so.length+si.length;
     const onL=pAll.filter(p=>oc.includes(p.id)),bnL=pAll.filter(p=>!oc.includes(p.id));
-    const ch=(p,inOut)=>{const sel=inOut==='o'?so.includes(p.id):si.includes(p.id);return`<button class="chip ${sel?(inOut==='o'?'cout':'cin'):''}" data-act="${inOut==='o'?'subOut':'subIn'}" data-pid="${p.id}">${p.num?'<b>#'+esc(p.num)+'</b> ':''}${esc(p.name)}<small>${sel?(inOut==='o'?'⬇ βγαίνει':'⬆ μπαίνει'):(inOut==='o'?'⏱ '+fmtMin(secOf(m,p.id)):(isOut(m,p.id,c)?'⛔ 5 φάουλ':p.abs?'εκτός λίστας αγώνα':(m.ent||{})[p.id]?'⏱ '+fmtMin(secOf(m,p.id)):'δεν έχει παίξει'))}${(m.ent||{})[p.id]?` · <b class="entb">${(m.ent||{})[p.id]}×</b>`:''}</small></button>`};
+    const ch=(p,inOut)=>{const sel=inOut==='o'?so.includes(p.id):si.includes(p.id);return`<button class="chip ${sel?(inOut==='o'?'cout':'cin'):''}" data-act="${inOut==='o'?'subOut':'subIn'}" data-pid="${p.id}">${p.num?'<b>#'+esc(p.num)+'</b> ':''}${esc(p.name)}<small>${sel?(inOut==='o'?'⬇ βγαίνει':'⬆ μπαίνει'):(inOut==='o'?'⏱ '+fmtMin(secOf(m,p.id)):(isOut(m,p.id,c)?'⛔ 5 φάουλ':p.abs?'εκτός λίστας αγώνα':(m.ent||{})[p.id]?'⏱ '+fmtMin(secOf(m,p.id)):'δεν έχει παίξει'))}${(m.ent||{})[p.id]?` · <b class="entb e${Math.min((m.ent||{})[p.id],4)}">${(m.ent||{})[p.id]}×</b>`:''}</small></button>`};
     const need=Math.min(5,pAll.length);const ok=(so.length||si.length)&&after===need;
     return`<div class="fpick"><h3 style="margin-top:0">⇄ Αλλαγές · ${esc(m[side].name)}</h3>
     <p class="note">Πάτα όσους <b style="color:#c62828">βγαίνουν</b> (γίνονται κόκκινοι) και όσους <b style="color:#1f7a3a">μπαίνουν</b> (γίνονται πράσινοι). Μετά «✓ Έγιναν οι αλλαγές».</p>
@@ -694,10 +713,10 @@ function vMatch(){
   const possB=c.poss&&!m.done?`<div class="poss" role="group" aria-label="Βέλος κατοχής"><button class="pa ${m.poss==='home'?'on':''}" data-act="poss" data-side="home" aria-label="Κατοχή: ${esc(m.home.name)}">◀</button><button class="pa ${m.poss==='away'?'on':''}" data-act="poss" data-side="away" aria-label="Κατοχή: ${esc(m.away.name)}">▶</button></div>`:'';
   const midW=possB?`<div class="midw">${mid}${possB}</div>`:mid;
   const t=m[tab];
-  let h=`<button class="homelnk" data-act="mback">‹ <u>${V.ret&&V.ret.screen==='tour'?'Τουρνουά':V.ret&&V.ret.screen==='team'?'Ομάδα':'Αγώνες'}</u></button>
+  let h=`${backLnk()}
   <div class="board"><div class="top"><span>${esc(tour?tour.name:'Φιλικός')}</span><span class="bdate">${fmtDate(m.date)}</span><span style="text-align:right">${m.done?'Τελικό':c.clock?perLabel(per,c):'Σε εξέλιξη'}</span></div>
   <div class="sb">${sd('home','HOME')}${midW}${sd('away','VISITORS')}</div></div>`;
-  if(c.clock&&!m.done){const run=m.clk&&m.clk.at;h+=`<div class="clockbar"><button class="${run?'':'pri'}" data-act="clk">${run?'❚❚ Παύση':'▶ Έναρξη'}</button><button data-act="nextPer">Επόμενη περίοδος ›</button></div>`}
+  if(c.clock&&!m.done){const run=m.clk&&m.clk.at;h+=`<div class="clockbar"><button class="${run?'':'pri'}" data-act="clk">${run?'❚❚ Παύση':'▶ Έναρξη'}</button><button data-act="nextPer">Επόμενη περίοδος ›</button>${canPrev(m)?'<button class="ghost" data-act="prevPer" style="grid-column:1/-1;min-height:40px">‹ Πίσω στην προηγούμενη περίοδο</button>':''}</div>`}
   h+=`<div class="tabs">${['home','away'].map(s=>{const c2=tcol(m[s],s);return`<button data-act="mtab" data-side="${s}" class="${tab===s?'on':''}" style="${tab===s?`background:${c2};border-color:${c2};color:${fgFor(c2)}`:`box-shadow:inset 4px 0 0 ${c2}`}">${esc(m[s].name)}</button>`}).join('')}</div>
   <button class="ghost" data-act="lineup" style="width:100%;margin-bottom:10px">Παίζουν ${t.players.filter(p=>!p.abs).length} από ${t.players.length} · Αλλαγή παικτών</button>
   ${(c.fouls||c.stats)&&!c.hintSheet&&!m.done?`<div class="hint"><span>👆</span><div>Πάτα το <b>όνομα</b> ενός παίκτη για ${[c.fouls?'φάουλ':'',c.stats?'ριμπάουντ, ασίστ, κλεψίματα, κοψίματα και βολές':''].filter(Boolean).join(', ')}.</div><button class="icon" data-act="hintok" aria-label="Το κατάλαβα">✕</button></div>`:''}
@@ -708,20 +727,24 @@ function vMatch(){
   <div class="bar"><button class="ghost" data-act="summary">Σύνοψη και κοινοποίηση</button></div>
   <div class="bar"><button class="danger" data-act="delMatch">Διαγραφή αγώνα</button></div>`;
   if(c.voice&&!m.done)h+=`<button class="micb" data-act="voice" aria-label="Καταγραφή με φωνή">🎤</button>`;
+  h+=`<div class="minib" id="minib" aria-hidden="true"><div class="ms"><span class="mn ${m.home.mine?'mine':''}">${esc(m.home.name)}</span><span class="md" data-score="home">${segH(teamScore(m,'home'))}</span></div><div class="mm">${c.clock?`<span class="mp">${perShort(per,c)}</span><span class="mc" data-clock>${segH(fmtClk(clkLeft(m)))}</span>`:`<span class="mp">${m.done?'Τελικό':'–'}</span>`}</div><div class="ms"><span class="mn ${m.away.mine?'mine':''}">${esc(m.away.name)}</span><span class="md" data-score="away">${segH(teamScore(m,'away'))}</span></div></div>`;
   return h;
 }
 function vLineup(){
   const m=get(V.id);if(!m)return vMatches();
   const lt=V.side&&m[V.side]?V.side:(m.away.mine&&!m.home.mine?'away':'home');
+  if(!(m.luSeen||{})[lt]){m.luSeen={...(m.luSeen||{}),[lt]:true};put(m)}
+  if(!V.side)V.side=lt;const c5=cfg();const need5=s=>c5.five&&!m.done&&!(m.log||[]).length&&!hasFive(m,s)&&!(m.ocSkip||{})[s]&&m[s].players.length;
   const list=s=>{const ps=m[s].players;const n=ps.filter(p=>!p.abs).length;
     const free=MAXP-ps.length;
     const slots=Array.from({length:free},(_,i)=>`<div class="lr slot" data-slot="${s}"><span class="grip"></span><span class="idx">${ps.length+i+1}</span><input class="sn" inputmode="numeric" maxlength="3" placeholder="#" aria-label="Αριθμός παίκτη ${ps.length+i+1}"><input class="sname" placeholder="Όνομα" aria-label="Όνομα παίκτη ${ps.length+i+1}" autocomplete="off"><input type="checkbox" disabled aria-hidden="true" tabindex="-1"></div>`).join('');
     return`<h3>${tdot(m[s],s)}${esc(m[s].name)} <span class="note">· παίζουν ${n} από ${ps.length}</span></h3>
     <div class="dl" data-dragc="m:${s}">${ps.map((p,i)=>{const used=(m.pts[p.id]||0)||((m.f||{})[p.id]||0);return`<div class="lr ${p.abs?'abs':''}" data-drag="${p.id}"><span class="grip" aria-hidden="true">⋮⋮</span><span class="idx">${i+1}</span><span class="no">${esc(p.num)}</span><span class="who">${esc(p.name)}${p.abs?'<small>Λείπει</small>':used?'<small>Έχει πόντους ή φάουλ</small>':''}</span><input type="checkbox" data-present="${p.id}" data-side="${s}" ${p.abs?'':'checked'} ${used&&!p.abs?'disabled':''} aria-label="Παίζει ο ${esc(p.name)}"></div>`}).join('')}${slots}</div>`};
-  return`<button class="homelnk" data-act="toMatch">‹ <u>Αγώνας</u></button><h2>Ποιοι παίζουν σήμερα</h2>
+  return`${backLnk()}<h2>Ποιοι παίζουν σήμερα</h2>
   <p class="note">Εδώ βλέπεις όλους τους παίκτες κάθε ομάδας, έως ${MAXP}. Στις κενές γραμμές γράφεις αριθμό και όνομα για νέο παίκτη. Ξετσέκαρε όποιον λείπει (άρρωστος, τραυματίας). Για να αλλάξεις σειρά, κράτα πατημένο έναν παίκτη και σύρε τον πάνω ή κάτω. Οι αλλαγές ισχύουν μόνο για αυτόν τον αγώνα.</p>
   <div class="tabs">${['home','away'].map(s=>{const c2=tcol(m[s],s);const on=lt===s;return`<button data-act="ltab" data-side="${s}" class="${on?'on':''}" style="${on?`background:${c2};border-color:${c2};color:${fgFor(c2)}`:`box-shadow:inset 4px 0 0 ${c2}`}">${esc(m[s].name)}</button>`}).join('')}</div>
   ${list(lt)}${m[lt].mine?'':addBtns(MAXP-m[lt].players.length,`data-where="match" data-side="${lt}"`)}
+  ${need5(lt)?`<div id="lu5">${fiveBlock(m,lt,c5)}</div>`:''}
   <div class="bar"><button class="pri" data-act="toMatch">${(m.log||[]).length||m.done?'Πίσω στον αγώνα':'Έναρξη αγώνα'}</button></div>`;
 }
 function sheetHtml(m,pid){
@@ -764,7 +787,7 @@ function vSummary(){
   const m=get(V.id);if(!m)return vMatches();
   const c=cfg();const pp=perList(m);
   const canShare=!!(navigator.canShare&&navigator.share);
-  let h=`<button class="homelnk" data-act="toMatch">‹ <u>Αγώνας</u></button><h2>Σύνοψη αγώνα</h2>${m.done?`<div class="bar"><button class="favb ${m.fav?'on':''}" data-act="fav">${m.fav?'★ Στα αγαπημένα':'☆ Βάλ\'τον στα αγαπημένα'}</button></div>`:''}
+  let h=`${backLnk()}<h2>Σύνοψη αγώνα</h2>${m.done?`<div class="bar"><button class="favb ${m.fav?'on':''}" data-act="fav">${m.fav?'★ Στα αγαπημένα':'☆ Βάλ\'τον στα αγαπημένα'}</button></div>`:''}
   <img id="shimg" class="shareimg" alt="Εικόνα αποτελέσματος ${esc(m.home.name)} ${teamScore(m,'home')} – ${teamScore(m,'away')} ${esc(m.away.name)}">
   <div class="bar">${canShare?'<button class="pri" data-act="shareImg">📷 Στις Φωτογραφίες ή κοινοποίηση</button>':''}<button data-act="sheetPdf">📄 Φύλλο αγώνα (PDF)</button><button class="${canShare?'':'pri'}" data-act="copyText">Αντιγραφή αποτελέσματος</button>${downloads&&!canShare?'<button data-act="saveImg">Αποθήκευση εικόνας</button>':''}</div>
   <p class="note" id="shnote">${canShare?'Ανοίγει το μενού του κινητού: διάλεξε «Αποθήκευση εικόνας» για να μπει στις Φωτογραφίες, ή Viber, WhatsApp, Μηνύματα για να τη στείλεις. ':''}Η «Αντιγραφή αποτελέσματος» αντιγράφει το σκορ ως κείμενο για να το επικολλήσεις σε μήνυμα.${canShare?'':' Για την εικόνα, πάτα την παρατεταμένα και διάλεξε «Αποθήκευση στις Φωτογραφίες».'}</p>
@@ -933,6 +956,8 @@ function vParse(m,raw){
   return{act,p:cands[0].p,sd:cands[0].sd};
 }
 let vtT=null;
+function ptToast(m,pid,d){const sd=sideOf(m,pid);const p=sd&&m[sd].players.find(x=>x.id===pid);if(!p)return;let el=document.getElementById('vtoast');if(!el){el=document.createElement('div');el.id='vtoast';el.setAttribute('role','status');document.body.appendChild(el)}
+  el.className=(d>0?'ok':'bad')+' top';el.innerHTML=`<b style="font-size:20px">${d>0?'+':'−'}${Math.abs(d)}</b> · ${p.num?'#'+esc(p.num)+' ':''}${esc(p.name)} <small style="opacity:.85">(${esc(m[sd].name)})</small>`;el.style.display='block';clearTimeout(vtT);vtT=setTimeout(()=>{el.style.display='none'},3000)}
 function vToast(msg,ok){let el=document.getElementById('vtoast');if(!el){el=document.createElement('div');el.id='vtoast';el.setAttribute('role','status');document.body.appendChild(el)}
   el.className=ok?'ok':'bad';el.textContent=msg;el.style.display='block';clearTimeout(vtT);vtT=setTimeout(()=>{el.style.display='none'},ok?2600:4500)}
 function vRun(alts){
@@ -1046,6 +1071,7 @@ function vSettings(){
   const sw=(k,t,s)=>`<label class="sw"><span>${t}<small>${s}</small></span><input type="checkbox" data-cfg="${k}" ${c[k]?'checked':''}></label>`;
   return`<h2>Ρυθμίσεις</h2>
   <h3>Ψηφία πίνακα σκορ</h3><div class="segpick">${SEGC.map(x=>`<button data-act="segc" data-v="${x[0]}" class="${(c.seg||'classic')===x[0]?'on':''}" aria-label="${x[1]}"><span class="${x[0]==='classic'?'':'dseg'}" style="color:${x[2]}">${x[0]==='classic'?'34':'<span class="sgx"><span class="gh">88</span><span>34</span></span>'}</span><small>${x[1]}</small></button>`).join('')}</div>
+  <h3>Σταθερός πίνακας σκορ</h3><p class="note" style="margin-top:0">Τι μένει πάνω όταν κατεβαίνεις στους παίκτες.</p><div class="seg"><button data-act="pinc" data-v="full" class="${c.pin==='full'?'on':''}">Ολόκληρος πίνακας</button><button data-act="pinc" data-v="mini" class="${c.pin!=='full'?'on':''}">Μικρή μπάρα</button></div>
   <h3>Οθόνη αγώνα</h3>
   <p class="note">Όλα κλειστά σημαίνει την απλή οθόνη αγώνα με +1 και −1. Άνοιξε μόνο ό,τι χρειάζεσαι.</p>
   <div class="opt">${sw('plus23','Κουμπιά +2 και +3','Δίπλα στο +1, για καλάθι και τρίποντο με ένα πάτημα.')}</div>
@@ -1073,9 +1099,11 @@ function vSettings(){
   <dt>↶ Αναίρεση τελευταίου</dt><dd>Σβήνει την τελευταία καταγραφή (πόντους, φάουλ, στατιστικό ή τάιμ άουτ), ακόμα κι από προηγούμενη περίοδο. Πρώτα σου λέει τι θα σβήσει και ζητά επιβεβαίωση. Μετά, ο παίκτης αναβοσβήνει. Δεν γυρίζει πίσω την περίοδο, το χρονόμετρο ή τις αλλαγές παικτών.</dd>
   <dt>▶ Έναρξη / ❚❚ Παύση</dt><dd>Ξεκινά ή σταματά το χρονόμετρο. Στο 0:00 ακούγεται κόρνα.</dd>
   <dt>Επόμενη περίοδος ›</dt><dd>Περνά στην επόμενη περίοδο, μηδενίζει τα φάουλ ομάδας και γυρίζει το βέλος κατοχής.</dd>
+  <dt>‹ Πίσω στην προηγούμενη περίοδο</dt><dd>Εμφανίζεται αν πάτησες «Επόμενη περίοδος» κατά λάθος, πριν ξεκινήσει το χρονόμετρο ή μπει πόντος στη νέα περίοδο. Γυρίζει την περίοδο, το χρονόμετρο και το βέλος όπως ήταν.</dd>
   <dt>◀ ▶ Βέλος κατοχής</dt><dd>Δείχνει ποια ομάδα παίρνει την επόμενη μπάλα μεταξύ. Το ενεργό γίνεται κόκκινο.</dd>
   <dt>Τάιμ άουτ (τελίτσες)</dt><dd>Πατάς για να γράψεις ένα τάιμ άουτ. Το χρονόμετρο σταματά.</dd>
   <dt>Φάουλ ομάδας (τελίτσες)</dt><dd>Τα φάουλ της ομάδας στην περίοδο. Όταν γεμίσουν, η ομάδα είναι στο μπόνους.</dd>
+  <dt>🔒 Πάγκος</dt><dd>Όταν έχεις πεντάδα, οι παίκτες του πάγκου είναι κλειδωμένοι: δεν παίρνουν πόντους, φάουλ ή στατιστικά. Για να παίξει κάποιος, βάλ' τον στο γήπεδο με «⇄ Αλλαγές».</dd>
   <dt>⇄ Αλλαγές</dt><dd>Σταματά το χρονόμετρο. Πατάς όσους βγαίνουν (κόκκινοι) και όσους μπαίνουν (πράσινοι), και μετά «✓ Έγιναν οι αλλαγές». Το χρονόμετρο συνεχίζει μόνο του. Τα χρώματα μένουν μέχρι το επόμενο «▶ Έναρξη» ή την επόμενη περίοδο. Το μπλε «μπήκε 2 φορές» δείχνει πόσες φορές μπήκε ο παίκτης στο γήπεδο (μαζί με την αρχική πεντάδα).</dd>
   <dt>Αλλαγή παικτών (πάνω από τη λίστα)</dt><dd>Ποιοι ήρθαν στον αγώνα (ρόστερ). Δεν είναι για αλλαγές μέσα στο παιχνίδι.</dd>
   <dt>🎤</dt><dd>Καταγραφή με φωνή, π.χ. «φάουλ 81», «καλάθι 23», «αναίρεση».</dd>
@@ -1094,28 +1122,41 @@ function vSettings(){
   <p class="note" style="text-align:center;margin-top:28px">My Basket Team · Έκδοση ${APPV}</p>`;
 }
 
-const APPV='1.3.1';
+const APPV='1.3.2';
 let tick=null,actx=null;
 function unlockAudio(){try{if(!actx){const A=window.AudioContext||window.webkitAudioContext;if(A)actx=new A()}if(actx&&actx.state==='suspended')actx.resume()}catch(e){}}
 function buzz(){try{navigator.vibrate&&navigator.vibrate([700,150,700])}catch(e){}
   try{unlockAudio();if(!actx)return;const t=actx.currentTime;[0,0.9].forEach(o=>{const g=actx.createGain();g.gain.setValueAtTime(0.0001,t+o);g.gain.exponentialRampToValueAtTime(0.5,t+o+0.03);g.gain.setValueAtTime(0.5,t+o+0.7);g.gain.exponentialRampToValueAtTime(0.0001,t+o+0.8);g.connect(actx.destination);
     [220,277,330].forEach(f=>{const os=actx.createOscillator();os.type='sawtooth';os.frequency.value=f;os.connect(g);os.start(t+o);os.stop(t+o+0.82)})})}catch(e){}}
-const backLnk=()=>{const pv=parentOf(V);const home=!pv||pv.screen==='home';return`<button class="homelnk" data-act="back">‹ <u>${home?'Αρχική':'Πίσω'}</u></button>`};
+const TABN={matches:'Αγώνες',teams:'Ομάδες',tours:'Τουρνουά',stats:'Στατιστικά',settings:'Ρυθμίσεις'};
+const vName=v=>{if(!v)return'Αρχική';const s=v.screen;if(s==='home')return'Αρχική';if(!s)return TABN[v.tab]||'Αρχική';
+  if(s==='match')return'Αγώνας';if(s==='summary')return'Σύνοψη';if(s==='lineup')return'Παίκτες αγώνα';if(s==='friendly')return'Νέος αγώνας';
+  if(s==='tour'){const t=get(v.id);return t&&t.name?t.name:'Τουρνουά'}if(s==='tourEdit')return'Τουρνουά';
+  if(s==='team'){const t=get(v.id);return t&&t.name?t.name:'Ομάδα'}if(s==='player')return'Παίκτης';return'Πίσω'};
+const prevV=()=>HI>0&&HS[HI-1]?HS[HI-1]:parentOf(V);
+function stepBack(){if(HI>0&&HS[HI-1])goUp(HS[HI-1]);else goUp(parentOf(V))}
+const backLnk=()=>`<button class="homelnk" data-act="back">‹ <u>${esc(vName(prevV()))}</u></button>`;
+let mbObs=null;
 function render(){
+  for(const m of all('match'))if(m.fresh&&!(m.log||[]).length&&!(V.screen==='lineup'&&V.id===m.id))remove(m.id);
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===V.tab));
   const s=V.screen;
   {const my=all('team').find(t=>t.mine);if(my)document.body.style.setProperty('--mycol',tcol(my));else document.body.style.removeProperty('--mycol')}
   document.body.classList.toggle('home',s==='home');
   document.body.dataset.sec=s==='home'?'':V.tab;
-  app.innerHTML=s==='home'?vHome():s==='team'?vTeam():s==='tourEdit'?vTourEdit():s==='tour'?vTour():s==='friendly'?vFriendly():s==='match'?vMatch():s==='summary'?vSummary():s==='lineup'?vLineup():s==='player'?vPlayer():`<button class="homelnk" data-act="goHome">‹ <u>Αρχική</u></button>`+(V.tab==='teams'?vTeams():V.tab==='tours'?vTours():V.tab==='settings'?vSettings():V.tab==='stats'?vStats():vMatches());
+  app.innerHTML=s==='home'?vHome():s==='team'?vTeam():s==='tourEdit'?vTourEdit():s==='tour'?vTour():s==='friendly'?vFriendly():s==='match'?vMatch():s==='summary'?vSummary():s==='lineup'?vLineup():s==='player'?vPlayer():backLnk()+(V.tab==='teams'?vTeams():V.tab==='tours'?vTours():V.tab==='settings'?vSettings():V.tab==='stats'?vStats():vMatches());
   clearInterval(tick);tick=null;
   if(s==='match'){const m=get(V.id);if(m&&m.clk&&m.clk.at&&!m.done)tick=setInterval(()=>clockTick(m.id),250)}
+  if(mbObs){mbObs.disconnect();mbObs=null}document.body.classList.remove('minion');
+  const pinF=s==='match'&&cfg().pin==='full';document.body.classList.toggle('pinfull',pinF);
+  if(pinF){const bd=app.querySelector('.board');if(bd)document.body.style.setProperty('--bh',bd.offsetHeight+'px')}
+  if(s==='match'&&!pinF){const bd=app.querySelector('.board');if(bd&&window.IntersectionObserver){mbObs=new IntersectionObserver(es=>{for(const e of es)document.body.classList.toggle('minion',!e.isIntersecting&&e.boundingClientRect.top<0)});mbObs.observe(bd)}}
   if(s==='summary'){const m=get(V.id);if(m)drawShare(m)}
   if(sheetPid&&s==='match'){const m=get(V.id);if(m)sheetb.innerHTML=sheetHtml(m,sheetPid)}
 }
 function clockTick(id){
   const m=get(id);if(!m||!m.clk){clearInterval(tick);return}
-  const left=clkLeft(m);const el=app.querySelector('[data-clock]');if(el){setSeg(el,fmtClk(left));el.classList.toggle('zero',left<=0)}
+  const left=clkLeft(m);app.querySelectorAll('[data-clock]').forEach(el=>{setSeg(el,fmtClk(left));el.classList.toggle('zero',left<=0)});
   app.querySelectorAll('[data-min]').forEach(e=>{e.textContent='⏱ '+fmtMin(secOf(m,e.dataset.min))});
   if(left<=0&&m.clk.at){m.clk={left:0,at:null};put(m);clearInterval(tick);tick=null;if(cfg().buzzer)buzz();render()}
 }
@@ -1149,7 +1190,7 @@ function newTeam(mine,forTour,forFr){
 function snapTeam(t){return{teamId:t.id,name:t.name||'Χωρίς όνομα',mine:!!t.mine,color:t.color||tcol(t),players:t.players.map(p=>({...p}))}}
 function startMatch(home,away,date,tourId){
   const c=cfg();
-  const m={id:uid('m'),k:'match',tourId:tourId||null,date:date||today(),home:snapTeam(home),away:snapTeam(away),pts:{},f:{},st:{},pp:{},tf:{},per:1,clk:{left:c.minutes*60000,at:null},log:[],done:false,created:Date.now()};
+  const m={id:uid('m'),k:'match',tourId:tourId||null,date:date||today(),home:snapTeam(home),away:snapTeam(away),pts:{},f:{},st:{},pp:{},tf:{},per:1,clk:{left:c.minutes*60000,at:null},log:[],done:false,fresh:true,created:Date.now()};
   put(m);go({tab:'matches',screen:'lineup',id:m.id,ret:tourId?{tab:'tours',screen:'tour',id:tourId}:null});
 }
 function addPlayer(){
@@ -1170,7 +1211,7 @@ function demo(){
   go({tab:'teams'});
 }
 function refreshScores(m){
-  ['home','away'].forEach(s=>{const x=app.querySelector(`[data-score="${s}"]`);if(x)setSeg(x,teamScore(m,s))});
+  ['home','away'].forEach(s=>app.querySelectorAll(`[data-score="${s}"]`).forEach(x=>setSeg(x,teamScore(m,s))));
   const u=app.querySelector('[data-act="undo"]');if(u)u.disabled=!(m.log||[]).length;
 }
 function flash(pid){const r=app.querySelector(`[data-prow="${pid}"]`);if(r){r.classList.remove('flash');void r.offsetWidth;r.classList.add('flash')}}
@@ -1179,10 +1220,10 @@ app.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
   const a=b.dataset.act,id=b.dataset.id;
   if(a==='tab')go({tab:b.dataset.tab});
-  else if(a==='back')goUp(parentOf(V));
-  else if(a==='fav'){const m=get(b.dataset.id||V.id);if(!m)return;m.fav=!m.fav;put(m);render()}
+  else if(a==='back')stepBack();
+  else if(a==='fav'){const m=get(b.dataset.id||V.id);if(!m)return;const nm=`${m.home.name} – ${m.away.name}`;ask(m.fav?`Να βγει ο αγώνας ${nm} από τα αγαπημένα;`:`Να μπει ο αγώνας ${nm} στα αγαπημένα;`,m.fav?'Αφαίρεση':'Προσθήκη',()=>{m.fav=!m.fav;put(m);render()})}
   else if(a==='hintok'){put({...cfg(),id:'cfg',k:'cfg',hintSheet:true});render()}
-  else if(a==='mback')goUp(parentOf(V));
+  else if(a==='mback')stepBack();
   else if(a==='newTeam')newTeam(b.dataset.mine,b.dataset.fortour,b.dataset.forfr||V.screen==='friendly');
   else if(a==='openTeam'){const t=get(id);if(t&&!t.mine&&!t.players.length){t.players=randomPlayers(12);put(t)}go({tab:'teams',screen:'team',id})}
   else if(a==='addPlayer')addPlayer();
@@ -1195,6 +1236,14 @@ app.addEventListener('click',e=>{
   else if(a==='newTour')go({tab:'tours',screen:'tourEdit',id:null});
   else if(a==='editTour')go({tab:'tours',screen:'tourEdit',id});
   else if(a==='openTour')go({tab:'tours',screen:'tour',id});
+  else if(a==='bpOpen'){const bx=document.getElementById('bpbox');bx.hidden=!bx.hidden;if(!bx.hidden)document.getElementById('bptx').focus()}
+  else if(a==='bpAdd'){const t=get(V.id);if(!t)return;const nz=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ς/g,'σ').replace(/\s+/g,' ').trim();
+    const rows=document.getElementById('bptx').value.split(/\n/).map(x=>x.replace(/^\s*\d+[.)]\s+/,'').trim()).filter(Boolean).map(x=>{let m=x.match(/^#?(\d{1,3})\s+(.+)$/)||null,num='',name=x;if(m){num=m[1];name=m[2]}else{m=x.match(/^(.+?)\s+#?(\d{1,3})$/);if(m){name=m[1];num=m[2]}}return{num,name:name.replace(/[-–:,]+$/,'').trim()}}).filter(r=>r.name);
+    if(!rows.length)return;let nA=0,nU=0,nS=0;
+    for(const r of rows){const ex=t.players.find(p=>nz(p.name)===nz(r.name));if(ex){if(r.num&&ex.num!==r.num){ex.num=r.num;nU++}continue}if(t.players.length>=MAXP){nS++;continue}t.players.push({id:uid('p'),num:r.num,name:r.name});nA++}
+    put(t);render();
+    const dn=t.players.map(p=>p.num).filter((n,i,a)=>n&&a.indexOf(n)!==i);
+    ask(`Μπήκαν ${nA} ${nA===1?'παίκτης':'παίκτες'}${nU?`, άλλαξε ο αριθμός σε ${nU}`:''}${nS?`. ${nS===1?"Δεν χώρεσε 1 παίκτης":`Δεν χώρεσαν ${nS} παίκτες`} (όριο ${MAXP})`:''}.${dn.length?` Προσοχή: ο αριθμός ${[...new Set(dn)].join(', ')} υπάρχει σε δύο παίκτες.`:''}`,'Εντάξει')}
   else if(a==='bulkOpen'){V.bulk=!V.bulk;const bx=document.getElementById('bulkbox');bx.hidden=!V.bulk;if(V.bulk)document.getElementById('bulktx').focus()}
   else if(a==='bulkAdd'){tourPend();const lines=document.getElementById('bulktx').value.split(/\n/).map(x=>x.replace(/^\s*\d+[.)]\s*/,'').trim()).filter(Boolean);
     let nNew=0,nOld=0;for(const ln of lines){const ex=findTeamByName(ln);
@@ -1212,7 +1261,7 @@ app.addEventListener('click',e=>{
   }
   else if(a==='delTour'){const t=get(V.id);ask('Διαγραφή του τουρνουά «'+t.name+'»; Οι αγώνες του θα μείνουν ως ξεχωριστοί.','Διαγραφή',()=>{remove(t.id);goUp({tab:'tours'})})}
   else if(a==='startTourMatch'){const h=document.getElementById('th').value,w=document.getElementById('ta').value;if(h===w){document.getElementById('merr').textContent='Διάλεξε δύο διαφορετικές ομάδες.';return}startMatch(get(h),get(w),document.getElementById('tdate').value,V.id)}
-  else if(a==='openMatch')go({tab:V.screen==='team'?'teams':V.screen==='tour'?'tours':'matches',screen:'match',id,ret:(V.screen==='tour'||V.screen==='team')?{...V}:null});
+  else if(a==='openMatch')go({tab:V.screen==='team'?'teams':V.screen==='tour'?'tours':'matches',screen:'match',id,ret:(V.screen==='tour'||V.screen==='team')?{...V}:(V.tab==='matches'&&(!V.screen||V.screen==='list')?{...V}:null)});
   else if(a==='addRand'){
     const times=b.dataset.fill?MAXP:1;
     if(b.dataset.where==='team'){const t=get(V.id);if(!t)return;for(let i=0;i<times&&t.players.length<MAXP;i++)t.players=[...t.players,randomOne(t.players)];put(t)}
@@ -1248,14 +1297,15 @@ app.addEventListener('click',e=>{
   else if(a==='mtab'){V.side=b.dataset.side;saveLocal();render()}
   else if(a==='pt'||a==='foul'){
     const m=get(V.id);if(!m||m.done)return;const pid=b.dataset.pid;
+    if(benchLock(m,pid)){benchMsg(m,pid);return}
     if((a==='foul'||+b.dataset.d>0)&&isOut(m,pid,cfg())){askUnlock(m,pid);return}
     const ok=a==='pt'?apply(m,pid,+b.dataset.d,'p',null,true):apply(m,pid,1,'f',null,true);if(!ok)return;
     put(m);
-    if(a==='pt'){const el=app.querySelector(`[data-pts="${pid}"]`);if(el)el.textContent=m.pts[pid];refreshScores(m)}
+    if(a==='pt'){const el=app.querySelector(`[data-pts="${pid}"]`);if(el)el.textContent=m.pts[pid];refreshScores(m);ptToast(m,pid,+b.dataset.d);const pb=app.querySelector('[data-act="prevPer"]');if(pb&&!canPrev(m))pb.remove()}
     else render();
     flash(pid);
   }
-  else if(a==='sheet'){const m=get(V.id);if(!m)return;sheetPid=b.dataset.pid;sheetb.innerHTML=sheetHtml(m,sheetPid);try{sheet.showModal()}catch(err){}}
+  else if(a==='sheet'){const m=get(V.id);if(!m)return;if(benchLock(m,b.dataset.pid)){benchMsg(m,b.dataset.pid);return}sheetPid=b.dataset.pid;sheetb.innerHTML=sheetHtml(m,sheetPid);try{sheet.showModal()}catch(err){}}
   else if(a==='undo'){const m=get(V.id);if(!m||!m.log||!m.log.length)return;const[pid,d,type,per]=m.log[m.log.length-1];
     ask('Αναίρεση: '+undoDesc(m,pid,d,type||'p',per||1)+';','Αναίρεση',()=>{const m2=get(V.id);m2.log=m2.log.slice(0,-1);apply(m2,pid,-d,type||'p',per||1,false);put(m2);if(String(pid)[0]!=='@')V.side=sideOf(m2,pid);saveLocal();render();flash(pid)})}
   else if(a==='clk'){unlockAudio();const m=get(V.id);const c=cfg();ensureClock(m,c);if(m.clk.at)m.clk={left:clkLeft(m),at:null};else{if(clkLeft(m)<=0)return;m.clk={left:m.clk.left,at:Date.now()};m.rec={}}put(m);render()}
@@ -1277,16 +1327,25 @@ app.addEventListener('click',e=>{
     else if(a==='subCancel'){if(V.sub&&V.sub.rs&&m.clk&&!m.clk.at&&clkLeft(m)>0){m.clk={left:m.clk.left,at:Date.now()};put(m)}V.sub=null}
     saveLocal();render()}
   else if(a==='poss'){const m=get(V.id);if(!m||m.done)return;const sd=b.dataset.side;m.poss=m.poss===sd?null:sd;put(m);render()}
-  else if(a==='nextPer'){const m=get(V.id);const c=cfg();ensureClock(m,c);const nx=()=>{m.geb=ge(m);m.rec={};m.per=(m.per||1)+1;if(c.poss&&m.poss)m.poss=m.poss==='home'?'away':'home';m.clk={left:(m.per>c.periods?5:c.minutes)*60000,at:null};m.plen=m.clk.left;put(m);render()};if(clkLeft(m)>0)ask('Να περάσει στην επόμενη περίοδο; Το χρονόμετρο δείχνει ακόμα '+fmtClk(clkLeft(m))+'.','Επόμενη',nx);else nx()}
+  else if(a==='prevPer'){const m=get(V.id);if(!m||!canPrev(m))return;const pv=m.pprev;ask(`Να γυρίσει πίσω στην ${pv.per}η περίοδο; Το χρονόμετρο θα δείχνει ${fmtClk(pv.clk.left)}, όπως ήταν.`,'Πίσω',()=>{m.per=pv.per;m.clk=pv.clk;m.geb=pv.geb;m.plen=pv.plen;m.rec=pv.rec;if(pv.poss)m.poss=pv.poss;delete m.pprev;put(m);render()})}
+  else if(a==='nextPer'){const m=get(V.id);const c=cfg();ensureClock(m,c);const nx=()=>{m.pprev={per:m.per||1,clk:{left:clkLeft(m),at:null},poss:m.poss||null,geb:m.geb,plen:m.plen,rec:m.rec||{}};m.geb=ge(m);m.rec={};m.per=(m.per||1)+1;if(c.poss&&m.poss)m.poss=m.poss==='home'?'away':'home';m.clk={left:(m.per>c.periods?5:c.minutes)*60000,at:null};m.plen=m.clk.left;put(m);render()};if(clkLeft(m)>0)ask('Να περάσει στην επόμενη περίοδο; Το χρονόμετρο δείχνει ακόμα '+fmtClk(clkLeft(m))+'.','Επόμενη',nx);else nx()}
   else if(a==='lateAdd'){const m=get(V.id);const side=V.side&&m[V.side]?V.side:(m.home.mine?'home':m.away.mine?'away':'home');const num=document.getElementById('lnum').value.trim(),name=document.getElementById('lname').value.trim();if(!num&&!name)return;m[side].players=[...m[side].players,{id:uid('p'),num,name}];put(m);V.side=side;render()}
   else if(a==='finish'){const m=get(V.id);ask('Τέλος αγώνα; Το σκορ κλειδώνει και ο αγώνας μετράει στα στατιστικά. Αν χρειαστεί, τον ξανανοίγεις με «Συνέχεια αγώνα».','Τέλος αγώνα',()=>{m.done=true;if(m.clk&&m.clk.at)m.clk={left:clkLeft(m),at:null};put(m);render()})}
   else if(a==='reopen'){ask('Να ξανανοίξει ο αγώνας; Θα μπορείς πάλι να αλλάζεις πόντους, φάουλ και στατιστικά. Όταν τελειώσεις, πάτα ξανά «Τέλος αγώνα».','Συνέχεια αγώνα',()=>{const m=get(V.id);m.done=false;put(m);render()})}
   else if(a==='summary')go({...V,screen:'summary'});
+  else if(a==='pinc'){put({...cfg(),pin:b.dataset.v,id:'cfg',k:'cfg'});render()}
   else if(a==='segc'){put({...cfg(),seg:b.dataset.v,id:'cfg',k:'cfg'});applyTheme();render()}
   else if(a==='theme'){put({...cfg(),theme:b.dataset.th,id:'cfg',k:'cfg'});applyTheme();render()}
   else if(a==='tcolor'){const t=get(V.id);if(t){t.color=b.dataset.c;put(t);render()}}
   else if(a==='lineup')go({...V,screen:'lineup'});
-  else if(a==='toMatch'){if(V.screen==='lineup'||V.screen==='summary')goUp(parentOf(V));else go({...V,screen:'match'})}
+  else if(a==='toMatch'){
+    if(V.screen==='lineup'){const m=get(V.id);if(m&&!m.done&&!(m.log||[]).length){
+      for(const sd of['home','away']){const tot=m[sd].players.length,n=m[sd].players.filter(p=>!p.abs).length;const need=Math.min(5,tot);
+        if(!tot||n<need){V.side=sd;saveLocal();render();ask(`Η ομάδα «${m[sd].name}» ${tot?`έχει μόνο ${n} παίκτες τσεκαρισμένους. Χρειάζονται τουλάχιστον ${need}.`:'δεν έχει παίκτες. Πρόσθεσε παίκτες για να ξεκινήσει ο αγώνας.'}`,'Εντάξει',null);return}}
+      for(const sd of['home','away'])if(!(m.luSeen||{})[sd]){V.side=sd;saveLocal();render();ask(`Έλεγξε και τους παίκτες της ομάδας «${m[sd].name}» και μετά πάτα ξανά «Έναρξη αγώνα».`,'Εντάξει',null);return}
+      if(cfg().five)for(const sd of['home','away'])if(!hasFive(m,sd)&&!(m.ocSkip||{})[sd]){V.side=sd;saveLocal();render();ask(`Διάλεξε την αρχική πεντάδα της ομάδας «${m[sd].name}» (κάτω από τη λίστα) και μετά πάτα ξανά «Έναρξη αγώνα».`,'Εντάξει',null);setTimeout(()=>{const e=document.getElementById('lu5');if(e)e.scrollIntoView({block:'center'})},50);return}}}
+    if(V.screen==='lineup'){const m=get(V.id);if(m&&m.fresh){delete m.fresh;put(m)}}
+    if(V.screen==='lineup'||V.screen==='summary')goUp(parentOf(V));else go({...V,screen:'match'})}
   else if(a==='copyText'){const m=get(V.id);const t=resultText(m);const ta=document.getElementById('shtext');const fb=()=>{ta.value=t;ta.style.display='block';ta.focus();ta.select();document.getElementById('shnote').textContent='Επίλεξε το κείμενο και αντέγραψέ το.'};
     try{navigator.clipboard.writeText(t).then(()=>{b.textContent='Αντιγράφηκε ✓';setTimeout(()=>{b.textContent='Αντιγραφή αποτελέσματος'},2000)},fb)}catch(err){fb()}}
   else if(a==='shareImg'){const m=get(V.id);if(!imgBlob)return;const f=new File([imgBlob],imgName(m),{type:'image/png'});const d={files:[f]};const nt=document.getElementById('shnote');
@@ -1302,7 +1361,7 @@ sheet.addEventListener('click',e=>{
   const b=e.target.closest('[data-st]');if(!b||!sheetPid||b.disabled)return;
   const m=get(V.id);if(!m||m.done)return;
   if(+b.dataset.d>0&&isOut(m,sheetPid,cfg())){const pid=sheetPid;askUnlock(m,pid,m2=>{sheetb.innerHTML=sheetHtml(m2,pid);render()});return}
-  if(apply(m,sheetPid,+b.dataset.d,b.dataset.st,null,true)){put(m);sheetb.innerHTML=sheetHtml(m,sheetPid)}
+  if(apply(m,sheetPid,+b.dataset.d,b.dataset.st,null,true)){put(m);sheetb.innerHTML=sheetHtml(m,sheetPid);if(b.dataset.st==='p')ptToast(m,sheetPid,+b.dataset.d)}
 });
 app.addEventListener('change',e=>{
   const el=e.target;
