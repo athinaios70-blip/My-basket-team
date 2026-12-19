@@ -79,11 +79,12 @@ nav button.on{color:var(--or)}
 .card .s{color:var(--mute);font-size:14px}
 .tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;background:var(--orsoft);color:var(--ink);font-weight:600;margin-left:6px;vertical-align:2px}
 .tag.live{background:var(--or);color:#fff}
+.pst{margin-bottom:12px}.pst td:first-child,.pst th:first-child{text-align:left}.pst .z{color:var(--mute);opacity:.6}tfoot td{font-weight:800;border-top:2px solid var(--ink)}
 .mscore{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;margin:6px 0 4px}
-.mscore .nm{font-weight:600;overflow-wrap:anywhere}
+.mscore .nm{font-weight:400;overflow-wrap:break-word;word-break:normal}
 .mscore .nm:last-child{text-align:right}
-.mscore .num{font-size:28px;font-weight:800;white-space:nowrap}
-.mine{color:var(--mycol,var(--or))}
+.mscore .num{font-size:32px;font-weight:400;white-space:nowrap}.mscore .nm.win{-webkit-text-stroke:.4px currentColor}
+.mine{color:inherit}.win{font-weight:900!important}
 .empty{text-align:center;padding:26px 10px;color:var(--mute)}
 .empty svg{width:120px;height:120px;display:block;margin:0 auto 12px}
 .prow{display:grid;grid-template-columns:72px minmax(0,1fr) 44px;gap:8px;align-items:center;margin-bottom:8px}
@@ -113,7 +114,7 @@ nav button.on{color:var(--or)}
 .sb{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;text-align:center}
 .sb .side{display:grid;gap:2px}
 .sb .lab{font-family:"Fira Sans Condensed",sans-serif;font-weight:800;font-size:14px;letter-spacing:.02em;color:var(--orb)}
-.sb .tn{font-size:15px;font-weight:600;overflow-wrap:anywhere;line-height:1.2;min-height:1.2em}
+.sb .tn{font-size:15px;font-weight:400;overflow-wrap:anywhere;line-height:1.2;min-height:1.2em}
 .digits{font-weight:800;font-size:clamp(60px,18vw,112px);line-height:1;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 18px #ff6a2a66;background:#000;border-radius:12px;padding:6px 0 4px;margin:4px 0;border:1px solid #2e2018}
 .sb .mid{display:grid;gap:4px;justify-items:center}
 .midw{display:flex;flex-direction:column;align-items:center;gap:8px}.poss{display:flex;gap:6px}.poss .pa{min-height:0;width:34px;height:30px;padding:0;border-radius:8px;border:0;background:transparent;color:#8a8a8a;font-size:20px;line-height:1}.poss .pa.on{color:#e53935}
@@ -124,7 +125,8 @@ nav button.on{color:var(--or)}
 .sb .me{font-size:12px;color:#120c08;background:var(--orb);border-radius:99px;padding:0 8px;justify-self:center;font-weight:700}
 .sb .tf{font-size:13px;color:#c9b5a6}
 .sb .tf.bonus{color:#ff8a7a;font-weight:700}
-.clockbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.clockbar button{white-space:nowrap;padding-left:6px;padding-right:6px;font-size:15px}.clockbar .clkr{font-size:24px;padding:0}
+.clockbar{display:grid;grid-template-columns:1fr 54px 1fr;gap:8px;margin:0 0 10px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2}
 .tabs button{background:var(--card);border:1px solid var(--line);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tabs button.on{background:var(--or);border-color:var(--or);color:#fff}
@@ -240,12 +242,13 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:4px
 .medal.m1{background:linear-gradient(135deg,#ffe27a,#d9a514)}.medal.m2{background:linear-gradient(135deg,#f1f1f1,#a9b0b8)}.medal.m3{background:linear-gradient(135deg,#f0b27a,#b0662a);color:#fff}
 .kavg{display:block;font-size:12px;color:var(--mute);margin-top:2px;font-weight:600}
 
+.pl.bench.benchc{padding-top:6px;padding-bottom:6px;background:light-dark(#f1ece6,#2a211b);border-color:transparent;opacity:1}.pl.benchc .btns{display:none}.pl.benchc .who{font-size:15px;font-weight:600;color:var(--mute)}.pl.benchc .who .tapme{display:none}.pl.benchc .mins.z{display:none}.pl.benchc .no{font-size:16px;color:var(--mute)}.pl.benchc .pts{font-size:18px;color:var(--mute)}
 .pl.oncourt{border-left:5px solid #2fa35a}.pl.bench{opacity:.62}
-.pl.subin{background:light-dark(#d9f5e1,#123a20);border-color:#2fa35a}.pl.subout{background:light-dark(#fde0e0,#3a1414);border-color:#e05252;border-left:5px solid #e05252;opacity:1}
+.pl.subin{background:light-dark(#d9f5e1,#123a20);border-color:#2fa35a}.pl.subout,.pl.bench.benchc.subout{background:light-dark(#fde0e0,#3a1414);border-color:#e05252;border-left:5px solid #e05252;opacity:1}
 .chip.cout{border-color:#e05252;background:light-dark(#fde0e0,#3a1414)}.chip.cin{border-color:#2fa35a;background:light-dark(#d9f5e1,#123a20)}
 .mins{display:block;margin-top:3px;font-size:11px;color:var(--mute);font-weight:600;font-variant-numeric:tabular-nums}
 .fivebar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px}
-.benchh{font-size:13px;font-weight:800;color:var(--mute);margin:14px 4px 6px;letter-spacing:.04em}
+.benchh{font-size:13px;font-weight:800;color:var(--mute);margin:14px 4px 6px;letter-spacing:.04em}.benchh.big{font-size:15px;color:var(--ink);border-top:2px dashed var(--line);padding-top:12px;margin-top:16px}
 .fpick{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
 .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}.chip{text-align:left;border:2px solid var(--line);background:var(--card);padding:8px 10px;line-height:1.2}
 .chip.on{border-color:#2fa35a;background:light-dark(#def3e4,#13301c)}.chip small{display:block;color:var(--mute);font-weight:600}
@@ -256,7 +259,7 @@ body.pinfull .board{position:sticky;top:0;z-index:6;margin-top:0}body.pinfull .t
 .minib{position:fixed;left:0;right:0;top:0;z-index:25;display:none;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;background:var(--board,#1b120c);color:#fff;padding:6px 12px;padding-top:max(6px,env(safe-area-inset-top));box-shadow:0 4px 14px #0006;border-bottom:3px solid #d8320a}
 body.minion .minib{display:grid}body.minion #vtoast.top{top:calc(66px + env(safe-area-inset-top))}body.minion .tabs{top:calc(58px + env(safe-area-inset-top))}
 .minib .ms{display:flex;align-items:center;gap:8px;min-width:0}.minib .ms:last-child{flex-direction:row-reverse}
-.minib .mn{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}.minib .ms:last-child .mn{text-align:right}.minib .mn.mine{color:#8fb8ff}
+.minib .mn{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}.minib .ms:last-child .mn{text-align:right}
 .minib .md{font-family:"Fira Sans Condensed",sans-serif;font-weight:800;font-size:30px;line-height:1;background:#000;border-radius:8px;padding:4px 8px;min-width:48px;text-align:center}
 .minib .mm{display:flex;flex-direction:column;align-items:center;gap:2px}.minib .mp{font-size:12px;font-weight:700;color:#ffb27a}
 .minib .mc{font-family:"Fira Sans Condensed",sans-serif;font-weight:800;font-size:18px;background:#000;border-radius:6px;padding:2px 6px;color:#ffd7a8}
@@ -315,6 +318,7 @@ const STATS=[['r','Ριμπάουντ','Ρ'],['a','Ασίστ','Α'],['s','Κλ�
 const TCOL=[['#e0561c','Πορτοκαλί'],['#c62828','Κόκκινο'],['#7b1f3a','Μπορντό'],['#c2185b','Ροζ'],['#6a3fb5','Μωβ'],['#1f4fa8','Μπλε'],['#0b7fa8','Γαλάζιο'],['#2e7d32','Πράσινο'],['#d4a20a','Κίτρινο'],['#222222','Μαύρο'],['#6b7280','Γκρι'],['#f2f2f2','Λευκό']];
 const THEMES=[['orange','Πορτοκαλί','#d9531a','#ff7a3d','#fde6d9','#3d2216','#ff9a62'],['red','Κόκκινο','#c0262d','#ff6b6b','#fde2e2','#3d1618','#ff8a8a'],['blue','Μπλε','#1f5fbf','#5b9bff','#e0ebfb','#14243d','#8ab8ff'],['green','Πράσινο','#23803a','#4cc46a','#dff3e4','#143020','#7fdc96'],['purple','Μωβ','#6a3fb5','#a585ff','#ece4fa','#271a3d','#c3adff'],['teal','Τιρκουάζ','#0f7f86','#33c2c9','#dcf2f3','#0f2d30','#7fdde2']];
 const fgFor=h=>{const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return(0.299*r+0.587*g+0.114*b)>165?'#1d140e':'#fff'};
+const winC=(m,s)=>teamScore(m,s)>teamScore(m,s==='home'?'away':'home')?'win':'';
 const tcol=(x,side)=>x&&x.color||(x&&x.mine?'#e0561c':side==='away'?'#1f4fa8':'#6b7280');
 const dot=c=>`<span class="dot" style="background:${c}"></span>`;
 const tdot=(t,side)=>{const real=t&&(t.k==='team'?t:get(t.teamId));return`<span class="tbox">${real&&real.logo?`<img class="tlogo" src="${real.logo}" alt="">`:dot(tcol(t,side))}</span>`};
@@ -457,6 +461,10 @@ function apply(m,pid,d,type,per,log){
 }
 const clkLeft=m=>{const k=m.clk;if(!k)return 0;return Math.max(0,k.at?k.left-(Date.now()-k.at):k.left)};
 const fmtClk=ms=>{const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const notStarted=m=>{const c=cfg();if(!c.clock||m.done||!m.clk||m.clk.at)return false;return clkLeft(m)>=(m.plen||c.minutes*60000)};
+function askStart(m,b){ask(`Δεν έχεις πατήσει «▶ Έναρξη» και ο χρόνος δεν τρέχει. Να ξεκινήσει τώρα ο χρόνος και να καταχωρηθεί;`,'▶ Έναρξη και καταχώρηση',()=>{const m2=get(m.id);if(!m2)return;unlockAudio();m2.clk={left:clkLeft(m2),at:Date.now()};m2.rec={};put(m2);render();const sel=b.closest('#sheet')?null:b.dataset.act;if(sel){const nb=app.querySelector(`[data-act="${sel}"][data-pid="${b.dataset.pid}"]${b.dataset.d?`[data-d="${b.dataset.d}"]`:''}`);if(nb)nb.click()}else{const nb=sheet.querySelector(`[data-st="${b.dataset.st}"][data-d="${b.dataset.d}"]`);if(nb)nb.click()}})}
+const perOver=m=>{const c=cfg();return c.clock&&!m.done&&m.clk&&!m.clk.at&&clkLeft(m)<=0&&!(V.overOk&&V.overOk.id===m.id&&V.overOk.per===(m.per||1))};
+function askOver(m,b){const c=cfg();ask(`Ο χρόνος της περιόδου έχει τελειώσει (00:00). Να καταχωρηθεί στην ${perShort(m.per||1,c)}; Για να συνεχίσεις τον αγώνα, πάτα «Επόμενη περίοδος».`,'Καταχώρηση στην '+perShort(m.per||1,c),()=>{V.overOk={id:m.id,per:m.per||1};const inSheet=!!b.closest('#sheet');if(inSheet){const nb=sheet.querySelector(`[data-st="${b.dataset.st}"][data-d="${b.dataset.d}"]`);if(nb)nb.click()}else{const nb=app.querySelector(`[data-act="${b.dataset.act}"][data-pid="${b.dataset.pid}"]${b.dataset.d?`[data-d="${b.dataset.d}"]`:''}`);if(nb)nb.click()}})}
 const benchLock=(m,pid)=>{if(m.done)return false;const sd=sideOf(m,pid);return hasFive(m,sd)&&!onCourt(m,pid)};
 function benchMsg(m,pid){const sd=sideOf(m,pid);const p=m[sd].players.find(x=>x.id===pid);let el=document.getElementById('vtoast');if(!el){el=document.createElement('div');el.id='vtoast';el.setAttribute('role','status');document.body.appendChild(el)}el.className='bad top';el.innerHTML=`🔒 ${p&&p.num?'#'+esc(p.num)+' ':''}${esc(p?p.name:'Ο παίκτης')} είναι στον πάγκο.`;el.style.display='block';clearTimeout(vtT);vtT=setTimeout(()=>{el.style.display='none'},3000)}
 const canPrev=m=>!m.done&&m.pprev&&m.pprev.per===(m.per||1)-1&&!(m.log||[]).some(e=>e[3]===m.per)&&!(m.clk&&m.clk.at)&&clkLeft(m)>=(m.plen||0);
@@ -482,7 +490,7 @@ function matchCard(m){
   if(m.done&&ms){const a=teamScore(m,ms),b=teamScore(m,ms==='home'?'away':'home');wl=a>b?'<span class="wl w">Ν</span>':a<b?'<span class="wl l">Η</span>':'<span class="wl d">Ι</span>'}
   return `<div class="mcw"><button class="card mc" style="--mc:${tcol(ms?m[ms]:m.home,ms||'home')}" data-act="openMatch" data-id="${m.id}">
   <div class="s">${esc(tour?tour.name:'Φιλικός')} · ${fmtDate(m.date)}${m.done?wl:'<span class="tag live">Σε εξέλιξη</span>'}</div>
-  <div class="mscore"><span class="nm ${m.home.mine?'mine':''}">${tdot(m.home,'home')}${esc(m.home.name)}</span><span class="num">${teamScore(m,'home')} – ${teamScore(m,'away')}</span><span class="nm ${m.away.mine?'mine':''}">${tdot(m.away,'away')}${esc(m.away.name)}</span></div>
+  <div class="mscore"><span class="nm ${winC(m,'home')}">${tdot(m.home,'home')}${esc(m.home.name)}</span><span class="num">${teamScore(m,'home')} – ${teamScore(m,'away')}</span><span class="nm ${winC(m,'away')}">${tdot(m.away,'away')}${esc(m.away.name)}</span></div>
   </button>${m.done?`<button class="star ${m.fav?'on':''}" data-act="fav" data-id="${m.id}" aria-label="Αγαπημένος">${m.fav?'★':'☆'}</button>`:''}</div>`;
 }
 function vMatches(){
@@ -665,8 +673,8 @@ function pRow(m,p,c,i,onc,xc){
   if(c.plus23)bs.push(btn(2,'plus','+2'),btn(3,'plus','+3'));
   if(c.fouls)bs.push(`<button class="foul" data-act="foul" data-pid="${p.id}" ${dis} ${blk} aria-label="Φάουλ ${esc(p.name)}, έχει ${f}">Φ+${f?`<b class="fc ${f>=c.foulOut?'r':f>=c.foulOut-1?'o':'y'}">${f}</b>`:''}</button>`);
   const sub=bl?'🔒 Πάγκος':[out?'⛔ Εκτός':'',c.stats?'Στατιστικά':(c.fouls&&!out?'Φάουλ':'')].filter(Boolean).join(' · ');
-  const ne=(m.ent||{})[p.id]||0;const mt=onc!==undefined?`<small class="mins"><span data-min="${p.id}">⏱ ${fmtMin(secOf(m,p.id))}</span>${ne?` <b class="entb e${Math.min(ne,4)}">${ne===1?'μπήκε 1 φορά':'μπήκε '+ne+' φορές'}</b>`:''}</small>`:'';
-  return`<div class="pl ${bs.length>2?'wide':''} ${out?'out':''} ${onc===true?'oncourt':onc===false?'bench':''} ${xc||''}" data-prow="${p.id}" style="--n:${bs.length}"><span class="idx">${i}</span><span class="no">${esc(p.num)}</span>${tap?`<button class="who" data-act="sheet" data-pid="${p.id}">${esc(p.name)}<small class="tapme">✎ ${sub} ›</small>${mt}</button>`:`<span class="who">${esc(p.name)}${mt}</span>`}<span class="pts" data-pts="${p.id}">${v}</span><div class="btns">${bs.join('')}</div></div>`;
+  const ne=(m.ent||{})[p.id]||0;const mt=onc!==undefined?`<small class="mins ${!ne&&!secOf(m,p.id)?'z':''}"><span data-min="${p.id}">⏱ ${fmtMin(secOf(m,p.id))}</span>${ne?` <b class="entb e${Math.min(ne,4)}">${ne===1?'μπήκε 1 φορά':'μπήκε '+ne+' φορές'}</b>`:''}</small>`:'';
+  return`<div class="pl ${bs.length>2?'wide':''} ${out?'out':''} ${onc===true?'oncourt':onc===false?'bench':''} ${bl?'benchc':''} ${xc||''}" data-prow="${p.id}" style="--n:${bs.length}"><span class="idx">${i}</span><span class="no">${esc(p.num)}</span>${tap?`<button class="who" data-act="sheet" data-pid="${p.id}">${esc(p.name)}<small class="tapme">✎ ${sub} ›</small>${mt}</button>`:`<span class="who">${esc(p.name)}${mt}</span>`}<span class="pts" data-pts="${p.id}">${v}</span><div class="btns">${bs.join('')}</div></div>`;
 }
 function fiveBlock(m,side,c){
   const ps=m[side].players.filter(p=>!p.abs);
@@ -696,7 +704,7 @@ function fiveBlock(m,side,c){
   const rc={in:[],out:[],...((m.rec||{})[side]||{})};
   const on=ps.filter(p=>oc.includes(p.id)),bn=ps.filter(p=>!oc.includes(p.id));let i=0;
   return`<div class="fivebar"><span><b>${on.length<Math.min(5,pAll.length)?'⚠️':'🟢'} Στο γήπεδο: ${on.length}</b>${!m.done&&on.length<Math.min(5,pAll.length)?'<small class="note" style="display:block;color:#c62828;font-weight:700">Λείπει παίκτης! Πάτα «⇄ Αλλαγές» και βάλε έναν.</small>':''}${c.clock?'':'<small class="note" style="display:block">Για λεπτά, άνοιξε «Περίοδοι και χρονόμετρο».</small>'}</span>${m.done?'':'<button class="pri" data-act="subStart">⇄ Αλλαγές</button>'}</div>`
-    +on.map(p=>pRow(m,p,c,++i,true,rc.in.includes(p.id)?'subin':'')).join('')+(bn.length?`<div class="benchh">Πάγκος</div>`+bn.map(p=>pRow(m,p,c,++i,false,rc.out.includes(p.id)?'subout':'')).join(''):'');
+    +on.map(p=>pRow(m,p,c,++i,true,rc.in.includes(p.id)?'subin':'')).join('')+(bn.length?`<div class="benchh big">🔒 Πάγκος (${bn.length})</div>`+bn.map(p=>pRow(m,p,c,++i,false,rc.out.includes(p.id)?'subout':'')).join(''):'');
 }
 function vMatch(){
   const m=get(V.id);if(!m)return vMatches();
@@ -707,7 +715,7 @@ function vMatch(){
   const per=m.per||1;
   const tfs=s=>{const n=((m.tf||{})[per]||{})[s]||0,B=c.teamBonus||5;const col=k=>n>=B?'r':k>=B-2?'o':'y';
     return`<span class="tfx"><span class="tl">Φάουλ</span><span class="dots" aria-label="Φάουλ ομάδας ${n} από ${B}">${Array.from({length:B},(_,k)=>`<i class="${k<n?col(k):''}"></i>`).join('')}${n>B?`<b>+${n-B}</b>`:''}</span></span>`};
-  const sd=(s,l)=>`<div class="side" style="--tc:${tcol(m[s],s)}"><span class="lab">${l}</span><span class="tn" style="box-shadow:inset 0 -4px 0 ${tcol(m[s],s)};padding-bottom:4px">${(get(m[s].teamId)||{}).logo?tdot(m[s],s):''}${esc(m[s].name)}</span><span class="digits" data-score="${s}">${segH(teamScore(m,s))}</span>${c.fouls?tfs(s):''}${c.tos?tos(s):''}</div>`;
+  const sd=(s,l)=>`<div class="side" style="--tc:${tcol(m[s],s)}"><span class="lab">${l}</span><span class="tn ${winC(m,s)}" data-tn="${s}" style="box-shadow:inset 0 -4px 0 ${tcol(m[s],s)};padding-bottom:4px">${(get(m[s].teamId)||{}).logo?tdot(m[s],s):''}${esc(m[s].name)}</span><span class="digits" data-score="${s}">${segH(teamScore(m,s))}</span>${c.fouls?tfs(s):''}${c.tos?tos(s):''}</div>`;
   const tos=s=>{const k=toKey(per,c),L=toLimit(k),n=((m.to||{})[s]||{})[k]||0;return`<button class="tob" data-act="to" data-side="${s}" ${m.done?'disabled':''} aria-label="Τάιμ άουτ ${esc(m[s].name)}: ${n} από ${L}"><span class="tl">Τάιμ άουτ</span><span class="dots">${Array.from({length:L},(_,i)=>`<i class="${i<n?'t':''}"></i>`).join('')}</span></button>`};
   const mid=c.clock?`<div class="mid"><span class="per">${perShort(per,c)}</span><span class="clk ${clkLeft(m)<=0?'zero':''}" data-clock>${segH(fmtClk(clkLeft(m)))}</span></div>`:`<span class="dash">:</span>`;
   const possB=c.poss&&!m.done?`<div class="poss" role="group" aria-label="Βέλος κατοχής"><button class="pa ${m.poss==='home'?'on':''}" data-act="poss" data-side="home" aria-label="Κατοχή: ${esc(m.home.name)}">◀</button><button class="pa ${m.poss==='away'?'on':''}" data-act="poss" data-side="away" aria-label="Κατοχή: ${esc(m.away.name)}">▶</button></div>`:'';
@@ -716,7 +724,7 @@ function vMatch(){
   let h=`${backLnk()}
   <div class="board"><div class="top"><span>${esc(tour?tour.name:'Φιλικός')}</span><span class="bdate">${fmtDate(m.date)}</span><span style="text-align:right">${m.done?'Τελικό':c.clock?perLabel(per,c):'Σε εξέλιξη'}</span></div>
   <div class="sb">${sd('home','HOME')}${midW}${sd('away','VISITORS')}</div></div>`;
-  if(c.clock&&!m.done){const run=m.clk&&m.clk.at;h+=`<div class="clockbar"><button class="${run?'':'pri'}" data-act="clk">${run?'❚❚ Παύση':'▶ Έναρξη'}</button><button data-act="nextPer">Επόμενη περίοδος ›</button>${canPrev(m)?'<button class="ghost" data-act="prevPer" style="grid-column:1/-1;min-height:40px">‹ Πίσω στην προηγούμενη περίοδο</button>':''}</div>`}
+  if(c.clock&&!m.done){const run=m.clk&&m.clk.at;h+=`<div class="clockbar"><button class="${run?'':'pri'}" data-act="clk">${run?'❚❚ Παύση':'▶ Έναρξη'}</button><button class="ghost clkr" data-act="clkReset" aria-label="Επαναφορά χρόνου περιόδου" ${!run&&clkLeft(m)>=(m.plen||c.minutes*60000)?'disabled':''}>↺</button><button data-act="nextPer">Επόμενη περίοδος ›</button>${canPrev(m)?'<button class="ghost" data-act="prevPer" style="grid-column:1/-1;min-height:40px">‹ Πίσω στην προηγούμενη περίοδο</button>':''}</div>`}
   h+=`<div class="tabs">${['home','away'].map(s=>{const c2=tcol(m[s],s);return`<button data-act="mtab" data-side="${s}" class="${tab===s?'on':''}" style="${tab===s?`background:${c2};border-color:${c2};color:${fgFor(c2)}`:`box-shadow:inset 4px 0 0 ${c2}`}">${esc(m[s].name)}</button>`}).join('')}</div>
   <button class="ghost" data-act="lineup" style="width:100%;margin-bottom:10px">Παίζουν ${t.players.filter(p=>!p.abs).length} από ${t.players.length} · Αλλαγή παικτών</button>
   ${(c.fouls||c.stats)&&!c.hintSheet&&!m.done?`<div class="hint"><span>👆</span><div>Πάτα το <b>όνομα</b> ενός παίκτη για ${[c.fouls?'φάουλ':'',c.stats?'ριμπάουντ, ασίστ, κλεψίματα, κοψίματα και βολές':''].filter(Boolean).join(', ')}.</div><button class="icon" data-act="hintok" aria-label="Το κατάλαβα">✕</button></div>`:''}
@@ -727,7 +735,7 @@ function vMatch(){
   <div class="bar"><button class="ghost" data-act="summary">Σύνοψη και κοινοποίηση</button></div>
   <div class="bar"><button class="danger" data-act="delMatch">Διαγραφή αγώνα</button></div>`;
   if(c.voice&&!m.done)h+=`<button class="micb" data-act="voice" aria-label="Καταγραφή με φωνή">🎤</button>`;
-  h+=`<div class="minib" id="minib" aria-hidden="true"><div class="ms"><span class="mn ${m.home.mine?'mine':''}">${esc(m.home.name)}</span><span class="md" data-score="home">${segH(teamScore(m,'home'))}</span></div><div class="mm">${c.clock?`<span class="mp">${perShort(per,c)}</span><span class="mc" data-clock>${segH(fmtClk(clkLeft(m)))}</span>`:`<span class="mp">${m.done?'Τελικό':'–'}</span>`}</div><div class="ms"><span class="mn ${m.away.mine?'mine':''}">${esc(m.away.name)}</span><span class="md" data-score="away">${segH(teamScore(m,'away'))}</span></div></div>`;
+  h+=`<div class="minib" id="minib" aria-hidden="true"><div class="ms"><span class="mn ${winC(m,'home')}" data-tn="home">${esc(m.home.name)}</span><span class="md" data-score="home">${segH(teamScore(m,'home'))}</span></div><div class="mm">${c.clock?`<span class="mp">${perShort(per,c)}</span><span class="mc" data-clock>${segH(fmtClk(clkLeft(m)))}</span>`:`<span class="mp">${m.done?'Τελικό':'–'}</span>`}</div><div class="ms"><span class="mn ${winC(m,'away')}" data-tn="away">${esc(m.away.name)}</span><span class="md" data-score="away">${segH(teamScore(m,'away'))}</span></div></div>`;
   return h;
 }
 function vLineup(){
@@ -764,8 +772,14 @@ function boxTable(m,side,c){
   const hf=c.fouls||ps.some(p=>(m.f||{})[p.id]);
   const sc=STATS.filter(s=>c.stats||has(s[0]));
   const hm=hasFive(m,side)&&ps.some(p=>secOf(m,p.id)>0);
-  return`<h3 class="${m[side].mine?'mine':''}">${esc(m[side].name)} · ${teamScore(m,side)}</h3><div class="scroll"><table><thead><tr><th>Παίκτης</th>${hm?'<th>Λ</th>':''}<th>Π</th>${hf?'<th>Φ</th>':''}${sc.map(s=>`<th>${s[2]}</th>`).join('')}</tr></thead><tbody>${ps.map(p=>{const st=(m.st||{})[p.id]||{};return`<tr><td>${esc(p.num?'#'+p.num+' ':'')}${esc(p.name)}</td>${hm?`<td>${fmtMin(secOf(m,p.id))}</td>`:''}<td>${m.pts[p.id]||0}</td>${hf?`<td>${(m.f||{})[p.id]||0}</td>`:''}${sc.map(s=>`<td>${st[s[0]]||0}</td>`).join('')}</tr>`}).join('')}</tbody></table></div>`;
+  return`<h3 class="${winC(m,side)}">${esc(m[side].name)} · ${teamScore(m,side)}</h3><div class="scroll"><table><thead><tr><th>Παίκτης</th>${hm?'<th>Λ</th>':''}<th>Π</th>${hf?'<th>Φ</th>':''}${sc.map(s=>`<th>${s[2]}</th>`).join('')}</tr></thead><tbody>${ps.map(p=>{const st=(m.st||{})[p.id]||{};return`<tr><td>${esc(p.num?'#'+p.num+' ':'')}${esc(p.name)}</td>${hm?`<td>${fmtMin(secOf(m,p.id))}</td>`:''}<td>${m.pts[p.id]||0}</td>${hf?`<td>${(m.f||{})[p.id]||0}</td>`:''}${sc.map(s=>`<td>${st[s[0]]||0}</td>`).join('')}</tr>`}).join('')}</tbody><tfoot><tr><td>Σύνολο</td>${hm?'<td></td>':''}<td>${ps.reduce((a,p)=>a+(m.pts[p.id]||0),0)}</td>${hf?`<td>${ps.reduce((a,p)=>a+((m.f||{})[p.id]||0),0)}</td>`:''}${sc.map(s=>`<td>${ps.reduce((a,p)=>a+(((m.st||{})[p.id]||{})[s[0]]||0),0)}</td>`).join('')}</tr></tfoot></table></div>`;
 }
+function perStats(m){const r={home:{},away:{}};for(const e of m.log||[]){const[pid,d,type,per]=e;if(type==='p'||type==='to')continue;const sd=sideOf(m,pid);const o=r[sd][per]||(r[sd][per]={});o[type]=(o[type]||0)+d}
+  const pers=[...new Set([...perList(m).map(x=>x[0]),...Object.keys(r.home).map(Number),...Object.keys(r.away).map(Number)])].sort((a,b)=>a-b);
+  const kinds=[['f','Φάουλ','Φ'],...STATS].filter(k=>['home','away'].some(sd=>pers.some(pr=>((r[sd][pr]||{})[k[0]]||0)>0)));
+  const v=(sd,pr,k)=>(r[sd][pr]||{})[k]||0;const tot=(sd,k)=>pers.reduce((a,pr)=>a+v(sd,pr,k),0);return{pers,kinds,v,tot}}
+function perStatsHtml(m,c){const P=perStats(m);if(P.pers.length<2||!P.kinds.length)return'';
+  return`<h3>Ομάδες ανά περίοδο</h3>`+['home','away'].map(sd=>`<div class="scroll"><table class="pst"><thead><tr><th class="${winC(m,sd)}">${esc(m[sd].name)}</th>${P.pers.map(pr=>`<th>${perShort(pr,c)}</th>`).join('')}<th>Σύνολο</th></tr></thead><tbody>${P.kinds.map(k=>`<tr><td>${k[1]}</td>${P.pers.map(pr=>`<td>${P.v(sd,pr,k[0])||'<span class="z">0</span>'}</td>`).join('')}<td class="lead">${P.tot(sd,k[0])}</td></tr>`).join('')}</tbody></table></div>`).join('')}
 function perList(m){const pp=m.pp||{};return Object.keys(pp).map(Number).sort((a,b)=>a-b).map(k=>[k,pp[k].home||0,pp[k].away||0])}
 function mvpOf(m){const h=teamScore(m,'home'),a=teamScore(m,'away');const sides=h>a?['home']:a>h?['away']:['home','away'];
   let best=null;for(const sd of sides)for(const p of m[sd].players){if(p.abs)continue;const st=(m.st||{})[p.id]||{};const pts=m.pts[p.id]||0;
@@ -793,6 +807,7 @@ function vSummary(){
   <p class="note" id="shnote">${canShare?'Ανοίγει το μενού του κινητού: διάλεξε «Αποθήκευση εικόνας» για να μπει στις Φωτογραφίες, ή Viber, WhatsApp, Μηνύματα για να τη στείλεις. ':''}Η «Αντιγραφή αποτελέσματος» αντιγράφει το σκορ ως κείμενο για να το επικολλήσεις σε μήνυμα.${canShare?'':' Για την εικόνα, πάτα την παρατεταμένα και διάλεξε «Αποθήκευση στις Φωτογραφίες».'}</p>
   <textarea id="shtext" readonly style="display:none"></textarea>`;
   if(pp.length>1||(c.clock&&pp.length))h+=`<h3>Σκορ ανά περίοδο</h3><div class="scroll"><table><thead><tr><th>Ομάδα</th>${pp.map(x=>`<th>${perShort(x[0],c)}</th>`).join('')}<th>Σύνολο</th></tr></thead><tbody>${['home','away'].map((s,i)=>`<tr><td>${esc(m[s].name)}</td>${pp.map(x=>`<td>${x[i+1]}</td>`).join('')}<td class="lead">${teamScore(m,s)}</td></tr>`).join('')}</tbody></table></div>`;
+  h+=perStatsHtml(m,c);
   const mv=mvpOf(m);if(mv)h=h.replace('<img id="shimg"',`<div class="mvp"><span class="mvpb">⭐ MVP${m.done?'':' μέχρι τώρα'}</span><b>${esc(mv.p.num?'#'+mv.p.num+' ':'')}${esc(mv.p.name)}</b><small>${esc(m[mv.sd].name)} · ${mvpLine(mv)}</small></div><img id="shimg"`);
   h+=boxTable(m,'home',c)+boxTable(m,'away',c);
   return h;
@@ -811,10 +826,9 @@ async function drawShare(m){
   x.fillText(fit(tour?tour.name:'Φιλικός αγώνας',W-220),60,62);
   x.fillStyle='#c9b5a6';x.font='500 32px "Fira Sans",sans-serif';x.fillText(fmtDate(m.date)+(m.done?' · Τελικό':' · Σε εξέλιξη'),60,112);
   const col=(s,cx)=>{x.textAlign='center';x.fillStyle='#ff9a62';x.font='800 38px "Fira Sans Condensed",sans-serif';x.fillText(s==='home'?'HOME':'VISITORS',cx,230);
-    x.fillStyle='#fff';x.font='600 44px "Fira Sans",sans-serif';x.fillText(fit(m[s].name,440),cx,290);
+    x.fillStyle='#fff';x.font=(winC(m,s)?'900':'400')+' 44px "Fira Sans",sans-serif';x.fillText(fit(m[s].name,440),cx,290);
     x.fillStyle='#000';x.fillRect(cx-210,330,420,260);x.strokeStyle='#3a2a20';x.lineWidth=3;x.strokeRect(cx-210,330,420,260);
     x.fillStyle='#fff';x.shadowColor='#ff6a2a';x.shadowBlur=30;x.font='800 230px "Fira Sans Condensed",sans-serif';x.fillText(String(teamScore(m,s)),cx,468);x.shadowBlur=0;
-    if(m[s].mine){x.fillStyle='#ff9a62';x.font='700 30px "Fira Sans",sans-serif';x.fillText('Η ομάδα μου',cx,630)}
     x.font='500 32px "Fira Sans",sans-serif';topScorers(m,s,4).forEach((p,i)=>{x.fillStyle='#e8d5c6';x.textAlign='left';x.fillText(fit((p.num?'#'+p.num+' ':'')+p.name,340),cx-210,800+i*52);x.textAlign='right';x.fillStyle='#fff';x.fillText(String(m.pts[p.id]),cx+210,800+i*52)})};
   col('home',280);col('away',800);
   const pp=perList(m);
@@ -855,7 +869,7 @@ async function makeSheetPdf(m){
   let y=M+130;const half=W/2;
   ['home','away'].forEach((s,i)=>{const cx=i?half+250:half-250;x.textAlign='center';
     x.fillStyle='#777';x.font=F(700,22);x.fillText(s==='home'?'ΓΗΠΕΔΟΥΧΟΣ':'ΦΙΛΟΞΕΝΟΥΜΕΝΗ',cx,y-30);
-    x.fillStyle=m[s].mine?tcol(m[s],s):'#111';x.font=F(700,36);x.fillText(fit(m[s].name,420),cx,y+12);
+    x.fillStyle='#111';x.font=F(winC(m,s)?900:500,36);x.fillText(fit(m[s].name,420),cx,y+12);
     x.fillStyle='#111';x.font=F(800,90,'Fira Sans Condensed');x.fillText(String(teamScore(m,s)),cx,y+95)});
   x.textAlign='center';x.fillStyle='#999';x.font=F(800,70,'Fira Sans Condensed');x.fillText('–',half,y+95);
   y+=170;
@@ -869,6 +883,15 @@ async function makeSheetPdf(m){
       pp.forEach((p,j)=>cell(String(p[i+1]),x0+300+cw*j+cw/2,ry+20));cell(String(teamScore(m,s)),x0+300+cw*pp.length+cw/2,ry+20,1);
       x.strokeStyle='#ddd';x.lineWidth=1;x.beginPath();x.moveTo(x0,ry+40);x.lineTo(x0+tw,ry+40);x.stroke()});
     y+=140}
+  {const P=perStats(m);if(P.pers.length>1&&P.kinds.length){const n=P.pers.length+1,lw=200,cw=Math.min(80,(W-2*M-lw)/(2*n)),tw=lw+cw*2*n,x0=(W-tw)/2,rh2=32;
+    x.fillStyle='#f3efe9';x.fillRect(x0,y,tw,rh2*2);x.textAlign='left';x.fillStyle='#555';x.font=F(700,20);x.fillText('Ανά περίοδο',x0+10,y+rh2);
+    ['home','away'].forEach((sd,i)=>{const bx=x0+lw+i*cw*n;x.textAlign='center';x.fillStyle='#111';x.font=F(winC(m,sd)?800:500,20);x.fillText(fit(m[sd].name,cw*n-10),bx+cw*n/2,y+rh2/2);
+      x.fillStyle='#555';x.font=F(700,18);P.pers.forEach((pr,j)=>x.fillText(perShort(pr,c),bx+cw*j+cw/2,y+rh2*1.5));x.fillText('Σ',bx+cw*(n-1)+cw/2,y+rh2*1.5);
+      x.strokeStyle='#ccc';x.lineWidth=1;x.beginPath();x.moveTo(bx,y);x.lineTo(bx,y+rh2*(2+P.kinds.length));x.stroke()});
+    y+=rh2*2;
+    P.kinds.forEach((k,r)=>{if(r%2){x.fillStyle='#faf8f5';x.fillRect(x0,y,tw,rh2)}x.textAlign='left';x.fillStyle='#111';x.font=F(500,20);x.fillText(k[1],x0+10,y+rh2/2);x.textAlign='center';
+      ['home','away'].forEach((sd,i)=>{const bx=x0+lw+i*cw*n;P.pers.forEach((pr,j)=>{const val=P.v(sd,pr,k[0]);x.fillStyle=val?'#111':'#bbb';x.font=F(500,20);x.fillText(String(val),bx+cw*j+cw/2,y+rh2/2)});x.fillStyle='#111';x.font=F(800,20);x.fillText(String(P.tot(sd,k[0])),bx+cw*(n-1)+cw/2,y+rh2/2)});y+=rh2});
+    y+=24}}
   const mv=mvpOf(m);if(mv){x.textAlign='center';x.fillStyle='#8a6400';x.font=F(700,26);x.fillText(fit('⭐ MVP: '+(mv.p.num?'#'+mv.p.num+' ':'')+mv.p.name+' ('+m[mv.sd].name+') · '+mvpLine(mv),W-2*M),half,y+10);y+=50}
   // player tables
   const sides=['home','away'];const lists=sides.map(s=>m[s].players.filter(p=>!p.abs));
@@ -877,10 +900,10 @@ async function makeSheetPdf(m){
   const sc=STATS.filter(s=>c.stats||hasSt(s[0]));
   const hasM=sides.some(s=>hasFive(m,s));const cols=[...(hasM?[['Λ',p=>secOf(m,p.id),fmtMin]]:[]),['Π',p=>m.pts[p.id]||0],...(hasF?[['Φ',p=>(m.f||{})[p.id]||0]]:[]),...sc.map(s=>[s[2],p=>((m.st||{})[p.id]||{})[s[0]]||0])];
   const rows=lists[0].length+lists[1].length;const avail=H-y-M-60-2*(48+44+44+20);
-  const rh=Math.max(24,Math.min(40,Math.floor(avail/Math.max(1,rows))));const fs=Math.min(24,Math.round(rh*0.62));
+  const rh=Math.max(15,Math.min(40,Math.floor(avail/Math.max(1,rows))));const fs=Math.min(24,Math.round(rh*0.62));
   const numW=70,nameW=W-2*M-numW-cols.length*80,colW=(W-2*M-numW-nameW)/cols.length;
   sides.forEach((s,i)=>{const ps=lists[i];
-    x.fillStyle=tcol(m[s],s);x.fillRect(M,y,8,40);x.textAlign='left';x.fillStyle=m[s].mine?tcol(m[s],s):'#111';x.font=F(800,30);x.fillText(fit(m[s].name+' · '+teamScore(m,s),W-2*M-30),M+20,y+20);
+    x.fillStyle=tcol(m[s],s);x.fillRect(M,y,8,40);x.textAlign='left';x.fillStyle='#111';x.font=F(winC(m,s)?900:500,30);x.fillText(fit(m[s].name+' · '+teamScore(m,s),W-2*M-30),M+20,y+20);
     if(c.tos&&m.to&&m.to[s]){const n=Object.values(m.to[s]).reduce((a,b)=>a+b,0);if(n){x.textAlign='right';x.fillStyle='#666';x.font=F(500,22);x.fillText('Τάιμ άουτ: '+n,W-M,y+20)}}
     y+=48;
     x.fillStyle='#f3efe9';x.fillRect(M,y,W-2*M,40);x.fillStyle='#555';x.font=F(700,22);x.textAlign='center';x.fillText('#',M+numW/2,y+20);x.textAlign='left';x.fillText('Παίκτης',M+numW,y+20);x.textAlign='center';
@@ -1097,7 +1120,8 @@ function vSettings(){
   <dt>Φ+</dt><dd>Ένα φάουλ στον παίκτη. Το νούμερο πάνω δεξιά δείχνει πόσα έχει (κίτρινο 1-3, πορτοκαλί 4, κόκκινο 5). Στα 5 ο παίκτης κλειδώνει. Αν πατήσεις ξανά, σε ρωτάει αν θες να τον ξεκλειδώσεις.</dd>
   <dt>✎ Στατιστικά</dt><dd>Πατάς το όνομα του παίκτη: ριμπάουντ, ασίστ, κλεψίματα, κοψίματα, βολές εύστοχες/άστοχες.</dd>
   <dt>↶ Αναίρεση τελευταίου</dt><dd>Σβήνει την τελευταία καταγραφή (πόντους, φάουλ, στατιστικό ή τάιμ άουτ), ακόμα κι από προηγούμενη περίοδο. Πρώτα σου λέει τι θα σβήσει και ζητά επιβεβαίωση. Μετά, ο παίκτης αναβοσβήνει. Δεν γυρίζει πίσω την περίοδο, το χρονόμετρο ή τις αλλαγές παικτών.</dd>
-  <dt>▶ Έναρξη / ❚❚ Παύση</dt><dd>Ξεκινά ή σταματά το χρονόμετρο. Στο 0:00 ακούγεται κόρνα.</dd>
+  <dt>▶ Έναρξη / ❚❚ Παύση</dt><dd>Ξεκινά ή σταματά το χρονόμετρο. Στο 0:00 ακούγεται κόρνα. Αν πας να βάλεις πόντους, φάουλ ή στατιστικά πριν πατήσεις «▶ Έναρξη» στην περίοδο, σε ρωτάει αν θέλεις να ξεκινήσει ο χρόνος και να καταχωρηθεί. Το ίδιο όταν ο χρόνος έχει φτάσει στο 00:00: ρωτάει αν θες να καταχωρηθεί στην περίοδο που τελείωσε.</dd>
+  <dt>↺ Επαναφορά χρόνου</dt><dd>Γυρίζει τον χρόνο της περιόδου από την αρχή (π.χ. 10:00), αφού σε ρωτήσει. Πόντοι, φάουλ και στατιστικά δεν αλλάζουν.</dd>
   <dt>Επόμενη περίοδος ›</dt><dd>Περνά στην επόμενη περίοδο, μηδενίζει τα φάουλ ομάδας και γυρίζει το βέλος κατοχής.</dd>
   <dt>‹ Πίσω στην προηγούμενη περίοδο</dt><dd>Εμφανίζεται αν πάτησες «Επόμενη περίοδος» κατά λάθος, πριν ξεκινήσει το χρονόμετρο ή μπει πόντος στη νέα περίοδο. Γυρίζει την περίοδο, το χρονόμετρο και το βέλος όπως ήταν.</dd>
   <dt>◀ ▶ Βέλος κατοχής</dt><dd>Δείχνει ποια ομάδα παίρνει την επόμενη μπάλα μεταξύ. Το ενεργό γίνεται κόκκινο.</dd>
@@ -1122,7 +1146,7 @@ function vSettings(){
   <p class="note" style="text-align:center;margin-top:28px">My Basket Team · Έκδοση ${APPV}</p>`;
 }
 
-const APPV='1.3.2';
+const APPV='1.3.3';
 let tick=null,actx=null;
 function unlockAudio(){try{if(!actx){const A=window.AudioContext||window.webkitAudioContext;if(A)actx=new A()}if(actx&&actx.state==='suspended')actx.resume()}catch(e){}}
 function buzz(){try{navigator.vibrate&&navigator.vibrate([700,150,700])}catch(e){}
@@ -1211,7 +1235,7 @@ function demo(){
   go({tab:'teams'});
 }
 function refreshScores(m){
-  ['home','away'].forEach(s=>app.querySelectorAll(`[data-score="${s}"]`).forEach(x=>setSeg(x,teamScore(m,s))));
+  ['home','away'].forEach(s=>{app.querySelectorAll(`[data-score="${s}"]`).forEach(x=>setSeg(x,teamScore(m,s)));app.querySelectorAll(`[data-tn="${s}"]`).forEach(x=>x.classList.toggle('win',!!winC(m,s)))});
   const u=app.querySelector('[data-act="undo"]');if(u)u.disabled=!(m.log||[]).length;
 }
 function flash(pid){const r=app.querySelector(`[data-prow="${pid}"]`);if(r){r.classList.remove('flash');void r.offsetWidth;r.classList.add('flash')}}
@@ -1298,6 +1322,8 @@ app.addEventListener('click',e=>{
   else if(a==='pt'||a==='foul'){
     const m=get(V.id);if(!m||m.done)return;const pid=b.dataset.pid;
     if(benchLock(m,pid)){benchMsg(m,pid);return}
+    if((a==='foul'||+b.dataset.d>0)&&notStarted(m)){askStart(m,b);return}
+    if((a==='foul'||+b.dataset.d>0)&&perOver(m)){askOver(m,b);return}
     if((a==='foul'||+b.dataset.d>0)&&isOut(m,pid,cfg())){askUnlock(m,pid);return}
     const ok=a==='pt'?apply(m,pid,+b.dataset.d,'p',null,true):apply(m,pid,1,'f',null,true);if(!ok)return;
     put(m);
@@ -1308,6 +1334,8 @@ app.addEventListener('click',e=>{
   else if(a==='sheet'){const m=get(V.id);if(!m)return;if(benchLock(m,b.dataset.pid)){benchMsg(m,b.dataset.pid);return}sheetPid=b.dataset.pid;sheetb.innerHTML=sheetHtml(m,sheetPid);try{sheet.showModal()}catch(err){}}
   else if(a==='undo'){const m=get(V.id);if(!m||!m.log||!m.log.length)return;const[pid,d,type,per]=m.log[m.log.length-1];
     ask('Αναίρεση: '+undoDesc(m,pid,d,type||'p',per||1)+';','Αναίρεση',()=>{const m2=get(V.id);m2.log=m2.log.slice(0,-1);apply(m2,pid,-d,type||'p',per||1,false);put(m2);if(String(pid)[0]!=='@')V.side=sideOf(m2,pid);saveLocal();render();flash(pid)})}
+  else if(a==='clkReset'){const m=get(V.id);if(!m||m.done)return;const c=cfg();ensureClock(m,c);const L=m.plen||(m.per>c.periods?5:c.minutes)*60000;const was=!!m.clk.at;if(was){m.clk={left:clkLeft(m),at:null};put(m);render()}
+    ask(`${perLabel(m.per||1,c)}: να γυρίσει ο χρόνος από την αρχή, στο ${fmtClk(L)}; Τώρα δείχνει ${fmtClk(clkLeft(m))}. Πόντοι, φάουλ και στατιστικά μένουν όπως είναι.`,'↺ Επαναφορά',()=>{const m2=get(m.id);const used=Math.max(0,L-clkLeft(m2));m2.geb=(m2.geb||0)+used;m2.plen=L;m2.clk={left:L,at:null};put(m2);render()});}
   else if(a==='clk'){unlockAudio();const m=get(V.id);const c=cfg();ensureClock(m,c);if(m.clk.at)m.clk={left:clkLeft(m),at:null};else{if(clkLeft(m)<=0)return;m.clk={left:m.clk.left,at:Date.now()};m.rec={}}put(m);render()}
   else if(a==='to'){const m=get(V.id);if(!m||m.done)return;const c=cfg();const sd=b.dataset.side;const k=toKey(m.per||1,c),L=toLimit(k),n=((m.to||{})[sd]||{})[k]||0;
     if(n>=L){ask(`Η ομάδα «${m[sd].name}» έχει πάρει όλα τα τάιμ άουτ (${L}) ${k==='h1'?'του 1ου ημιχρόνου':k==='h2'?'του 2ου ημιχρόνου':k==='all'?'του αγώνα':'της παράτασης'}. Για διόρθωση πάτα «Αναίρεση τελευταίου».`,'Εντάξει',null);return}
@@ -1360,6 +1388,8 @@ app.addEventListener('click',e=>{
 sheet.addEventListener('click',e=>{
   const b=e.target.closest('[data-st]');if(!b||!sheetPid||b.disabled)return;
   const m=get(V.id);if(!m||m.done)return;
+  if(+b.dataset.d>0&&notStarted(m)){askStart(m,b);return}
+  if(+b.dataset.d>0&&perOver(m)){askOver(m,b);return}
   if(+b.dataset.d>0&&isOut(m,sheetPid,cfg())){const pid=sheetPid;askUnlock(m,pid,m2=>{sheetb.innerHTML=sheetHtml(m2,pid);render()});return}
   if(apply(m,sheetPid,+b.dataset.d,b.dataset.st,null,true)){put(m);sheetb.innerHTML=sheetHtml(m,sheetPid);if(b.dataset.st==='p')ptToast(m,sheetPid,+b.dataset.d)}
 });
