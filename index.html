@@ -203,6 +203,25 @@ tr:last-child td{border-bottom:0}
 td.lead{font-weight:700;color:var(--or)}
 .att td:nth-child(3){white-space:nowrap}.attb{display:inline-block;vertical-align:middle;width:56px;height:8px;border-radius:4px;background:#eee;overflow:hidden;margin-right:6px}.attb i{display:block;height:100%;background:#d4a017}
 .allb{margin:0 0 8px}.allb button{min-height:40px;width:100%}
+.sthead{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:4px;margin:-4px 0 -14px;display:flow-root}
+.scroll.stk{overflow:visible}.scroll.stk table{overflow:clip}.scroll.stk thead th{position:sticky;top:var(--sth,0);z-index:4;background:#fff;box-shadow:0 1px 0 #eadfd5}
+.scroll table,.sthx table{overflow:clip}.scroll th:first-child,.scroll td:first-child,.sthx th:first-child{position:sticky;left:0;z-index:2;background:var(--card)}.scroll.stk thead th:first-child{z-index:5}
+.sthx{position:sticky;top:var(--sth,0);z-index:4;overflow:hidden;border-radius:12px 12px 0 0}.sthx table{border-radius:12px 12px 0 0}.sthx+.scroll table{border-radius:0 0 12px 12px}.sthx th{background:#fff;box-shadow:0 1px 0 #eadfd5}
+.tiles .qbt{grid-column:1/-1;min-height:64px;--c:#ffd21a}.qbt .tt{display:flex;flex-direction:column;gap:2px}.qbt .qbi{font-size:26px;width:40px;text-align:center}
+.board.qb{padding:10px 8px}.qsb{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:start}
+.qside{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:0}
+.qbn{background:transparent;border:0;border-bottom:2px solid #ffffff33;color:#fff;font-weight:800;font-size:17px;text-align:center;padding:4px 2px;width:100%;min-width:0;border-radius:0}
+.qsc{border:1px solid #2e2018;cursor:pointer;width:100%;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.qsc:active{filter:brightness(1.6)}
+body:not([data-seg=classic]) .board.qb .sb .qsc.digits,.board.qb .sb .qsc.digits{font-size:clamp(40px,min(14.5vw,20vh),120px);padding:18px 0 14px;color:var(--segc,#fff)}
+.qrow{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.qmin{background:#2a1d15;color:#fff;border:1px solid #4a3628;border-radius:10px;min-height:40px;font-weight:800;font-size:16px;padding:0}.qmin.sm{min-height:34px;min-width:34px;font-size:18px}.qmin:disabled{opacity:.35}
+.qfl{display:grid;grid-template-columns:1fr 34px;gap:4px;align-items:center}.qfl .tl{grid-column:1/-1;color:#d8c8bb;font-size:12px;font-weight:700;text-align:center}
+.qfd{background:#1a120d;border:1px solid #4a3628;border-radius:10px;min-height:40px;display:flex;align-items:center;justify-content:center;gap:4px}.qfd b{color:#ff6b6b}.qfd .dots{display:flex;gap:3px}.qfd .dots i{flex:none;width:10px;height:10px}
+.qmid{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:34px}.qper{display:flex;align-items:center;gap:6px}.qper .per{color:#ffd21a;font-weight:800;font-size:22px;min-width:40px;text-align:center}
+.qb .clk{font-size:clamp(18px,5.4vw,28px);padding:8px;background:#000;border-radius:10px;color:#ff3b2f;text-shadow:0 0 10px #ff3b2f99}
+.qcb{grid-template-columns:1fr 54px 1fr}.qmn{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;align-items:center;margin:4px 0 8px}.qmn span{font-size:14px;color:var(--mute);font-weight:700}.qmn button{min-height:42px;border-radius:12px}.qmn button.on{background:var(--or,#e0561c);color:#fff;border-color:transparent}
+@media (orientation:landscape) and (max-height:600px){body.qbmode>header,body.qbmode>nav,body.qbmode .sthead,body.qbmode .note{display:none!important}body.qbmode main,body.qbmode #app{padding-top:4px!important;padding-bottom:4px!important}body.qbmode .board.qb .sb .qsc.digits{font-size:clamp(40px,min(14.5vw,30vh),150px)}body.qbmode .board.qb{margin-top:0}body.qbmode .qcb{margin-bottom:6px}body.qbmode .qmn{display:none}}
+
 .lusetup{border:2px dashed #e0a070;border-radius:14px;padding:4px 10px 10px;margin:8px 0}
 .clips{display:grid;gap:6px;margin:4px 0 10px}.clip{display:grid;grid-template-columns:1fr 44px 44px;gap:6px;align-items:center;background:#fff;border:1px solid #eadfd5;border-radius:12px;padding:6px 8px}.clip a{font-weight:700;color:#c2410c;text-decoration:none;overflow-wrap:anywhere}.clip a small{color:#777;font-weight:400}.clip button{padding:6px 0}.clipf{display:grid;gap:6px}.clipf input{width:100%;box-sizing:border-box}
 .mvp{display:grid;gap:2px;background:linear-gradient(90deg,#fff6d6,#fff);border:1px solid #f0d27a;border-radius:14px;padding:10px 14px;margin:6px 0 12px}.mvp .mvpb{font-size:13px;font-weight:800;color:#8a6400;letter-spacing:.03em}.mvp b{font-size:19px}.mvp small{color:var(--mute);font-size:14px}
@@ -342,7 +361,7 @@ const cfg=()=>({...DEF,...(get('cfg')||{})});
 function put(x){x.upd=Date.now();S.items[x.id]=x;saveLocal();push(x.id)}
 function remove(id){const x=S.items[id];if(x)put({id,k:x.k,del:true})}
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const fmtDate=s=>{if(!s)return'';const[y,m,d]=s.split('-');return d+'/'+m+'/'+y};
+const fmtDate=s=>{if(!s)return'';const[y,m,d]=s.split('-');return d+'-'+m+'-'+y};
 const sortP=ps=>ps.slice().sort((a,b)=>(parseInt(a.num)||999)-(parseInt(b.num)||999)||String(a.name).localeCompare(b.name,'el'));
 const teamsSorted=()=>all('team').sort((a,b)=>(b.mine?1:0)-(a.mine?1:0)||a.name.localeCompare(b.name,'el'));
 const byDate=(a,b)=>(a.done?1:0)-(b.done?1:0)||(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0);
@@ -474,7 +493,8 @@ const perOver=m=>{const c=cfg();return c.clock&&!m.done&&m.clk&&!m.clk.at&&clkLe
 function askOver(m,b){const c=cfg();ask(`Ο χρόνος της περιόδου έχει τελειώσει (00:00). Να καταχωρηθεί στην ${perShort(m.per||1,c)}; Για να συνεχίσεις τον αγώνα, πάτα «Επόμενη περίοδος».`,'Καταχώρηση στην '+perShort(m.per||1,c),()=>{V.overOk={id:m.id,per:m.per||1};const inSheet=!!b.closest('#sheet');if(inSheet){const nb=sheet.querySelector(`[data-st="${b.dataset.st}"][data-d="${b.dataset.d}"]`);if(nb)nb.click()}else{const nb=app.querySelector(`[data-act="${b.dataset.act}"][data-pid="${b.dataset.pid}"]${b.dataset.d?`[data-d="${b.dataset.d}"]`:''}`);if(nb)nb.click()}})}
 const benchLock=(m,pid)=>{if(m.done)return false;const sd=sideOf(m,pid);return hasFive(m,sd)&&!onCourt(m,pid)};
 function benchMsg(m,pid){const sd=sideOf(m,pid);const p=m[sd].players.find(x=>x.id===pid);let el=document.getElementById('vtoast');if(!el){el=document.createElement('div');el.id='vtoast';el.setAttribute('role','status');document.body.appendChild(el)}el.className='bad top';el.innerHTML=`🔒 ${p&&p.num?'#'+esc(p.num)+' ':''}${esc(p?p.name:'Ο παίκτης')} είναι στον πάγκο.`;el.style.display='block';clearTimeout(vtT);vtT=setTimeout(()=>{el.style.display='none'},3000)}
-const canPrev=m=>!m.done&&m.pprev&&m.pprev.per===(m.per||1)-1&&!(m.log||[]).some(e=>e[3]===m.per)&&!(m.clk&&m.clk.at)&&clkLeft(m)>=(m.plen||0);
+const pStack=m=>{const a=(m.pst||[]).slice();if(m.pprev&&!a.some(x=>x.per===m.pprev.per))a.push(m.pprev);return a.filter(x=>x.per<(m.per||1)).sort((x,y)=>x.per-y.per)};
+const canPrev=m=>{const a=pStack(m);return!m.done&&a.length&&a[a.length-1].per===(m.per||1)-1&&!(m.clk&&m.clk.at)};
 function ensureClock(m,c){if(!m.per)m.per=1;if(!m.clk){m.clk={left:c.minutes*60000,at:null};m.plen=c.minutes*60000}}
 const SEGC=[['classic','Λευκά (κλασικά)','#ffffff'],['yellow','Κίτρινα','#ffd21a'],['green','Πράσινα','#3dff6e'],['red','Κόκκινα','#ff3b2f']];
 const segOn=()=>cfg().seg&&cfg().seg!=='classic';
@@ -791,6 +811,15 @@ function vMatch(){
   return h;
 }
 const luScr=()=>V.screen==='lineup'||(V.screen==='match'&&!!(get(V.id)||{}).fresh);
+function stickWide(w,H){const t=w.querySelector('table');const th=t&&t.tHead;if(!th||!th.rows[0])return;
+  const ws=[...th.rows[0].cells].map(c=>c.getBoundingClientRect().width),tw=t.getBoundingClientRect().width;
+  const cg=()=>{const g=document.createElement('colgroup');ws.forEach(x=>{const c=document.createElement('col');c.style.width=x+'px';g.appendChild(c)});return g};
+  const hd=document.createElement('div');hd.className='sthx';hd.style.setProperty('--sth',(H-2)+'px');
+  const t2=document.createElement('table');t2.className=t.className;t2.style.cssText=`width:${tw}px;table-layout:fixed`;t2.appendChild(cg());t2.appendChild(th.cloneNode(true));hd.appendChild(t2);
+  const top0=t.tBodies[0]?t.tBodies[0].getBoundingClientRect().top:0;
+  t.style.cssText=`width:${tw}px;table-layout:fixed`;t.insertBefore(cg(),t.firstChild);th.style.display='none';w.parentNode.insertBefore(hd,w);
+  const d=(t.tBodies[0]?t.tBodies[0].getBoundingClientRect().top:0)-top0;if(d)hd.style.marginBottom=(-d)+'px';
+  w.addEventListener('scroll',()=>{hd.scrollLeft=w.scrollLeft},{passive:true})}
 function luCheck(m){if(!m||m.done||(m.log||[]).length)return true;const B=V.screen==='match'?'▶ Έναρξη':'Έναρξη αγώνα';
       for(const sd of['home','away']){const tot=m[sd].players.length,n=m[sd].players.filter(p=>!p.abs).length;const need=Math.min(5,tot);
         if(!tot||n<need){V.side=sd;saveLocal();render();ask(`Η ομάδα «${m[sd].name}» ${tot?`έχει μόνο ${n} παίκτες τσεκαρισμένους. Χρειάζονται τουλάχιστον ${need}.`:'δεν έχει παίκτες. Πρόσθεσε παίκτες για να ξεκινήσει ο αγώνας.'}`,'Εντάξει',null);return}}
@@ -1097,22 +1126,22 @@ const avg=(x,g)=>g?(x/g).toFixed(1).replace('.',','):'0';
 function vStats(){
   const tours=all('tour').sort((a,b)=>(b.created||0)-(a.created||0));
   const ms=statMatches(),sv=V.sv||'matches';
-  let h=`<h2>Στατιστικά</h2>
+  let h=`<div class="sthead"><h2>Στατιστικά</h2>
   <label for="sf">Περίοδος</label><select id="sf" data-sf>${[['all','Όλη η σεζόν'],['fr','Μόνο φιλικοί'],['tr','Όλα τα τουρνουά'],...tours.map(t=>[t.id,'Τουρνουά: '+(t.name||'χωρίς όνομα')])].map(o=>`<option value="${o[0]}" ${(V.sf||'all')===o[0]?'selected':''}>${esc(o[1])}</option>`).join('')}</select>
   <div class="seg3">${[['matches','Αγώνες'],['players','Παίκτες'],['teams','Ομάδες']].map(o=>`<button data-act="sv" data-v="${o[0]}" class="${sv===o[0]?'on':''}">${o[1]}</button>`).join('')}</div>`;
-  if(!ms.length)return h+`<div class="empty">${ball}<p>Δεν υπάρχουν ολοκληρωμένοι αγώνες εδώ ακόμα. Τα στατιστικά μετράνε όταν πατάς «Τέλος αγώνα».</p></div>`;
+  if(!ms.length)return h+`</div><div class="empty">${ball}<p>Δεν υπάρχουν ολοκληρωμένοι αγώνες εδώ ακόμα. Τα στατιστικά μετράνε όταν πατάς «Τέλος αγώνα».</p></div>`;
   if(sv==='matches'){
-    h+=`<p class="note">${ms.length} ${ms.length===1?'αγώνας':'αγώνες'}. Πάτα έναν για αναλυτικά στοιχεία.</p><div class="list">${ms.map(m=>matchCard(m).replace('data-act="openMatch"','data-act="openSummary"')).join('')}</div>`;
+    h+=`</div><p class="note">${ms.length} ${ms.length===1?'αγώνας':'αγώνες'}. Πάτα έναν για αναλυτικά στοιχεία.</p><div class="list">${ms.map(m=>matchCard(m).replace('data-act="openMatch"','data-act="openSummary"')).join('')}</div>`;
   }else if(sv==='players'){
     const teams=teamsSorted().filter(t=>ms.some(m=>m.home.teamId===t.id||m.away.teamId===t.id));
     const tid=teams.some(t=>t.id===V.st)?V.st:(teams[0]||{}).id;
-    if(!tid)return h+`<p class="note">Καμία ομάδα με αγώνες εδώ.</p>`;
+    if(!tid)return h+`</div><p class="note">Καμία ομάδα με αγώνες εδώ.</p>`;
     const tot=totalsFor(tid,ms);const has=k=>tot.some(o=>o[k]>0);
     const cols=[['g','ΑΓ'],...(has('mn')?[['mn','Λ']]:[]),['p','Π'],['pa','ΜΟ'],...(has('f')?[['f','Φ']]:[]),...STATS.filter(x=>has(x[0])).flatMap(x=>[[x[0],x[2]]])];
     const key=V.ss&&cols.some(c=>c[0]===V.ss)?V.ss:'p';
     const val=(o,k)=>k==='pa'?(o.g?o.p/o.g:0):o[k];
     tot.sort((a,b)=>val(b,key)-val(a,key)||b.p-a.p);
-    h+=`<label for="stt">Ομάδα</label><select id="stt" data-st2>${teams.map(t=>`<option value="${t.id}" ${t.id===tid?'selected':''}>${esc(t.name)}</option>`).join('')}</select>
+    h+=`<label for="stt">Ομάδα</label><select id="stt" data-st2>${teams.map(t=>`<option value="${t.id}" ${t.id===tid?'selected':''}>${esc(t.name)}</option>`).join('')}</select></div>
     <p class="note">Πάτα μια στήλη για ταξινόμηση και έναν παίκτη για την πορεία του.</p>
     <div class="scroll"><table class="sortable"><thead><tr><th>Παίκτης</th>${cols.map(c=>`<th><button data-act="sort" data-k="${c[0]}" class="${key===c[0]?'on':''}">${c[1]}${key===c[0]?' ▾':''}</button></th>`).join('')}</tr></thead><tbody>${tot.map((o,ri)=>`<tr><td><button class="lnk" data-act="openPlayer" data-pid="${o.id}" data-tid="${tid}">${ri<3&&(o[key]||o.p)?`<span class="medal m${ri+1}">${ri+1}</span>`:""}${esc(o.num?'#'+o.num+' ':'')}${esc(o.name)}</button></td>${cols.map(c=>`<td class="${c[0]===key?'lead':''}">${c[0]==='pa'?avg(o.p,o.g):c[0]==='mn'?Math.round((o.mn||0)/60000):o[c[0]]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
     <p class="note">ΑΓ αγώνες, ${has('mn')?'Λ λεπτά, ':''}Π πόντοι, ΜΟ πόντοι ανά αγώνα${has('f')?', Φ φάουλ':''}${STATS.filter(x=>has(x[0])).map(x=>', '+x[2]+' '+x[1].toLowerCase()).join('')}.</p>`;
@@ -1121,7 +1150,7 @@ function vStats(){
     for(const m of ms){const hs=teamScore(m,'home'),as=teamScore(m,'away');
       [[m.home,hs,as],[m.away,as,hs]].forEach(([sd,f,g])=>{const r=rows[sd.teamId]||(rows[sd.teamId]={id:sd.teamId,name:(get(sd.teamId)||sd).name,mine:sd.mine,g:0,w:0,l:0,pf:0,pa:0});r.g++;r.pf+=f;r.pa+=g;if(f>g)r.w++;else if(f<g)r.l++})}
     const list=Object.values(rows).sort((a,b)=>b.w-a.w||(b.pf-b.pa)-(a.pf-a.pa));
-    h+=`<div class="scroll"><table><thead><tr><th>Ομάδα</th><th>ΑΓ</th><th>Ν</th><th>Η</th><th>ΠΥ</th><th>ΠΚ</th><th>+/−</th></tr></thead><tbody>${list.map(r=>`<tr><td class="${r.mine?'mine':''}">${tdot(get(r.id)||r)}${esc(r.name)}</td><td>${r.g}</td><td>${r.w}</td><td>${r.l}</td><td>${r.pf}</td><td>${r.pa}</td><td class="lead">${r.pf-r.pa>0?'+':''}${r.pf-r.pa}</td></tr>`).join('')}</tbody></table></div>
+    h+=`</div><div class="scroll"><table><thead><tr><th>Ομάδα</th><th>ΑΓ</th><th>Ν</th><th>Η</th><th>ΠΥ</th><th>ΠΚ</th><th>+/−</th></tr></thead><tbody>${list.map(r=>`<tr><td class="${r.mine?'mine':''}">${tdot(get(r.id)||r)}${esc(r.name)}</td><td>${r.g}</td><td>${r.w}</td><td>${r.l}</td><td>${r.pf}</td><td>${r.pa}</td><td class="lead">${r.pf-r.pa>0?'+':''}${r.pf-r.pa}</td></tr>`).join('')}</tbody></table></div>
     <p class="note">ΑΓ αγώνες, Ν νίκες, Η ήττες, ΠΥ πόντοι υπέρ, ΠΚ πόντοι κατά.</p>`;
     const mine=teamsSorted().filter(t=>t.mine);
     for(const t of mine){const opp={};
@@ -1154,6 +1183,7 @@ function vHome(){const ico=t=>{const e=document.querySelector('nav [data-tab="'+
   <p class="tag2">Σκορ, ομάδες και τουρνουά, όλα στο κινητό σου.</p>
   <div class="tiles">${live?`<button class="go" data-act="openMatch" data-id="${live.id}">Συνέχεια αγώνα<small>${esc(live.home.name)} ${teamScore(live,'home')} – ${teamScore(live,'away')} ${esc(live.away.name)}</small></button>`:''}
   ${(()=>{const nx=schedAll().find(x=>x.date>=today());if(!nx)return'';const tr=nx.tourId&&get(nx.tourId);return`<button class="nextg" data-act="tab" data-tab="matches">📅 Επόμενος αγώνας<small>${esc(dayName(nx.date))} ${fmtDate(nx.date)}${nx.time?' · '+esc(nx.time):''} · ${esc(get(nx.home).name)} – ${esc(get(nx.away).name)}${tr?' · '+esc(tr.name):''}</small></button>`})()}
+  <button class="qbt" data-act="openQb"><span class="qbi">🏀</span><span class="tt">Μόνο σκορ<small>Μόνο πίνακας: σκορ, χρόνος, φάουλ, περίοδος</small></span></button>
   <button data-act="tab" data-tab="matches">${ico("matches")}Αγώνες</button>
   <button data-act="tab" data-tab="teams">${ico("teams")}Ομάδες</button>
   <button data-act="tab" data-tab="tours">${ico("tours")}Τουρνουά</button>
@@ -1194,11 +1224,12 @@ function vSettings(){
   <dt>▶ Έναρξη / ❚❚ Παύση</dt><dd>Ξεκινά ή σταματά το χρονόμετρο. Στο 0:00 ακούγεται κόρνα. Αν πας να βάλεις πόντους, φάουλ ή στατιστικά πριν πατήσεις «▶ Έναρξη» στην περίοδο, σε ρωτάει αν θέλεις να ξεκινήσει ο χρόνος και να καταχωρηθεί. Το ίδιο όταν ο χρόνος έχει φτάσει στο 00:00: ρωτάει αν θες να καταχωρηθεί στην περίοδο που τελείωσε.</dd>
   <dt>↺ Επαναφορά χρόνου</dt><dd>Γυρίζει τον χρόνο της περιόδου από την αρχή (π.χ. 10:00), αφού σε ρωτήσει. Πόντοι, φάουλ και στατιστικά δεν αλλάζουν.</dd>
   <dt>Επόμενη περίοδος ›</dt><dd>Περνά στην επόμενη περίοδο, μηδενίζει τα φάουλ ομάδας και γυρίζει το βέλος κατοχής.</dd>
-  <dt>‹ Πίσω στην προηγούμενη περίοδο</dt><dd>Εμφανίζεται αν πάτησες «Επόμενη περίοδος» κατά λάθος, πριν ξεκινήσει το χρονόμετρο ή μπει πόντος στη νέα περίοδο. Γυρίζει την περίοδο, το χρονόμετρο και το βέλος όπως ήταν.</dd>
+  <dt>‹ Πίσω στην προηγούμενη περίοδο</dt><dd>Γυρίζει μία περίοδο πίσω κάθε φορά, μέχρι την 1η (όταν το χρονόμετρο είναι σταματημένο). Η περίοδος, το χρονόμετρο και το βέλος γίνονται όπως ήταν. Ό,τι βάλεις τότε γράφεται σε εκείνη την περίοδο. Με «Επόμενη περίοδος» ξαναπάς μπροστά και ο χρόνος κάθε περιόδου είναι όπως τον άφησες.</dd>
   <dt>◀ ▶ Βέλος κατοχής</dt><dd>Δείχνει ποια ομάδα παίρνει την επόμενη μπάλα μεταξύ. Το ενεργό γίνεται κόκκινο.</dd>
   <dt>Τάιμ άουτ (τελίτσες)</dt><dd>Πατάς για να γράψεις ένα τάιμ άουτ. Το χρονόμετρο σταματά.</dd>
   <dt>Φάουλ ομάδας (τελίτσες)</dt><dd>Τα φάουλ της ομάδας στην περίοδο. Όταν γεμίσουν, η ομάδα είναι στο μπόνους.</dd>
   <dt>👥 Ποιοι παίζουν σήμερα</dt><dd>Μόλις ανοίξει ένας νέος αγώνας, στην οθόνη του αγώνα κάτω από τον πίνακα: ξετσεκάρεις όποιον λείπει και στις δύο ομάδες και πατάς «▶ Έναρξη». Αλλαγές αργότερα από το κουμπί «Παίζουν … · Αλλαγή παικτών».</dd>
+  <dt>🏀 Μόνο σκορ</dt><dd>Από την αρχική: μόνο πίνακας, χωρίς ομάδες και παίκτες. Πάτα πάνω στο σκορ για +1 (ή −1, +2, +3 από κάτω), τις τελείες για φάουλ, ‹ › για περίοδο, ▶ για χρόνο. Πάτα το όνομα για να το αλλάξεις. Γύρνα το κινητό οριζόντια για πίνακα σε όλη την οθόνη.</dd>
   <dt>🙋 Παρουσίες παικτών</dt><dd>Στη σελίδα του τουρνουά, κάτω από την «Έναρξη αγώνα»: για κάθε παίκτη σε πόσους αγώνες του τουρνουά ήταν παρών (από το «Ποιοι παίζουν σήμερα»). Διαλέγεις ομάδα από τη λίστα.</dd>
   <dt>🎬 Στιγμιότυπα</dt><dd>Στη Σύνοψη αγώνα, κάτω κάτω: βάζεις τίτλο και σύνδεσμο βίντεο (YouTube, Google Drive, iCloud) και προαιρετικά τον χρόνο. Με ένα πάτημα ανοίγει το βίντεο (στο YouTube στο σωστό σημείο). ✎ αλλαγή, ✕ διαγραφή με ερώτηση.</dd>
   <dt>📅 Προγραμματισμός αγώνα</dt><dd>Στους Αγώνες ή στη σελίδα ενός τουρνουά: βάζεις ομάδες, μέρα, ώρα και γήπεδο. Ο επόμενος φαίνεται στην αρχική. Με «▶ Έναρξη» ξεκινά ο αγώνας και φεύγει από τη λίστα μόλις πατήσεις «▶ Έναρξη αγώνα».</dd>
@@ -1221,7 +1252,7 @@ function vSettings(){
   <p class="note" style="text-align:center;margin-top:28px">My Basket Team · Έκδοση ${APPV}</p>`;
 }
 
-const APPV='1.3.4';
+const APPV='2.1.1';
 let tick=null,actx=null;
 function unlockAudio(){try{if(!actx){const A=window.AudioContext||window.webkitAudioContext;if(A)actx=new A()}if(actx&&actx.state==='suspended')actx.resume()}catch(e){}}
 function buzz(){try{navigator.vibrate&&navigator.vibrate([700,150,700])}catch(e){}
@@ -1229,7 +1260,7 @@ function buzz(){try{navigator.vibrate&&navigator.vibrate([700,150,700])}catch(e)
     [220,277,330].forEach(f=>{const os=actx.createOscillator();os.type='sawtooth';os.frequency.value=f;os.connect(g);os.start(t+o);os.stop(t+o+0.82)})})}catch(e){}}
 const TABN={matches:'Αγώνες',teams:'Ομάδες',tours:'Τουρνουά',stats:'Στατιστικά',settings:'Ρυθμίσεις'};
 const vName=v=>{if(!v)return'Αρχική';const s=v.screen;if(s==='home')return'Αρχική';if(!s)return TABN[v.tab]||'Αρχική';
-  if(s==='match')return'Αγώνας';if(s==='summary')return'Σύνοψη';if(s==='lineup')return'Παίκτες αγώνα';if(s==='friendly')return'Νέος αγώνας';if(s==='sched')return'Προγραμματισμός';
+  if(s==='qb')return'Μόνο σκορ';if(s==='match')return'Αγώνας';if(s==='summary')return'Σύνοψη';if(s==='lineup')return'Παίκτες αγώνα';if(s==='friendly')return'Νέος αγώνας';if(s==='sched')return'Προγραμματισμός';
   if(s==='tour'){const t=get(v.id);return t&&t.name?t.name:'Τουρνουά'}if(s==='tourEdit')return'Τουρνουά';
   if(s==='team'){const t=get(v.id);return t&&t.name?t.name:'Ομάδα'}if(s==='player')return'Παίκτης';return'Πίσω'};
 const prevV=()=>HI>0&&HS[HI-1]?HS[HI-1]:parentOf(V);
@@ -1243,14 +1274,17 @@ function render(){
   {const my=all('team').find(t=>t.mine);if(my)document.body.style.setProperty('--mycol',tcol(my));else document.body.style.removeProperty('--mycol')}
   document.body.classList.toggle('home',s==='home');
   document.body.dataset.sec=s==='home'?'':V.tab;
-  app.innerHTML=s==='home'?vHome():s==='team'?vTeam():s==='tourEdit'?vTourEdit():s==='tour'?vTour():s==='friendly'?vFriendly():s==='sched'?vSched():s==='match'?vMatch():s==='summary'?vSummary():s==='lineup'?vLineup():s==='player'?vPlayer():backLnk()+(V.tab==='teams'?vTeams():V.tab==='tours'?vTours():V.tab==='settings'?vSettings():V.tab==='stats'?vStats():vMatches());
+  app.innerHTML=s==='home'?vHome():s==='team'?vTeam():s==='tourEdit'?vTourEdit():s==='tour'?vTour():s==='friendly'?vFriendly():s==='sched'?vSched():s==='qb'?vQb():s==='match'?vMatch():s==='summary'?vSummary():s==='lineup'?vLineup():s==='player'?vPlayer():backLnk()+(V.tab==='teams'?vTeams():V.tab==='tours'?vTours():V.tab==='settings'?vSettings():V.tab==='stats'?vStats():vMatches());
   clearInterval(tick);tick=null;
   if(s==='match'){const m=get(V.id);if(m&&m.clk&&m.clk.at&&!m.done)tick=setInterval(()=>clockTick(m.id),250)}
+  if(s==='qb'){const q=get('qb');if(q&&q.clk&&q.clk.at)tick=setInterval(qbTick,250)}
   if(mbObs){mbObs.disconnect();mbObs=null}document.body.classList.remove('minion');
-  const pinF=s==='match'&&cfg().pin==='full';document.body.classList.toggle('pinfull',pinF);
+  const pinF=s==='match'&&cfg().pin==='full';document.body.classList.toggle('pinfull',pinF);document.body.classList.toggle('qbmode',s==='qb');
   if(pinF){const bd=app.querySelector('.board');if(bd)document.body.style.setProperty('--bh',bd.offsetHeight+'px')}
   if(s==='match'&&!pinF){const bd=app.querySelector('.board');if(bd&&window.IntersectionObserver){mbObs=new IntersectionObserver(es=>{for(const e of es)document.body.classList.toggle('minion',!e.isIntersecting&&e.boundingClientRect.top<0)});mbObs.observe(bd)}}
   if(s==='summary'){const m=get(V.id);if(m)drawShare(m)}
+  if(!app.querySelector('.sthead')&&V.screen!=='match'&&V.screen!=='lineup'){const k=[...app.children].slice(0,3);const hi=k.findIndex(e=>e.tagName==='H2');if(hi>=0){const nx=k[hi].nextElementSibling,t0=nx?nx.getBoundingClientRect().top:0;const w=document.createElement('div');w.className='sthead';w.style.marginBottom='0px';app.insertBefore(w,k[0]);k.slice(0,hi+1).forEach(e=>w.appendChild(e));if(nx){const d=nx.getBoundingClientRect().top-t0;if(d)w.style.marginBottom=(-d)+'px'}}}
+  {const sh=app.querySelector('.sthead');if(sh){const H=sh.offsetHeight;app.querySelectorAll('.scroll').forEach(w=>{if(w.scrollWidth<=w.clientWidth+1){w.classList.add('stk');w.style.setProperty('--sth',(H-2)+'px')}else stickWide(w,H)})}}
   if(sheetPid&&s==='match'){const m=get(V.id);if(m)sheetb.innerHTML=sheetHtml(m,sheetPid)}
 }
 function clockTick(id){
@@ -1259,6 +1293,40 @@ function clockTick(id){
   app.querySelectorAll('[data-min]').forEach(e=>{e.textContent='⏱ '+fmtMin(secOf(m,e.dataset.min))});
   if(left<=0&&m.clk.at){m.clk={left:0,at:null};put(m);clearInterval(tick);tick=null;if(cfg().buzzer)buzz();render()}
 }
+
+
+/* ---------- Μόνο σκορ (quick board) ---------- */
+const qbMinOf=q=>(q.min||cfg().minutes)*60000;
+function qbGet(){let q=get('qb');if(!q){const c=cfg();q={id:'qb',k:'qb',hn:'HOME',an:'VISITORS',h:0,a:0,hf:0,af:0,per:1,clk:{left:c.minutes*60000,at:null},plen:c.minutes*60000,hist:[]};put(q)}return q}
+const qbSave=(q,ev)=>{if(ev){q.hist=[...(q.hist||[]).slice(-200),ev]}put(q)};
+function vQb(){const q=qbGet(),c=cfg();const run=q.clk&&q.clk.at;const B=c.teamBonus||5;
+  const side=s=>{const f=q[s+'f']||0;const col=k=>f>=B?'r':k>=B-2?'o':'y';return`<div class="qside"><input class="qbn" data-qbn="${s}" value="${esc(q[s+'n'])}" aria-label="Όνομα ομάδας" maxlength="24">
+    <button class="qsc digits dseg" data-act="qbPt" data-s="${s}" aria-label="Πόντος +1 για ${esc(q[s+'n'])}">${segH(q[s])}</button>
+    <div class="qrow"><button class="qmin" data-act="qbPtM" data-s="${s}" aria-label="Πόντος −1">−1</button><button class="qmin" data-act="qbPt2" data-s="${s}">+2</button><button class="qmin" data-act="qbPt3" data-s="${s}">+3</button></div>
+    <div class="qfl"><span class="tl">Φάουλ ${f}</span><button class="qfd" data-act="qbF" data-s="${s}" aria-label="Φάουλ +1"><span class="dots">${Array.from({length:B},(_,k)=>`<i class="${k<f?col(k):''}"></i>`).join('')}</span>${f>B?`<b>+${f-B}</b>`:''}</button><button class="qmin sm" data-act="qbFM" data-s="${s}" aria-label="Φάουλ −1">−</button></div></div>`};
+  return`${backLnk()}<h2>🏀 Μόνο σκορ</h2>
+  <div class="board qb"><div class="sb qsb">${side('h')}
+    <div class="qmid"><div class="qper"><button class="qmin sm" data-act="qbPer" data-d="-1" aria-label="Προηγούμενη περίοδος" ${q.per>1?'':'disabled'}>‹</button><span class="per">${perShort(q.per,c)}</span><button class="qmin sm" data-act="qbPer" data-d="1" aria-label="Επόμενη περίοδος">›</button></div>
+    <span class="clk dseg ${clkLeft(q)<=0?'zero':''}" data-clock>${segH(fmtClk(clkLeft(q)))}</span></div>
+    ${side('a')}</div></div>
+  <div class="clockbar qcb"><button class="${run?'':'pri'}" data-act="qbClk">${run?'❚❚ Παύση':'▶ Έναρξη'}</button><button class="ghost clkr" data-act="qbClkR" aria-label="Επαναφορά χρόνου" ${!run&&clkLeft(q)>=(q.plen||c.minutes*60000)?'disabled':''}>↺</button><button data-act="qbUndo" ${(q.hist||[]).length?'':'disabled'}>↶ Αναίρεση</button></div>
+  <div class="qmn"><span>Διάρκεια περιόδου</span>${[5,10].map(x=>`<button class="${(q.min||c.minutes)===x?'on':''}" data-act="qbMin" data-m="${x}" ${run?'disabled':''}>${x} λεπτά</button>`).join('')}</div>
+  <p class="note">Πάτα πάνω στο σκορ μιας ομάδας για +1. Πάτα τις τελείες για φάουλ. Πάτα το όνομα για να το αλλάξεις. Τα φάουλ μηδενίζονται σε κάθε νέα περίοδο.</p>
+  <div class="bar"><button class="danger" data-act="qbNew">Νέος αγώνας (μηδενισμός)</button></div>`}
+function qbTick(){const q=get('qb');if(!q||!q.clk){clearInterval(tick);return}const left=clkLeft(q);app.querySelectorAll('[data-clock]').forEach(el=>{setSeg(el,fmtClk(left));el.classList.toggle('zero',left<=0)});
+  if(left<=0&&q.clk.at){q.clk={left:0,at:null};put(q);clearInterval(tick);tick=null;if(cfg().buzzer)buzz();render()}}
+function qbAct(a,b){const q=qbGet(),c=cfg(),s=b.dataset.s;const snap=()=>({h:q.h,a:q.a,hf:q.hf,af:q.af,per:q.per,clk:{left:clkLeft(q),at:null},plen:q.plen});
+  if(a==='qbPt'||a==='qbPt2'||a==='qbPt3'||a==='qbPtM'){const d=a==='qbPtM'?-1:a==='qbPt2'?2:a==='qbPt3'?3:1;if(q[s]+d<0)return;const ev={k:'p',s,d};q[s]+=d;qbSave(q,ev);render();ptToastQ(q,s,d);return}
+  if(a==='qbF'||a==='qbFM'){const d=a==='qbFM'?-1:1;const k=s+'f';if((q[k]||0)+d<0)return;q[k]=(q[k]||0)+d;qbSave(q,{k:'f',s,d});render();return}
+  if(a==='qbPer'){const d=+b.dataset.d;if(q.per+d<1)return;const go2=()=>{const st=snap();q.per+=d;q.hf=0;q.af=0;const L=q.per>c.periods?300000:qbMinOf(q);q.clk={left:L,at:null};q.plen=L;qbSave(q,{k:'per',st});render()};
+    if(d>0&&clkLeft(q)>0)ask(`Να περάσει στην ${perShort(q.per+1,c)}; Το χρονόμετρο δείχνει ακόμα ${fmtClk(clkLeft(q))}. Τα φάουλ ομάδας μηδενίζονται.`,'Επόμενη',go2);else if(d<0)ask(`Να γυρίσει στην ${perShort(q.per-1,c)}; Το χρονόμετρο ξεκινά από την αρχή της περιόδου.`,'Πίσω',go2);else go2();return}
+  if(a==='qbClk'){unlockAudio();if(q.clk.at)q.clk={left:clkLeft(q),at:null};else{if(clkLeft(q)<=0)return;q.clk={left:q.clk.left,at:Date.now()}}put(q);render();return}
+  if(a==='qbMin'){const mm=+b.dataset.m;if(q.clk.at)return;const ap=()=>{q.min=mm;const L=q.per>c.periods?300000:mm*60000;q.clk={left:L,at:null};q.plen=L;put(q);render()};if(clkLeft(q)<(q.plen||0))ask(`Να γίνει η περίοδος ${mm} λεπτά; Ο χρόνος της τρέχουσας περιόδου ξεκινά από ${mm}:00.`,'Ναι',ap);else ap();return}
+  if(a==='qbClkR'){ask('Να ξεκινήσει ο χρόνος της περιόδου από την αρχή;','Επαναφορά',()=>{const L=q.plen||c.minutes*60000;q.clk={left:L,at:null};put(q);render()});return}
+  if(a==='qbUndo'){const ev=(q.hist||[]).slice(-1)[0];if(!ev)return;const t=ev.k==='p'?`${ev.d>0?'+':''}${ev.d} πόντο${Math.abs(ev.d)>1?'υς':''} στους ${q[ev.s+'n']}`:ev.k==='f'?`${ev.d>0?'φάουλ':'αφαίρεση φάουλ'} στους ${q[ev.s+'n']}`:'αλλαγή περιόδου';
+    ask(`Να αναιρεθεί το τελευταίο: ${t};`,'Αναίρεση',()=>{if(ev.k==='p')q[ev.s]-=ev.d;else if(ev.k==='f')q[ev.s+'f']-=ev.d;else Object.assign(q,ev.st);q.hist=q.hist.slice(0,-1);put(q);render()});return}
+  if(a==='qbNew'){ask('Να μηδενιστούν σκορ, φάουλ, περίοδος και χρόνος για νέο αγώνα; Τα ονόματα και η διάρκεια περιόδου μένουν.','Μηδενισμός',()=>{const L=qbMinOf(q);Object.assign(q,{h:0,a:0,hf:0,af:0,per:1,clk:{left:L,at:null},plen:L,hist:[]});put(q);render()});return}}
+function ptToastQ(q,s,d){try{const t=document.getElementById('vtoast');if(!t)return;t.className='ok top';t.textContent=`${d>0?'+':''}${d} · ${q[s+'n']}  (${q.h} – ${q.a})`;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>{t.style.display='none'},1500)}catch(e){}}
 
 /* ---------- actions ---------- */
 const FN=['Γιώργος','Νίκος','Κώστας','Δημήτρης','Παναγιώτης','Αλέξης','Στέλιος','Μιχάλης','Θανάσης','Βασίλης','Γιάννης','Χρήστος','Σπύρος','Άγγελος','Μάριος','Φώτης','Ηλίας','Λευτέρης','Πέτρος','Στάθης','Τάσος','Άρης','Μάνος','Βαγγέλης','Αντώνης','Θοδωρής'];
@@ -1436,6 +1504,8 @@ app.addEventListener('click',e=>{
     ask('Αναίρεση: '+undoDesc(m,pid,d,type||'p',per||1)+';','Αναίρεση',()=>{const m2=get(V.id);m2.log=m2.log.slice(0,-1);apply(m2,pid,-d,type||'p',per||1,false);put(m2);if(String(pid)[0]!=='@')V.side=sideOf(m2,pid);saveLocal();render();flash(pid)})}
   else if(a==='clkReset'){const m=get(V.id);if(!m||m.done)return;const c=cfg();ensureClock(m,c);const L=m.plen||(m.per>c.periods?5:c.minutes)*60000;const was=!!m.clk.at;if(was){m.clk={left:clkLeft(m),at:null};put(m);render()}
     ask(`${perLabel(m.per||1,c)}: να γυρίσει ο χρόνος από την αρχή, στο ${fmtClk(L)}; Τώρα δείχνει ${fmtClk(clkLeft(m))}. Πόντοι, φάουλ και στατιστικά μένουν όπως είναι.`,'↺ Επαναφορά',()=>{const m2=get(m.id);const used=Math.max(0,L-clkLeft(m2));m2.geb=(m2.geb||0)+used;m2.plen=L;m2.clk={left:L,at:null};put(m2);render()});}
+  else if(a==='openQb')go({tab:V.tab,screen:'qb',ret:{...V}});
+  else if(a.startsWith('qb')){qbAct(a,b)}
   else if(a==='luAll'){const m=get(V.id);if(!m)return;const sd=b.dataset.side,on=b.dataset.on==='1';m[sd].players=m[sd].players.map(p=>{const used=(m.pts[p.id]||0)||((m.f||{})[p.id]||0);return on?{...p,abs:false}:used?p:{...p,abs:true}});put(m);render()}
   else if(a==='luGo'){const m=get(V.id);if(!luCheck(m))return;unFresh(m);render();window.scrollTo(0,0)}
   else if(a==='clk'){unlockAudio();const m=get(V.id);const c=cfg();if(m.fresh){if(!luCheck(m))return;unFresh(m);window.scrollTo(0,0)}ensureClock(m,c);if(m.clk.at)m.clk={left:clkLeft(m),at:null};else{if(clkLeft(m)<=0)return;m.clk={left:m.clk.left,at:Date.now()};m.rec={}}put(m);render()}
@@ -1457,8 +1527,8 @@ app.addEventListener('click',e=>{
     else if(a==='subCancel'){if(V.sub&&V.sub.rs&&m.clk&&!m.clk.at&&clkLeft(m)>0){m.clk={left:m.clk.left,at:Date.now()};put(m)}V.sub=null}
     saveLocal();render()}
   else if(a==='poss'){const m=get(V.id);if(!m||m.done)return;const sd=b.dataset.side;m.poss=m.poss===sd?null:sd;put(m);render()}
-  else if(a==='prevPer'){const m=get(V.id);if(!m||!canPrev(m))return;const pv=m.pprev;ask(`Να γυρίσει πίσω στην ${pv.per}η περίοδο; Το χρονόμετρο θα δείχνει ${fmtClk(pv.clk.left)}, όπως ήταν.`,'Πίσω',()=>{m.per=pv.per;m.clk=pv.clk;m.geb=pv.geb;m.plen=pv.plen;m.rec=pv.rec;if(pv.poss)m.poss=pv.poss;delete m.pprev;put(m);render()})}
-  else if(a==='nextPer'){const m=get(V.id);const c=cfg();ensureClock(m,c);const nx=()=>{m.pprev={per:m.per||1,clk:{left:clkLeft(m),at:null},poss:m.poss||null,geb:m.geb,plen:m.plen,rec:m.rec||{}};m.geb=ge(m);m.rec={};m.per=(m.per||1)+1;if(c.poss&&m.poss)m.poss=m.poss==='home'?'away':'home';m.clk={left:(m.per>c.periods?5:c.minutes)*60000,at:null};m.plen=m.clk.left;put(m);render()};if(clkLeft(m)>0)ask('Να περάσει στην επόμενη περίοδο; Το χρονόμετρο δείχνει ακόμα '+fmtClk(clkLeft(m))+'.','Επόμενη',nx);else nx()}
+  else if(a==='prevPer'){const m=get(V.id);if(!m||!canPrev(m))return;const st=pStack(m);const pv=st[st.length-1];ask(`Να γυρίσει πίσω στην ${pv.per}η περίοδο; Το χρονόμετρο θα δείχνει ${fmtClk(pv.clk.left)}, όπως ήταν.`,'Πίσω',()=>{const fw=(m.pfw||[]).filter(x=>x.per>(m.per||1));fw.push({per:m.per||1,clk:{left:clkLeft(m),at:null},poss:m.poss||null,geb:m.geb,plen:m.plen,rec:m.rec||{}});m.pfw=fw;m.per=pv.per;m.clk=pv.clk;m.geb=pv.geb;m.plen=pv.plen;m.rec=pv.rec;if(pv.poss)m.poss=pv.poss;delete m.pprev;m.pst=st.slice(0,-1);put(m);render()})}
+  else if(a==='nextPer'){const m=get(V.id);const c=cfg();ensureClock(m,c);const nx=()=>{const st=pStack(m).filter(x=>x.per<(m.per||1));st.push({per:m.per||1,clk:{left:clkLeft(m),at:null},poss:m.poss||null,geb:m.geb,plen:m.plen,rec:m.rec||{}});m.pst=st;delete m.pprev;const fw=(m.pfw||[]).filter(x=>x.per>(m.per||1)).sort((x,y)=>y.per-x.per);const nf=fw.length&&fw[fw.length-1].per===(m.per||1)+1?fw.pop():null;m.pfw=fw;if(nf){m.per=nf.per;m.clk=nf.clk;m.geb=nf.geb;m.plen=nf.plen;m.rec=nf.rec;if(nf.poss)m.poss=nf.poss;put(m);render();return}m.geb=ge(m);m.rec={};m.per=(m.per||1)+1;if(c.poss&&m.poss)m.poss=m.poss==='home'?'away':'home';m.clk={left:(m.per>c.periods?5:c.minutes)*60000,at:null};m.plen=m.clk.left;put(m);render()};if(clkLeft(m)>0)ask('Να περάσει στην επόμενη περίοδο; Το χρονόμετρο δείχνει ακόμα '+fmtClk(clkLeft(m))+'.','Επόμενη',nx);else nx()}
   else if(a==='lateAdd'){const m=get(V.id);const side=V.side&&m[V.side]?V.side:(m.home.mine?'home':m.away.mine?'away':'home');const num=document.getElementById('lnum').value.trim(),name=document.getElementById('lname').value.trim();if(!num&&!name)return;m[side].players=[...m[side].players,{id:uid('p'),num,name}];put(m);V.side=side;render()}
   else if(a==='finish'){const m=get(V.id);ask('Τέλος αγώνα; Το σκορ κλειδώνει και ο αγώνας μετράει στα στατιστικά. Αν χρειαστεί, τον ξανανοίγεις με «Συνέχεια αγώνα».','Τέλος αγώνα',()=>{m.done=true;if(m.clk&&m.clk.at)m.clk={left:clkLeft(m),at:null};put(m);render()})}
   else if(a==='reopen'){ask('Να ξανανοίξει ο αγώνας; Θα μπορείς πάλι να αλλάζεις πόντους, φάουλ και στατιστικά. Όταν τελειώσεις, πάτα ξανά «Τέλος αγώνα».','Συνέχεια αγώνα',()=>{const m=get(V.id);m.done=false;put(m);render()})}
@@ -1503,6 +1573,7 @@ app.addEventListener('change',e=>{
   const el=e.target;
   if(el.id==='stour'&&V.screen==='sched'){sdRead();render();return}
   if(el.id==='attsel'){V.attT=el.value;render();return}
+  if(el.dataset.qbn){const q=qbGet();q[el.dataset.qbn+'n']=el.value.trim()||(el.dataset.qbn==='h'?'HOME':'VISITORS');put(q);return}
   if(el.dataset.cfg||el.dataset.cfgn){
     const c=cfg();
     if(el.dataset.cfg)c[el.dataset.cfg]=el.checked;
