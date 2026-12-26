@@ -331,6 +331,7 @@ nav button svg{width:20px;height:20px}
 .scroll.stk,.sthx{--sth:0px!important}
 body.scrl::before{display:none}
 }
+.flag{font-size:1.6em;vertical-align:-.18em;margin-right:4px;line-height:1}
 </style>
 </head>
 <body>
@@ -1272,7 +1273,7 @@ function vSettings(){
   const c=cfg();
   const sw=(k,t,s)=>`<label class="sw"><span>${t}<small>${s}</small></span><input type="checkbox" data-cfg="${k}" ${c[k]?'checked':''}></label>`;
   return`<h2>Ρυθμίσεις</h2>
-  <h3 data-noi18n>Γλώσσα · Language</h3><div class="seg" data-noi18n><button data-act="lang" data-v="el" class="${window.LANG!=='en'?'on':''}">Ελληνικά</button><button data-act="lang" data-v="en" class="${window.LANG==='en'?'on':''}">English</button></div>
+  <h3 data-noi18n>Γλώσσα · Language</h3><div class="seg" data-noi18n><button data-act="lang" data-v="el" class="${window.LANG!=='en'?'on':''}"><span class="flag">🇬🇷</span> Ελληνικά</button><button data-act="lang" data-v="en" class="${window.LANG==='en'?'on':''}"><span class="flag">🇬🇧</span> English</button></div>
   <h3>Ψηφία πίνακα σκορ</h3><div class="segpick">${SEGC.map(x=>`<button data-act="segc" data-v="${x[0]}" class="${(c.seg||'classic')===x[0]?'on':''}" aria-label="${x[1]}"><span class="${x[0]==='classic'?'':'dseg'}" style="color:${x[2]}">${x[0]==='classic'?'34':'<span class="sgx"><span class="gh">88</span><span>34</span></span>'}</span><small>${x[1]}</small></button>`).join('')}</div>
   <h3>Σταθερός πίνακας σκορ</h3><p class="note" style="margin-top:0">Τι μένει πάνω όταν κατεβαίνεις στους παίκτες.</p><div class="seg"><button data-act="pinc" data-v="full" class="${c.pin==='full'?'on':''}">Ολόκληρος πίνακας</button><button data-act="pinc" data-v="mini" class="${c.pin!=='full'?'on':''}">Μικρή μπάρα</button></div>
   <h3>Οθόνη αγώνα</h3>
@@ -1331,7 +1332,7 @@ function vSettings(){
   <p class="note" style="text-align:center;margin-top:28px">My Basket Court · Έκδοση ${APPV}</p>`;
 }
 
-const APPV='4.1.1';
+const APPV='4.1.2';
 let tick=null,actx=null;
 function unlockAudio(){try{if(!actx){const A=window.AudioContext||window.webkitAudioContext;if(A)actx=new A()}if(actx&&actx.state==='suspended')actx.resume()}catch(e){}}
 function buzz(){try{navigator.vibrate&&navigator.vibrate([700,150,700])}catch(e){}
