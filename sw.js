@@ -1,5 +1,5 @@
-const C='skor-7f33afe526';
-const F=['./', 'index.html', 'fonts.css', 'manifest.webmanifest', 'icon-192-dde7e26e.png', 'icon-512-dde7e26e.png', 'icon-maskable-dde7e26e.png', 'apple-touch-icon-dde7e26e.png', 'fonts/FiraSans-400-greek.woff2', 'fonts/FiraSans-400-latin.woff2', 'fonts/FiraSans-500-greek.woff2', 'fonts/FiraSans-500-latin.woff2', 'fonts/FiraSans-600-greek.woff2', 'fonts/FiraSans-600-latin.woff2', 'fonts/FiraSansCondensed-600-greek.woff2', 'fonts/FiraSansCondensed-600-latin.woff2', 'fonts/FiraSansCondensed-800-greek.woff2', 'fonts/FiraSansCondensed-800-latin.woff2'];
+const C='skor-3ef48c0f63';
+const F=['./', 'index.html', 'fonts.css', 'manifest.webmanifest', 'icon-192-201da831.png', 'icon-512-201da831.png', 'icon-maskable-201da831.png', 'apple-touch-icon-201da831.png', 'fonts/FiraSans-400-greek.woff2', 'fonts/FiraSans-400-latin.woff2', 'fonts/FiraSans-500-greek.woff2', 'fonts/FiraSans-500-latin.woff2', 'fonts/FiraSans-600-greek.woff2', 'fonts/FiraSans-600-latin.woff2', 'fonts/FiraSansCondensed-600-greek.woff2', 'fonts/FiraSansCondensed-600-latin.woff2', 'fonts/FiraSansCondensed-800-greek.woff2', 'fonts/FiraSansCondensed-800-latin.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
