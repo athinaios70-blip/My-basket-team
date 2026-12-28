@@ -1,0 +1,44 @@
+name: Android test
+on:
+  push:
+    branches: [claude/project-thread-jk7yn6]
+    paths: ['android/**', '.github/workflows/android-test.yml']
+permissions:
+  contents: read
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [29, 36]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Allow hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Build with a throwaway key
+        run: |
+          keytool -genkeypair -keystore /tmp/test.jks -alias t -keyalg RSA -validity 30 -dname CN=test -storepass testtest -keypass testtest
+          curl -sL https://services.gradle.org/distributions/gradle-8.14.3-bin.zip -o /tmp/g.zip && unzip -q /tmp/g.zip -d /tmp
+          cd android && /tmp/gradle-8.14.3/bin/gradle --no-daemon -q assembleRelease -PMBC_STORE_FILE=/tmp/test.jks -PMBC_STORE_PASSWORD=testtest -PMBC_KEY_ALIAS=t -PMBC_KEY_PASSWORD=testtest
+      - name: Start emulator
+        run: |
+          SM=$ANDROID_HOME/cmdline-tools/latest/bin
+          IMG="system-images;android-${{ matrix.api }};google_apis;x86_64"
+          yes | $SM/sdkmanager --licenses > /dev/null || true
+          $SM/sdkmanager emulator platform-tools "$IMG" > /dev/null
+          echo no | $SM/avdmanager create avd -n t -k "$IMG" -d pixel_5 --force
+          nohup $ANDROID_HOME/emulator/emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > /tmp/emu.log 2>&1 &
+          timeout 420 $ANDROID_HOME/platform-tools/adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+      - name: Test
+        run: PATH=$PATH:$ANDROID_HOME/platform-tools node android/test/device.js out
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'android-${{ matrix.api }}', path: out }
