@@ -5,8 +5,10 @@ fs.mkdirSync(out, {recursive: true});
 const adb = c => execSync(`adb ${c}`, {encoding: 'utf8', timeout: 60000, maxBuffer: 5e7});
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let failed = 0;
+const t0 = Date.now();
 const check = (name, ok, got) => {
   if (!ok) failed++;
+  console.log(Math.round((Date.now() - t0) / 1000) + 's');
   console.log(`::${ok ? 'notice' : 'error'} title=${ok ? 'PASS' : 'FAIL'}::${name}${got === undefined ? '' : ' -> ' + String(got).slice(0, 200)}`);
 };
 const shot = n => { try { execSync(`adb exec-out screencap -p > ${out}/${n}.png`, {timeout: 30000}); } catch (e) { console.log('no screenshot', n); } };
@@ -40,7 +42,7 @@ async function tap(re, tries = 6) {
     try { execSync('adb shell uiautomator dump /sdcard/u.xml', {timeout: 20000, stdio: 'pipe'}); x = adb('shell cat /sdcard/u.xml'); } catch (e) {}
     for (const n of x.match(/<node [^>]*>/g) || []) {
       const t = (n.match(/ text="([^"]*)"/) || [])[1], d = (n.match(/content-desc="([^"]*)"/) || [])[1];
-      if (re.test(t) || re.test(d)) {
+      if (re.test(t) || (re.test(d) && !/preview/i.test(d))) {
         const b = n.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/).slice(1).map(Number);
         adb(`shell input tap ${(b[0] + b[2]) >> 1} ${(b[1] + b[3]) >> 1}`);
         await sleep(2000); return true;
@@ -108,11 +110,11 @@ const note = id => js(`(document.getElementById('${id}')||{}).textContent||''`);
   await sleep(2000);
   const opened = await click('[data-act="shareImg"]'); await sleep(1500); shot('7b-image-choice');
   const imgTap = await tap(/^Αποθήκευση εικόνας$/); await sleep(3000); shot('7c-image-saved');
-  console.log('image', opened, imgTap, adb('shell "ls -lR /sdcard/Pictures; true"'), adb('shell "logcat -d | grep -iE \'MediaProvider|mybasketcourt\' | tail -15"'));
+  console.log('image', opened, imgTap, adb('shell "ls -lR /sdcard/Pictures; true"'));
   check('result image goes to Photos', /Φωτογραφίες/.test(await note('shnote')) && /png/.test(adb('shell "ls -R /sdcard/Pictures; true"')), await note('shnote'));
   await click('[data-act="sheetPdf"]'); await sleep(2500);
-  await tap(/^Κοινοποίηση/); await sleep(3000); shot('8-share-sheet');
-  check('PDF opens the share menu', /hooser|resolver/i.test(top()), top());
+  const shareTap = await tap(/^Κοινοποίηση/); await sleep(3000); shot('8-share-sheet');
+  check('PDF opens the share menu', shareTap && /hooser|resolver/i.test(top()), top());
   adb('shell input keyevent 4'); await sleep(2500);
   console.log('after share', top());
 
@@ -123,6 +125,6 @@ const note = id => js(`(document.getElementById('${id}')||{}).textContent||''`);
   adb('shell settings put system user_rotation 0'); await sleep(3000);
 
   const crash = adb('logcat -d -b crash');
-  check('no crash', !crash.includes(PKG), crash.slice(0, 200));
+  check('no crash', !crash.includes(PKG));
   process.exit(failed ? 1 : 0);
 })().catch(e => { check('test script', false, e.stack.replace(/\n/g, ' ')); try { shot('error'); } catch (_) {} process.exit(1); });

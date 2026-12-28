@@ -8,7 +8,7 @@ permissions:
 jobs:
   emulator:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 14
     env:
       ANDROID_AVD_HOME: /home/runner/avd
     strategy:
