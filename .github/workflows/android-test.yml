@@ -8,7 +8,9 @@ permissions:
 jobs:
   emulator:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
+    env:
+      ANDROID_AVD_HOME: /home/runner/avd
     strategy:
       fail-fast: false
       matrix:
@@ -30,13 +32,16 @@ jobs:
           cd android && /tmp/gradle-8.14.3/bin/gradle --no-daemon -q assembleRelease -PMBC_STORE_FILE=/tmp/test.jks -PMBC_STORE_PASSWORD=testtest -PMBC_KEY_ALIAS=t -PMBC_KEY_PASSWORD=testtest
       - name: Start emulator
         run: |
+          mkdir -p $ANDROID_AVD_HOME
           SM=$ANDROID_HOME/cmdline-tools/latest/bin
           IMG="system-images;android-${{ matrix.api }};google_apis;x86_64"
           yes | $SM/sdkmanager --licenses > /dev/null || true
           $SM/sdkmanager emulator platform-tools "$IMG" > /dev/null
           echo no | $SM/avdmanager create avd -n t -k "$IMG" -d pixel_5 --force
+          sed -i '/disk.dataPartition.size/d' $ANDROID_AVD_HOME/t.avd/config.ini && echo 'disk.dataPartition.size=3G' >> $ANDROID_AVD_HOME/t.avd/config.ini
           nohup $ANDROID_HOME/emulator/emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > /tmp/emu.log 2>&1 &
-          timeout 420 $ANDROID_HOME/platform-tools/adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+          sleep 10; cat /tmp/emu.log; pgrep -f qemu-system > /dev/null
+          timeout 300 $ANDROID_HOME/platform-tools/adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' || { tail -30 /tmp/emu.log; exit 1; }
       - name: Test
         run: PATH=$PATH:$ANDROID_HOME/platform-tools node android/test/device.js out
       - if: always()
