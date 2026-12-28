@@ -559,6 +559,63 @@ if(standalone){try{history.replaceState({mbt:0},'')}catch(e){}
   addEventListener('popstate',e=>{const n=e.state&&typeof e.state.mbt==='number'?e.state.mbt:0;const v=HS[n];HI=n;
     if(v)go(clone(v),true);else if(V.screen!=='home')go({tab:V.tab,screen:'home'},true)});
 }
+/* edge swipe back (installed app): shows the previous screen under the finger instead of iOS's blank page */
+(function(){
+if(!standalone)return;
+var EDGE=20,SNAP={},st=null,ready=false;
+function prep(){if(ready)return;ready=true;
+  var fix=function(sel){return sel.split(',').map(function(p){p=p.trim();if(!/^body(?![\w-])/.test(p))return p;var r=p.slice(4),m=r.match(/^((?:[.\[:][^\s>]*)?)\s*>([\s\S]*)$/),r2=m?m[1]+' > .swsc >'+m[2]:r;return 'body:not(.swg)'+r+', .swl'+r2}).join(', ')};
+  var walk=function(rules){for(var i=0;i<rules.length;i++){var r=rules[i];
+    if(r.selectorText&&/(^|,)\s*body(?![\w-])/.test(r.selectorText)){try{r.selectorText=fix(r.selectorText)}catch(e){}}
+    else if(r.cssRules)walk(r.cssRules)}};
+  for(var k=0;k<document.styleSheets.length;k++){try{walk(document.styleSheets[k].cssRules)}catch(e){}}
+  var st2=document.createElement('style');st2.textContent='.swl{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;overflow:hidden;z-index:2147483000;box-shadow:-8px 0 24px rgba(0,0,0,.35);will-change:transform}.swl{padding:0!important}.swl .swsc{position:absolute;inset:0;overflow:hidden}.swl.swu{z-index:2147482999;box-shadow:none}.swl .swdim{position:fixed;inset:0;background:#000;pointer-events:none;z-index:2147483001}body.swg{overflow:hidden}';
+  document.head.appendChild(st2)}
+function snap(){var w=document.createElement('div');w.className='swl '+document.body.className;
+  for(var k in document.body.dataset)w.dataset[k]=document.body.dataset[k];
+  var bs=document.body.getAttribute('style');if(bs)w.setAttribute('style',bs);
+  Array.prototype.forEach.call(document.body.children,function(c){if(c.tagName==='SCRIPT'||c.tagName==='STYLE'||c.classList.contains('swl'))return;w.appendChild(c.cloneNode(true))});
+  return {w:w,y:window.scrollY,pad:getComputedStyle(document.body).padding}}
+var go0=go;
+go=function(v,nopush){var i=HI,s=null;if(!nopush){try{s=snap()}catch(e){}}go0(v,nopush);if(s&&HI===i+1)SNAP[i]=s};
+function show(s,under){var w=s.w.cloneNode(true),sc=document.createElement('div');sc.className='swsc';sc.style.padding=s.pad;while(w.firstChild)sc.appendChild(w.firstChild);w.appendChild(sc);if(under)w.classList.add('swu');tf(w,0);document.body.appendChild(w);sc.scrollTop=s.y;
+  if(under){var d=document.createElement('div');d.className='swdim';w.appendChild(d);w._dim=d}return w}
+function tf(e,x){e.style.transform='translate3d('+x+'px,0,0)'}
+function end(){if(!st)return;var a=st;st=null;if(a.top)a.top.remove();if(a.und)a.und.remove();document.body.classList.remove('swg')}
+document.addEventListener('touchstart',function(e){
+  if(st||e.touches.length!==1)return;var t=e.touches[0];
+  if(t.clientX>EDGE||HI<1||!SNAP[HI-1]||(t.target.closest&&t.target.closest('.grip')))return;
+  e.preventDefault();prep();
+  st={x0:t.clientX,y0:t.clientY,ly:t.clientY,t0:Date.now(),mode:null,el:t.target,vx:0,lx:t.clientX,lt:Date.now()};
+},{passive:false,capture:true});
+document.addEventListener('touchmove',function(e){
+  if(!st)return;var t=e.touches[0],dx=t.clientX-st.x0,dy=t.clientY-st.y0;
+  if(!st.mode){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;st.mode=dx>Math.abs(dy)?'h':(-dx>Math.abs(dy)?'x':'v');st.lx2=t.clientX;st.sx=st.el.closest?st.el.closest('.scroll,.sthx'):null;
+    if(st.mode==='h'){st.cur=snap();st.und=show(SNAP[HI-1],true);st.top=show(st.cur,false);document.body.classList.add('swg');st.W=window.innerWidth}}
+  e.preventDefault();
+  if(st.mode==='v'){window.scrollBy(0,st.ly-t.clientY);st.ly=t.clientY;return}
+  if(st.mode==='x'){if(st.sx)st.sx.scrollLeft+=st.lx2-t.clientX;st.lx2=t.clientX;return}
+  var x=Math.max(0,dx),n=Date.now();st.vx=(t.clientX-st.lx)/Math.max(1,n-st.lt);st.lx=t.clientX;st.lt=n;st.x=x;
+  tf(st.top,x);tf(st.und,-st.W*.3*(1-x/st.W));st.und._dim.style.opacity=.25*(1-x/st.W);
+},{passive:false,capture:true});
+function fin(e,cancel){
+  if(!st)return;
+  if(!st.mode){var a=st;st=null;if(!cancel&&Date.now()-a.t0<600){var el=a.el;if(el&&el.focus)try{el.focus()}catch(x){}if(el&&el.click)el.click()}return}
+  if(st.mode!=='h'){st=null;return}
+  var a=st,W=a.W,ok=!cancel&&((a.x||0)>W*.35||(a.vx>.45&&(a.x||0)>30));
+  var tr='transform .22s cubic-bezier(.2,.7,.3,1)';a.top.style.transition=tr;a.und.style.transition=tr;a.und._dim.style.transition='opacity .22s';
+  if(ok){tf(a.top,W);tf(a.und,0);a.und._dim.style.opacity=0;
+    setTimeout(function(){var y=SNAP[HI-1]?SNAP[HI-1].y:0,done=false;
+      var fn=function(){if(done)return;done=true;removeEventListener('popstate',fn);setTimeout(function(){window.scrollTo(0,y);end()},30)};
+      addEventListener('popstate',fn);history.back();setTimeout(fn,700)},230)}
+  else{tf(a.top,0);tf(a.und,-W*.3);a.und._dim.style.opacity=.25;setTimeout(end,240)}
+}
+document.addEventListener('touchend',function(e){fin(e,false)},{capture:true});
+document.addEventListener('touchcancel',function(e){fin(e,true)},{capture:true});
+})();
+
+
+window.__nav={get V(){return V},get HI(){return HI}};
 const vkey=v=>[v.tab||'',v.screen||'',v.id||'',v.pid||''].join('|');
 function parentOf(v){const s=v.screen;
   if(!s||s==='home')return{tab:v.tab,screen:'home'};
@@ -1388,7 +1445,7 @@ function vSettings(){
   <p class="note" style="text-align:center;margin-top:28px">My Basket Court · Έκδοση ${APPV}</p>`;
 }
 
-const APPV='6.1.2';
+const APPV='6.1.3';
 let tick=null,actx=null;
 function unlockAudio(){try{if(!actx){const A=window.AudioContext||window.webkitAudioContext;if(A)actx=new A()}if(actx&&actx.state==='suspended')actx.resume()}catch(e){}}
 function beep(){if(!cfg().buzzer)return;try{unlockAudio();if(!actx)return;const t=actx.currentTime;const g=actx.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.3,t+0.03);g.gain.setValueAtTime(0.3,t+1.0);g.gain.exponentialRampToValueAtTime(0.0001,t+1.1);g.connect(actx.destination);[660,830,990].forEach(f=>{const os=actx.createOscillator();os.type='sawtooth';os.frequency.value=f;os.connect(g);os.start(t);os.stop(t+1.12)})}catch(e){}}
