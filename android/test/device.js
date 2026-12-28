@@ -56,8 +56,12 @@ const note = id => js(`(document.getElementById('${id}')||{}).textContent||''`);
   adb('install -r android/app/build/outputs/apk/release/app-release.apk');
   await start(); await sleep(5000);
   console.log('webview', await js('navigator.userAgent'));
-  const s = JSON.parse(await js(`JSON.stringify({ready:document.readyState,text:document.body.innerText.length,fonts:[...document.fonts].filter(f=>f.status==='loaded').length,share:!!navigator.canShare,colours:CSS.supports('color','light-dark(red,blue)'),h:innerHeight,safe:getComputedStyle(document.documentElement).getPropertyValue('--sat')})`));
-  check('page loads from the package without internet permission', s.ready === 'complete' && s.text > 50, JSON.stringify(s));
+  const s = JSON.parse(await js(`JSON.stringify({ready:document.readyState,text:document.body.innerText.length,tiles:document.querySelectorAll('.tiles [data-act]').length,fonts:[...document.fonts].filter(f=>f.status==='loaded').length,share:!!navigator.canShare,colours:CSS.supports('color','light-dark(red,blue)'),h:innerHeight,safe:getComputedStyle(document.documentElement).getPropertyValue('--sat')})`));
+  check('page loads from the package without internet permission', s.ready === 'complete' && s.text > 50 && (!s.colours || s.tiles > 3), JSON.stringify(s));
+  if (!s.colours) {
+    check('old WebView shows the update message', await js(`!!document.getElementById('oldwebview')&&document.body.innerText.length>50`));
+    shot('1-old-webview'); process.exit(failed ? 1 : 0);
+  }
   check('fonts load', s.fonts > 0, s.fonts);
   shot('1-home');
 
