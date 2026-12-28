@@ -1,0 +1,23 @@
+{
+ "el": {"title": "Πολιτική απορρήτου", "body": [
+  ["", "Το My Basket Court δεν συλλέγει και δεν στέλνει πουθενά προσωπικά δεδομένα. Όλα όσα καταχωρείς μένουν μόνο στη συσκευή σου."],
+  ["Τι αποθηκεύει", "Ονόματα και αριθμούς παικτών, ομάδες, τουρνουά, αγώνες, σκορ, στατιστικά, σήματα ομάδων και συνδέσμους βίντεο που βάζεις εσύ. Δεν υπάρχουν διακομιστής, λογαριασμοί, διαφημίσεις ή εργαλεία παρακολούθησης."],
+  ["Όταν μοιράζεσαι κάτι", "Εικόνες, PDF και αντίγραφα ασφαλείας φεύγουν από τη συσκευή μόνο όταν το επιλέξεις εσύ. Από εκεί και πέρα ισχύουν οι όροι της εφαρμογής που διαλέγεις."],
+  ["Παιδιά", "Η εφαρμογή απευθύνεται σε ενήλικες. Αν γράψεις ονόματα ανήλικων παικτών, μένουν μόνο στη συσκευή σου και εσύ φροντίζεις για τη συγκατάθεση των γονέων όπου χρειάζεται."],
+  ["Διαγραφή", "Σβήνεις ό,τι θέλεις μέσα από την εφαρμογή. Με την απεγκατάσταση σβήνονται όλα. Δεν κρατάμε αντίγραφο, άρα δεν μπορούμε να τα επαναφέρουμε."]
+ ]},
+ "en": {"title": "Privacy policy", "body": [
+  ["", "My Basket Court does not collect personal data and does not send it anywhere. Everything you enter stays on your device."],
+  ["What it stores", "Player names and numbers, teams, tournaments, matches, scores, statistics, team logos and video links that you enter. There is no server, no accounts, no ads and no tracking."],
+  ["When you share something", "Images, PDFs and backups leave the device only when you choose. From then on, the terms of the app you pick apply."],
+  ["Children", "The app is meant for adults. If you enter the names of minor players, they stay only on your device and you are responsible for parents’ consent where needed."],
+  ["Deletion", "You can delete anything inside the app. Uninstalling deletes everything. We keep no copy, so we cannot restore it."]
+ ]},
+ "fr": {"title": "Politique de confidentialité", "body": [
+  ["", "My Basket Court ne collecte aucune donnée personnelle et n’en envoie nulle part. Tout ce que vous saisissez reste sur votre appareil."],
+  ["Ce qui est enregistré", "Noms et numéros des joueurs, équipes, tournois, matchs, scores, statistiques, logos et liens vidéo que vous saisissez. Pas de serveur, pas de compte, pas de publicité, pas de suivi."],
+  ["Quand vous partagez", "Les images, PDF et sauvegardes ne quittent l’appareil que si vous le choisissez. Les conditions de l’application choisie s’appliquent ensuite."],
+  ["Enfants", "L’application s’adresse aux adultes. Les noms de joueurs mineurs restent uniquement sur votre appareil ; vous veillez à l’accord des parents si nécessaire."],
+  ["Suppression", "Vous pouvez tout supprimer dans l’application. La désinstallation efface tout. Nous ne gardons aucune copie et ne pouvons rien restaurer."]
+ ]}
+}

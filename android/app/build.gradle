@@ -1,0 +1,51 @@
+plugins { id 'com.android.application' }
+
+// The signing key lives outside the repository. Its location comes from ~/.gradle/gradle.properties
+// or -P options: MBC_STORE_FILE, MBC_STORE_PASSWORD, MBC_KEY_ALIAS, MBC_KEY_PASSWORD.
+def signingReady = project.hasProperty('MBC_STORE_FILE')
+
+android {
+    namespace 'com.mybasketcourt.app'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.mybasketcourt.app'
+        minSdk 26
+        targetSdk 36
+        versionCode 60103
+        versionName '6.1.3'
+    }
+    signingConfigs {
+        if (signingReady) {
+            release {
+                storeFile file(project.property('MBC_STORE_FILE'))
+                storePassword project.property('MBC_STORE_PASSWORD')
+                keyAlias project.property('MBC_KEY_ALIAS')
+                keyPassword project.property('MBC_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (signingReady) signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.14.0'
+    implementation 'androidx.core:core:1.16.0'
+}
+
+// Copies the web app into the package, with the Android-only changes.
+def prepareWeb = tasks.register('prepareWeb', Exec) {
+    workingDir rootDir
+    commandLine 'python3', 'prepare_web.py'
+}
+tasks.named('preBuild') { dependsOn prepareWeb }
