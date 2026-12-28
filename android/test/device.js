@@ -9,10 +9,10 @@ const check = (name, ok, got) => {
   if (!ok) failed++;
   console.log(`::${ok ? 'notice' : 'error'} title=${ok ? 'PASS' : 'FAIL'}::${name}${got === undefined ? '' : ' -> ' + String(got).slice(0, 200)}`);
 };
-const shot = n => execSync(`adb exec-out screencap -p > ${out}/${n}.png`);
+const shot = n => { try { execSync(`adb exec-out screencap -p > ${out}/${n}.png`, {timeout: 30000}); } catch (e) { console.log('no screenshot', n); } };
 
 async function js(expression) {
-  for (let i = 0; i < 30; i++) {
+  for (let i = 0; i < 10; i++) {
     try {
       adb(`forward tcp:9333 localabstract:webview_devtools_remote_${adb(`shell pidof ${PKG}`).trim()}`);
       const list = await new Promise((ok, no) => http.get('http://127.0.0.1:9333/json', r => {
@@ -20,24 +20,24 @@ async function js(expression) {
       }).on('error', no));
       const ws = new WebSocket(list.find(x => x.type === 'page').webSocketDebuggerUrl);
       const res = await new Promise((ok, no) => {
-        ws.onerror = no; setTimeout(() => no(new Error('slow')), 15000);
+        ws.onerror = no; setTimeout(() => no(new Error('slow')), 10000);
         ws.onopen = () => ws.send(JSON.stringify({id: 1, method: 'Runtime.evaluate', params: {expression, awaitPromise: true, returnByValue: true, userGesture: true}}));
         ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id === 1) ok(m.result); };
       });
       ws.close();
       if (res.exceptionDetails) throw new Error(JSON.stringify(res.exceptionDetails).slice(0, 300));
       return res.result.value;
-    } catch (e) { if (i === 29) throw e; await sleep(1500); }
+    } catch (e) { if (i === 9) throw e; await sleep(1500); }
   }
 }
 const start = async () => { adb(`shell am start -n ${PKG}/.MainActivity`); await sleep(5000); };
 const click = async s => { const r = await js(`(()=>{const e=document.querySelector(${JSON.stringify(s)});if(!e)return false;e.click();return true})()`); await sleep(900); return r; };
 const top = () => (adb('shell dumpsys activity activities').match(/(?:topResumedActivity|mResumedActivity|ResumedActivity)[^\n]*/) || [''])[0];
 /** Taps a native control by its visible text. */
-async function tap(re, tries = 12) {
+async function tap(re, tries = 6) {
   for (let i = 0; i < tries; i++) {
     let x = '';
-    try { adb('shell uiautomator dump /sdcard/u.xml'); x = adb('shell cat /sdcard/u.xml'); } catch (e) {}
+    try { execSync('adb shell uiautomator dump /sdcard/u.xml', {timeout: 20000, stdio: 'pipe'}); x = adb('shell cat /sdcard/u.xml'); } catch (e) {}
     for (const n of x.match(/<node [^>]*>/g) || []) {
       const t = (n.match(/ text="([^"]*)"/) || [])[1], d = (n.match(/content-desc="([^"]*)"/) || [])[1];
       if (re.test(t) || re.test(d)) {
@@ -91,7 +91,7 @@ const note = id => js(`(document.getElementById('${id}')||{}).textContent||''`);
   let size = ''; try { size = adb('shell "ls -l /sdcard/Download/*.txt /sdcard/Documents/*.txt 2>/dev/null; true"').trim(); } catch (e) {}
   check('backup file has content', /my-basket-team/.test(size), size);
 
-  await js(`localStorage.setItem('probe','1');document.querySelector('[data-act="restore"]').scrollIntoView({block:'center'})`);
+  await js(`document.getElementById('bknote').textContent='';document.querySelector('[data-act="restore"]').scrollIntoView({block:'center'})`);
   await click('[data-act="restore"]'); await sleep(2500); shot('5-restore');
   const picked = await tap(/my-basket-team.*txt/); await sleep(3000);
   const dlg = await js(`(document.querySelector('dialog[open]')||{}).innerText||''`);
@@ -105,16 +105,21 @@ const note = id => js(`(document.getElementById('${id}')||{}).textContent||''`);
     await js(`document.querySelector('[data-act="summary"]')?.click()`); await sleep(2500);
   }
   shot('7-summary');
-  await click('[data-act="shareImg"]');
-  await tap(/^Αποθήκευση εικόνας$/); await sleep(2500);
-  check('result image goes to Photos', /Φωτογραφίες/.test(await note('shnote')) && /png/.test(adb('shell "ls /sdcard/Pictures/*Basket*; true"')), await note('shnote'));
+  await sleep(2000);
+  const opened = await click('[data-act="shareImg"]'); await sleep(1500); shot('7b-image-choice');
+  const imgTap = await tap(/^Αποθήκευση εικόνας$/); await sleep(3000); shot('7c-image-saved');
+  console.log('image', opened, imgTap, adb('shell "ls -lR /sdcard/Pictures; true"'), adb('shell "logcat -d | grep -iE \'MediaProvider|mybasketcourt\' | tail -15"'));
+  check('result image goes to Photos', /Φωτογραφίες/.test(await note('shnote')) && /png/.test(adb('shell "ls -R /sdcard/Pictures; true"')), await note('shnote'));
   await click('[data-act="sheetPdf"]'); await sleep(2500);
   await tap(/^Κοινοποίηση/); await sleep(3000); shot('8-share-sheet');
   check('PDF opens the share menu', /hooser|resolver/i.test(top()), top());
-  adb('shell input keyevent 4'); await sleep(2000);
+  adb('shell input keyevent 4'); await sleep(2500);
+  console.log('after share', top());
 
   adb('shell settings put system accelerometer_rotation 0'); adb('shell settings put system user_rotation 1'); await sleep(4000);
-  check('turning the phone keeps the page', await js(`innerWidth>innerHeight&&document.body.innerText.length>50`)); shot('9-landscape');
+  const land = await js(`[innerWidth,innerHeight,document.body.innerText.length].join(' ')`);
+  const [lw, lh, lt] = land.split(' ').map(Number);
+  check('turning the phone keeps the page', lw > lh && lt > 50, land); shot('9-landscape');
   adb('shell settings put system user_rotation 0'); await sleep(3000);
 
   const crash = adb('logcat -d -b crash');

@@ -44,6 +44,16 @@ jobs:
           timeout 300 $ANDROID_HOME/platform-tools/adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' || { tail -30 /tmp/emu.log; exit 1; }
       - name: Test
         run: PATH=$PATH:$ANDROID_HOME/platform-tools node android/test/device.js out
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with: { name: 'android-${{ matrix.api }}', path: out }
+      - name: Small screenshots in the log
+        if: always()
+        run: |
+          pip install -q pillow
+          python3 - <<'PY'
+          import base64, glob, io
+          from PIL import Image
+          for f in sorted(glob.glob('out/*.png')):
+              try:
+                  i = Image.open(f).convert('RGB'); i.thumbnail((640, 640)); b = io.BytesIO(); i.save(b, 'JPEG', quality=60)
+                  print('SHOT', f[4:-4], base64.b64encode(b.getvalue()).decode())
+              except Exception as e: print('bad', f, e)
+          PY
