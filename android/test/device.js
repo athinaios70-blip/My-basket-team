@@ -91,11 +91,11 @@ const note = id => js(`(document.getElementById('${id}')||{}).textContent||''`);
   const saved = await tap(/^(save|αποθήκευση)$/i); await sleep(2500);
   check('backup file is saved', saved && /Έτοιμο/.test(await note('bknote')), await note('bknote'));
   let size = ''; try { size = adb('shell "ls -l /sdcard/Download/*.txt /sdcard/Documents/*.txt 2>/dev/null; true"').trim(); } catch (e) {}
-  check('backup file has content', /my-basket-team/.test(size), size);
+  check('backup file has content', /my-basket-court/.test(size), size);
 
   await js(`document.getElementById('bknote').textContent='';document.querySelector('[data-act="restore"]').scrollIntoView({block:'center'})`);
   await click('[data-act="restore"]'); await sleep(2500); shot('5-restore');
-  const picked = await tap(/my-basket-team.*txt/); await sleep(3000);
+  const picked = await tap(/my-basket-court.*txt/); await sleep(3000);
   const dlg = await js(`(document.querySelector('dialog[open]')||{}).innerText||''`);
   check('restore reads the saved file', picked && (dlg || await note('bknote')), dlg || await note('bknote'));
   shot('6-restored'); await js(`document.querySelectorAll('dialog[open]').forEach(d=>d.close())`);
